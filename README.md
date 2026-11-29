@@ -13,10 +13,11 @@ Opens at http://localhost:3000 (serves `go-heritage.html`).
 
 ## Structure
 
-- `go-heritage.html` — homepage
-- `pages/` — district pages (`vijayanagara.html`, `mysuru.html`, …) plus `chat.html`, `signin.html`
-- `css/styles.css` — homepage styles; `responsive.css` — shared responsive rules
-- `js/main.js` — data + interactions (slider, carousel, modal, map, chatbot)
-- `assets/` — local images
-- `server.js` — Express dev server + `/api/chat`, `/api/carto-config`
-- `api/` — Vercel serverless functions (same endpoints)
+- `go-heritage.html` — homepage (inline styles/scripts, SVG Karnataka district map)
+- `map.html` — full interactive 3D map (MapLibre + Three.js)
+- `pages/` — district heritage guides (`vijayanagara.html`, `mysuru.html`, …)
+- `responsive.css` — shared responsive rules
+- `karnataka-mask.geojson` — state outline used by the 3D map
+- `images/`, `videos/` — local media
+- `server.js` — Express dev server (port 3000)
+- `vercel.json` — Vercel rewrite (`/` → `/go-heritage.html`)

@@ -28,14 +28,6 @@ img, video, canvas, iframe { max-width: 100%; }
     .modal-actions { flex-wrap: wrap; }
 }
 
-@media (max-width: 900px) {
-    /* Sign-in page: stack the two panels */
-    body:has(.portal-left) { flex-direction: column; height: auto; min-height: 100vh; overflow: auto; }
-    .portal-left { padding: 32px 24px; flex: 0 0 auto; }
-    .portal-right { flex: 1 1 auto; padding: 24px 16px; }
-    .auth-card { padding: 28px 22px; max-width: 100%; box-sizing: border-box; }
-}
-
 @media (max-width: 600px) {
     nav { padding: 16px 20px; }
     nav.scrolled { padding: 12px 20px; }
