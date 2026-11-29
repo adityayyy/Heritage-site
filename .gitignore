@@ -19,8 +19,5 @@ dist/
 build/
 .cache/
 
-# Local preview / mockups
-preview/
-
 # Temp
 *.tmp

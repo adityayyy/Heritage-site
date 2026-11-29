@@ -1,14 +1,10 @@
 {
   "type": "module",
-  "engines": {
-    "node": ">=18"
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.2.1"
+    "start": "node server.js"
   }
 }

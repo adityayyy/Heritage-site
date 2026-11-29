@@ -4,969 +4,2083 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mysuru — Premium Cultural Heritage Chronicle</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Mysuru — Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-         :root {
-            --terracotta: #D4A843;
-            --gold: #D4A843;
-            --bg-dark: #0B0B0F;
-            --card-dark: #16161C;
-            --border-glow: rgba(212, 168, 67, 0.18);
-            --text-light: #EDEEF2;
-            --text-muted: #9A9AA8;
+        :root {
+            --terracotta: #E8651A;
+            --gold: #C9A84C;
+            --gold-bright: #F3D57C;
+            --bg-dark: #06090E;
+            --card-dark: rgba(13, 20, 32, 0.72);
+            --border-glow: rgba(201, 168, 76, 0.25);
+            --text-light: #F0EDE8;
+            --text-muted: rgba(240, 237, 232, 0.65);
         }
-        
-        *,
-        *::before,
-        *::after {
+
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: var(--bg-dark);
             color: var(--text-light);
             font-family: 'DM Sans', sans-serif;
             font-weight: 300;
             line-height: 1.6;
-            padding: 60px 8%;
             overflow-x: hidden;
         }
-        
+
+        /* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+        /* Subtle Film Grain Overlay */
         body::after {
             content: '';
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 9000;
-            opacity: 0.02;
+            opacity: 0.025;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
         }
-        /* Editorial Header Design */
-        
+
+        /* Top Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold-bright));
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Cinematic Full-Screen Video Hero Section */
+        .hero-section {
+            position: relative;
+            height: 92vh;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 8%;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.45) contrast(1.1);
+            animation: slowZoom 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(6, 9, 14, 0.6) 0%,
+                rgba(6, 9, 14, 0.25) 45%,
+                rgba(6, 9, 14, 0.98) 100%
+            );
+            z-index: 0;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 35px;
+            left: 8%;
+            right: 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
         .back-btn {
             display: inline-flex;
             align-items: center;
-            color: var(--terracotta);
+            gap: 8px;
+            color: var(--text-light);
+            background: rgba(13, 20, 32, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            padding: 10px 20px;
+            border-radius: 30px;
             text-decoration: none;
             font-size: 12px;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            margin-bottom: 50px;
             font-weight: 600;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
         }
-        
+
         .back-btn:hover {
-            transform: translateX(-5px);
-        }
-        
-        .header {
-            margin-bottom: 60px;
-            text-align: center;
-            position: relative;
-        }
-        
-        .header::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: var(--gold);
-            margin: 30px auto 0;
-        }
-        
-        .header h1 {
-            font-family: 'Fraunces', serif;
-            font-size: 60px;
-            font-weight: 700;
-            letter-spacing: 5px;
-            line-height: 1.1;
-        }
-        
-        .header h1 span {
+            border-color: var(--terracotta);
             color: var(--terracotta);
+            transform: translateX(-4px);
         }
-        /* Narrative Intro Box */
-        
+
+        .hero-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            z-index: 2;
+            padding: 6px 18px;
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            border-radius: 20px;
+            background: rgba(6, 9, 14, 0.5);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 30px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-decoration: none;
+            animation: floatPulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* Main Page Container */
+        .main-container {
+            padding: 80px 8% 120px;
+        }
+
+        /* Glassmorphic Intro Chronicle Box */
         .intro-chronicle {
-            max-width: 850px;
-            margin: 0 auto 100px;
+            max-width: 900px;
+            margin: 0 auto 120px;
             text-align: center;
             background: var(--card-dark);
-            padding: 40px;
-            border-radius: 4px;
+            backdrop-filter: blur(16px);
+            padding: 50px 45px;
+            border-radius: 12px;
             border: 1px solid var(--border-glow);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            position: relative;
         }
-        
-        .intro-chronicle h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 24px;
+
+        .intro-chronicle::before {
+            content: '✦';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-dark);
             color: var(--gold);
-            margin-bottom: 20px;
-            letter-spacing: 2px;
+            padding: 0 14px;
+            font-size: 18px;
         }
-        
+
+        .intro-chronicle h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            color: var(--gold-bright);
+            margin-bottom: 18px;
+            letter-spacing: 3px;
+        }
+
         .intro-chronicle p {
-            font-size: 15px;
+            font-size: 15.5px;
             color: var(--text-muted);
-            line-height: 1.8;
+            line-height: 1.85;
         }
-        /* One-by-One Alternating Layout */
-        
+
+        /* One-by-One Alternating Heritage Flow */
         .heritage-flow {
             display: flex;
             flex-direction: column;
-            gap: 140px;
+            gap: 150px;
         }
-        
+
         .heritage-item {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 70px;
-            align-items: flex-start;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 65px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
+
+        .heritage-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .heritage-item:nth-child(even) {
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: 0.85fr 1.15fr;
         }
-        
+
         .heritage-item:nth-child(even) .item-gallery-wrapper {
             order: 2;
         }
-        /* Smooth Pure CSS Slider Component */
-        
+
+        /* Unified 3-Image Sliding Gallery Container */
         .item-gallery-wrapper {
             position: relative;
             width: 100%;
-            border-radius: 4px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            background: #090D16;
+            cursor: pointer;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
-        
+
+        .item-gallery-wrapper:hover {
+            border-color: rgba(232, 101, 26, 0.65);
+            box-shadow: 0 35px 75px rgba(232, 101, 26, 0.18);
+            transform: translateY(-4px);
+        }
+
+        .slider-viewport {
+            position: relative;
+            width: 100%;
+            height: 490px;
+            overflow: hidden;
+        }
+
         .slider-container {
             display: flex;
             width: 300%;
+            height: 100%;
             animation: slideShow 16s infinite ease-in-out;
         }
-        
+
+        .item-gallery-wrapper:hover .slider-container {
+            animation-play-state: paused;
+        }
+
         .slider-container img {
             width: 33.333%;
-            height: 520px;
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s ease;
         }
-        /* Staggered animation offsets per card to avoid uniform transitions */
-        
-        .heritage-item:nth-child(2n) .slider-container {
-            animation-delay: 2s;
+
+        .item-gallery-wrapper:hover .slider-container img {
+            transform: scale(1.03);
         }
-        
-        .heritage-item:nth-child(3n) .slider-container {
-            animation-delay: 4s;
-        }
-        
-        .heritage-item:nth-child(4n) .slider-container {
-            animation-delay: 6s;
-        }
-        
+
+        .heritage-item:nth-child(2n) .slider-container { animation-delay: 2s; }
+        .heritage-item:nth-child(3n) .slider-container { animation-delay: 4s; }
+        .heritage-item:nth-child(4n) .slider-container { animation-delay: 6s; }
+
         @keyframes slideShow {
-            0%,
-            25% {
-                transform: translateX(0%);
-            }
-            30%,
-            55% {
-                transform: translateX(-33.333%);
-            }
-            60%,
-            90% {
-                transform: translateX(-66.666%);
-            }
-            95%,
-            100% {
-                transform: translateX(0%);
-            }
+            0%, 25% { transform: translateX(0%); }
+            30%, 55% { transform: translateX(-33.333%); }
+            60%, 90% { transform: translateX(-66.666%); }
+            95%, 100% { transform: translateX(0%); }
         }
-        /* Content Elements */
-        
+
+        .slider-viewport::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+        }
+
+        /* Floating HUD Badges on Sliding Images */
+        .media-hud-top {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .badge-360 {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 9, 14, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(201, 168, 76, 0.45);
+            color: var(--gold-bright);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .spin-icon {
+            display: inline-block;
+            animation: spin360 6s linear infinite;
+        }
+
+        @keyframes spin360 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .click-360-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 9, 14, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(232, 101, 26, 0.55);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            pointer-events: none;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .item-gallery-wrapper:hover .click-360-hint {
+            background: var(--terracotta);
+            border-color: var(--gold-bright);
+            transform: translateX(-50%) scale(1.04);
+        }
+
+        /* Full-Screen 360° Lightbox Modal */
+        .lightbox-360-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(4, 6, 10, 0.97);
+            backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .lightbox-360-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 4%;
+            background: rgba(6, 9, 14, 0.95);
+            border-bottom: 1px solid var(--border-glow);
+            z-index: 10;
+        }
+
+        .lightbox-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lightbox-title-group h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lb-btn {
+            background: rgba(13, 20, 32, 0.85);
+            border: 1px solid var(--border-glow);
+            color: var(--text-light);
+            padding: 9px 18px;
+            border-radius: 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lb-btn:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .lb-close-btn {
+            background: rgba(232, 101, 26, 0.18);
+            border: 1px solid var(--terracotta);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .lb-close-btn:hover {
+            background: var(--terracotta);
+            color: #fff;
+        }
+
+        .lightbox-stage-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Iframe Mode for Google Maps 360° Embed Links */
+        .lightbox-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: none;
+        }
+
+        /* Panoramic Image Mode for Direct 360° Image URLs */
+        .lightbox-panorama-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            display: none;
+        }
+
+        .lightbox-panorama-stage:active {
+            cursor: grabbing;
+        }
+
+        .lightbox-panorama-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 200%;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+            will-change: transform;
+        }
+
+        .lightbox-footer-hint {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 9, 14, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            color: var(--gold-bright);
+            padding: 9px 22px;
+            border-radius: 24px;
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Content Details */
         .item-details {
             display: flex;
             flex-direction: column;
         }
-        
+
         .item-index {
-            font-family: 'Fraunces', serif;
-            font-size: 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
             color: var(--terracotta);
             font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: 3px;
+            margin-bottom: 10px;
+            letter-spacing: 3.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        
+
+        .item-index::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background: var(--terracotta);
+            opacity: 0.6;
+        }
+
         .item-title {
-            font-family: 'Fraunces', serif;
-            font-size: 34px;
-            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 700;
             margin-bottom: 18px;
             color: #FFF;
             line-height: 1.2;
             letter-spacing: 1px;
         }
+
         /* Read More History System */
-        
         .history-wrapper {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
-        
+
         .history-base {
-            color: var(--text-muted);
-            font-size: 15px;
+            color: rgba(240, 237, 232, 0.82);
+            font-size: 15.5px;
             line-height: 1.8;
         }
-        
+
         .history-extended {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            transition: max-height 0.55s cubic-bezier(0, 1, 0, 1);
             color: var(--text-muted);
             font-size: 15px;
             line-height: 1.8;
         }
-        
+
         .history-extended p {
-            margin-top: 12px;
+            margin-top: 14px;
         }
-        
+
         .history-wrapper.expanded .history-extended {
             max-height: 1200px;
             transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
         }
-        
+
         .read-more-trigger {
             display: inline-flex;
             align-items: center;
             background: none;
             border: none;
-            color: var(--gold);
-            font-family: 'Fraunces', serif;
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 2px;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 14px;
             padding: 4px 0;
             text-transform: uppercase;
             transition: color 0.3s;
         }
-        
+
         .read-more-trigger:hover {
             color: var(--terracotta);
         }
-        
+
         .read-more-trigger::after {
             content: ' +';
             font-weight: bold;
+            margin-left: 4px;
         }
-        
+
         .history-wrapper.expanded .read-more-trigger::after {
-            content: ' -';
+            content: ' −';
         }
-        /* Utility Grid Information Box */
-        
+
+        /* Glassmorphic Utility Grid */
         .utility-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 20px;
             background: var(--card-dark);
+            backdrop-filter: blur(14px);
             padding: 24px;
-            border-radius: 4px;
+            border-radius: 10px;
             border: 1px solid var(--border-glow);
-            margin-top: 15px;
+            margin-top: 10px;
         }
-        
+
         .util-meta h4 {
-            font-family: 'Fraunces', serif;
+            font-family: 'Cinzel', serif;
             font-size: 11px;
             text-transform: uppercase;
             color: var(--gold);
             letter-spacing: 1.5px;
             margin-bottom: 6px;
         }
-        
+
         .util-meta p {
             font-size: 13.5px;
-            color: #EDEEF2;
+            color: #F0EDE8;
             font-weight: 400;
         }
-        
+
         .util-meta a {
             color: var(--terracotta);
             text-decoration: none;
             font-weight: 500;
             transition: opacity 0.2s;
         }
-        
+
         .util-meta a:hover {
-            opacity: 0.8;
+            opacity: 0.85;
             text-decoration: underline;
         }
-        /* Infrastructure Badges */
-        
+
         .badge {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
             font-size: 11px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
-        
+
         .badge-yes {
-            background: rgba(46, 204, 113, 0.12);
+            background: rgba(46, 204, 113, 0.14);
             color: #2ecc71;
-            border: 1px solid rgba(46, 204, 113, 0.2);
+            border: 1px solid rgba(46, 204, 113, 0.28);
         }
-        
+
         .badge-no {
-            background: rgba(231, 76, 60, 0.12);
+            background: rgba(231, 76, 60, 0.14);
             color: #e74c3c;
-            border: 1px solid rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.28);
         }
-        /* Responsive Adjustments */
-        
+
+        /* Closing Visual Chronicle Video Showcase */
+        .closing-video-section {
+            max-width: 1120px;
+            margin: 150px auto 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .closing-video-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .closing-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .closing-divider::before,
+        .closing-divider::after {
+            content: '';
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .closing-divider span {
+            color: var(--gold-bright);
+            font-size: 16px;
+        }
+
+        .closing-video-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .closing-video-header h2 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .closing-video-header p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            max-width: 640px;
+            margin: 0 auto 42px;
+            line-height: 1.75;
+        }
+
+        .video-showcase-frame {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card-dark);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(232, 101, 26, 0.12);
+            padding: 12px;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .video-showcase-frame:hover {
+            border-color: rgba(232, 101, 26, 0.6);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.9), 0 0 55px rgba(232, 101, 26, 0.2);
+        }
+
+        .video-showcase-inner {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #04060A;
+        }
+
+        .video-showcase-inner video {
+            width: 100%;
+            max-height: 620px;
+            display: block;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Custom Play / Pause & Sound HUD Controls on Mysuru Video */
+        .video-controls-hud {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .video-control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .vid-hud-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 9, 14, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 168, 76, 0.45);
+            color: var(--gold-bright);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .vid-hud-btn:hover {
+            background: var(--terracotta);
+            border-color: var(--gold-bright);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .video-status-pill {
+            background: rgba(6, 9, 14, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(240, 237, 232, 0.85);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+        }
+
+        /* Mysuru District Deep Cultural Encyclopedia Section */
+        .district-encyclopedia {
+            max-width: 1240px;
+            margin: 140px auto 0;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .district-encyclopedia.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .encyclopedia-header {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 65px;
+        }
+
+        .encyclopedia-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            letter-spacing: 3.5px;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .encyclopedia-header h2 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .encyclopedia-header p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            line-height: 1.8;
+        }
+
+        /* Quick District Stats Strip */
+        .district-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 55px;
+        }
+
+        .stat-pill-card {
+            background: var(--card-dark);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .stat-pill-card .stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .stat-pill-card .stat-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        /* 2x2 Pillar Cards (History, Festivals, Food, Arts & Culture) */
+        .culture-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .pillar-card {
+            background: var(--card-dark);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 38px 34px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(232, 101, 26, 0.55);
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .pillar-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(232, 101, 26, 0.14);
+            border: 1px solid rgba(232, 101, 26, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .pillar-top h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--gold-bright);
+            letter-spacing: 1.5px;
+        }
+
+        .pillar-intro {
+            color: rgba(240, 237, 232, 0.85);
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .pillar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pillar-list li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 14.2px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .pillar-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--terracotta);
+            font-size: 11px;
+        }
+
+        .pillar-list li strong {
+            color: #FFF;
+            font-weight: 600;
+        }
+
+        /* GI-Tagged Treasures Banner */
+        .gi-treasures-box {
+            margin-top: 36px;
+            background: linear-gradient(135deg, rgba(232, 101, 26, 0.12), rgba(13, 20, 32, 0.85));
+            border: 1px solid rgba(201, 168, 76, 0.38);
+            border-radius: 14px;
+            padding: 34px 36px;
+        }
+
+        .gi-treasures-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .gi-tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .gi-chip {
+            background: rgba(6, 9, 14, 0.78);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .closing-footer-nav {
+            margin-top: 64px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
         @media (max-width: 1100px) {
-            body {
-                padding: 50px 4%;
+            .main-container {
+                padding: 60px 5% 90px;
             }
             .heritage-item,
             .heritage-item:nth-child(even) {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 36px;
             }
             .heritage-item:nth-child(even) .item-gallery-wrapper {
                 order: 0;
             }
-            .slider-container img {
+            .slider-viewport {
                 height: 380px;
             }
-            .header h1 {
-                font-size: 44px;
+            .item-title {
+                font-size: 28px;
+            }
+            .culture-pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .district-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        .item-gallery-wrapper {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.view-360-container {
-    position: relative;
-    width: 100%;
-    height: 450px; /* Change this height if your layout needs it taller/shorter */
-}
-
-.view-360-container iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    cursor: grab;
-}
-
-.view-360-container iframe:active {
-    cursor: grabbing;
-}
-
-.drag-hint {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.75);
-    color: #fff;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-family: sans-serif;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 2;
-}
-
-.view-360-container:hover .drag-hint {
-    opacity: 0;
-}
-
-        /* Neo-retro cinematic refinements */
-        .header h1 { font-weight: 500; letter-spacing: -1px; }
-        .header h1 span { font-style: italic; font-weight: 400; }
-        .intro-chronicle h2,
-        .item-title { font-weight: 500; letter-spacing: 0; }
-        .item-index { font-style: italic; font-weight: 400; letter-spacing: 0; }
-        .back-btn { letter-spacing: 4px; font-weight: 500; }
+        @media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
     </style>
-<link rel="stylesheet" href="../responsive.css">
+    <link rel="stylesheet" href="../responsive.css">
 </head>
 
 <body>
 
-    <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
 
-    <div class="header">
-        <h1>MYSURU <span>HERITAGE</span></h1>
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
     </div>
 
-    <div class="intro-chronicle">
-        <h2>History of the Cultural Jewel</h2>
-        <p>Mysuru served as the capital of the historic Kingdom of Mysore for nearly six centuries under the legendary Wadiyar Dynasty. Famed for patronizing fine arts, exquisite silk weaving, and grand architecture, it evolved under rulers like Raja Wadiyar
-            and the progressive visionaries of the 20th century into the cultural capital of modern Karnataka.</p>
-    </div>
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80">
+            <source src="../videos/Mysuru.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
 
-    <div class="heritage-flow">
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-    <div class="view-360-container">
-        <span class="drag-hint">🖱️ Click & drag to explore 360°</span>
-        <iframe 
-            src="https://www.google.com/maps/embed?pb=!4v1795185797228!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0czSU9aWUE.!2m2!1d12.30531859273884!2d76.65450389460526!3f262.90829594942613!4f0.12078044011370537!5f0.7820865974627469" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
-    </div>
-</div>
-            <div class="item-details">
-                <span class="item-index">01 / 10</span>
-                <h3 class="item-title" id="place-mysore-palace-amba-vilas">Mysore Palace (Amba Vilas)</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        An outstanding masterpiece of Indo-Saracenic architectural engineering designed by British architect Henry Irwin, lit spectacularly by over 97,000 lightbulbs during festivals.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            The original palace was a grand wooden structure that accidentally caught fire during the wedding celebrations of Princess Jayalakshmani in 1897. Following this disaster, Maharani Kempananjammanni Vani Vilas Sanndhiana, acting as regent, commissioned
-                            the renowned British architect Henry Irwin to design a new palace that would be completely fireproof and represent the global status of the state.
-                        </p>
-                        <p>
-                            Completed in 1912, the new Amba Vilas Palace mixed Hindu, Islamic, Rajput, and Gothic architectural styles into a massive three-story stone building. It contains magnificent stained glass ceilings imported from Scotland, intricately carved rosewood doors,
-                            inlaid marble floors, and local historic paintings. The palace stands as a grand tribute to the creative vision and administration of the Wadiyar Dynasty.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Mysore+Palace" target="_blank">Sayyaji Rao Road, Agrahara, Mysuru Center</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available inside the main security courtyard</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>10:00 AM – 5:30 PM | ₹70 Admission Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Radisson Blu Plaza Mysuru, Grand Mercure Mysore, Southern Star</p>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-badge">Royal Cultural Chronicle • Karnataka</div>
+        <div class="hero-content">
+            <h1>MYSURU <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                Step inside six centuries of Wadiyar royal architecture, sacred hilltop shrines, and interactive 360° panoramic sanctuaries.
+            </p>
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800" alt="Jaganmohan Palace Exterior View">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Jaganmohan_Palace%2C_Mysore.jpg/960px-Jaganmohan_Palace%2C_Mysore.jpg" alt="Jaganmohan Art Gallery Exhibition">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Intricate Carved Wooden Entrances">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">02 / 10</span>
-                <h3 class="item-title" id="place-jaganmohan-palace">Jaganmohan Palace</h3>
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Built in 1861 as an alternate royal residence, it features a wonderful traditional wooden structure and now operates as a world-class art library gallery.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            When the old wooden main palace was destroyed by fire in 1897, Jaganmohan Palace became the primary residence for the royal family while construction began on the new Amba Vilas Palace. This building is famous for its intricate three-story wooden framework
-                            and a massive frontage decorated with carvings of Hindu deities and royal processions.
-                        </p>
-                        <p>
-                            In 1915, under the direction of Maharaja Krishnaraja Wadiyar IV, the palace was converted into a public art gallery. It holds an exceptional collection of over 2,000 classic paintings, including legendary original artworks by Raja Ravi Varma. It also
-                            showcases historic musical instruments, rare coins, weapons, and unique historical exhibits that document the life of the kingdom.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
+    <main class="main-container" id="chronicle-start">
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Jaganmohan+Palace" target="_blank">Jobaiah Road, Subbarayanakere, Chamrajpura, Mysuru</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available inside the ground-floor visitor complex</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>10:00 AM – 5:00 PM | ₹40 Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Metropole Mysore, Treebo Trend Spektrum Suites, Hotel Mayura Hoysala</p>
-                    </div>
-                </div>
-            </div>
+        <div class="intro-chronicle">
+            <h2>History of the Cultural Jewel</h2>
+            <p>Mysuru served as the capital of the historic Kingdom of Mysore for nearly six centuries under the legendary Wadiyar Dynasty. Famed for patronizing fine arts, exquisite silk weaving, and grand architecture, it evolved under rulers like Raja Wadiyar
+                and the progressive visionaries of the 20th century into the cultural capital of modern Karnataka.</p>
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Chamundeshwari_Temple%2C_Mysuru%2C_Karnataka%2C_India_Temple.jpg/960px-Chamundeshwari_Temple%2C_Mysuru%2C_Karnataka%2C_India_Temple.jpg" alt="Chamundi Hills Tower View">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Monolithic Nandi Bull Sculpture">
-                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Temple Sacred Entrance Threshold">
+        <div class="heritage-flow">
+
+            <!-- 01: Mysore Palace -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Mysore Palace (Amba Vilas)"
+                     data-panorama-url="https://www.google.com/maps/embed?pb=!4v1795185797228!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0czSU9aWUE.!2m2!1d12.30531859273884!2d76.65450389460526!3f262.90829594942613!4f0.12078044011370537!5f0.7820865974627469">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://karnatakatourism.org/_next/image/?url=https%3A%2F%2Fweb-cms.karnatakatourism.org%2Fwp-content%2Fuploads%2F2025%2F06%2FMysuru-Palace-banner-1920_1100.jpg&w=3840&q=75" alt="Mysore Palace View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S3js14XAvEJwkiYoxxr8qN3KYR8RNuOe0TW5v3lZ1fKEC8Une10s1n89PsBLNmiW2ZJWwSd62mSz0lS8t07nXRHll68jUMC559DztkJEHp3GvqVZcHoHR0dbxzhcQkzSFf1I201g=s680-w680-h510-rw">
+                            <img src="https://i.redd.it/1bd7hsiw56ye1.jpg" alt="Mysore Palace View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 10</span>
+                    <h3 class="item-title">Mysore Palace (Amba Vilas)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            An outstanding masterpiece of Indo-Saracenic architectural engineering designed by British architect Henry Irwin, lit spectacularly by over 97,000 lightbulbs during festivals.
+                        </p>
+                        <div class="history-extended">
+                            <p>The original palace was a grand wooden structure that accidentally caught fire during the wedding celebrations of Princess Jayalakshmani in 1897. Following this disaster, Maharani Kempananjammanni Vani Vilas Sanndhiana, acting as regent, commissioned the renowned British architect Henry Irwin to design a new palace that would be completely fireproof and represent the global status of the state.</p>
+                            <p>Completed in 1912, the new Amba Vilas Palace mixed Hindu, Islamic, Rajput, and Gothic architectural styles into a massive three-story stone building. It contains magnificent stained glass ceilings imported from Scotland, intricately carved rosewood doors, inlaid marble floors, and local historic paintings.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Mysore+Palace" target="_blank">Sayyaji Rao Road, Agrahara, Mysuru Center</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available inside main security courtyard</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>10:00 AM – 5:30 PM | ₹70 Admission Fee</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Radisson Blu Plaza Mysuru, Grand Mercure Mysore, Southern Star</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="item-details">
-                <span class="item-index">03 / 10</span>
-                <h3 class="item-title" id="place-chamundeshwari-temple">Chamundeshwari Temple</h3>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Perched atop Chamundi Hills, this ancient temple dating back to the 12th century features a towering Dravidian gopuram that looks over the valley plains.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            Dedicated to Goddess Chamundeshwari, the fierce form of Shakti who defeated the demon king Mahishasura, this sacred hill shrine has been central to regional spiritual traditions for generations. The temple started as a simple shrine under the Hoysala
-                            rulers in the 12th century, and was later expanded by the Vijayanagara empire and the Wadiyar kings.
-                        </p>
-                        <p>
-                            In 1827, Maharaja Krishnaraja Wadiyar III funded a major renovation, building the iconic 7-tier, 40-meter-tall Dravidian entrance tower (gopuram) topped with golden finials. Halfway up the stone steps of the hill sits a magnificent, massive monolithic
-                            sculpture of the Nandi bull, carved from a single granite rock in 1659, which remains a landmark of historical stone craftsmanship.
-                        </p>
+            <!-- 02: Jaganmohan Palace -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Jaganmohan Palace"
+                     data-panorama-url="https://www.google.com/maps/embed?pb=!4v1795497461486!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0UzX1duUnc.!2m2!1d12.30675834563372!2d76.65028267198936!3f293.6796403762737!4f10.389949390935172!5f0.7820865974627469">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
                     </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/81/97/e5/outside-view-of-the-palace.jpg?w=900&h=500&s=1" alt="Jaganmohan Palace View 1">
+                            <img src="https://media.tripinvites.com/places/mysore/jaganmohan-palace/amazing-view-of-jaganmohan-palace-featured-750x500.jpg" alt="Jaganmohan Palace View 2">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKJ5jx7PoB7s5zkk7zV0KJLqzOiIvEAxDMAYn60dw-lqdZJJBBDQoahTg&s=10" alt="Jaganmohan Palace View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
                 </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Chamundeshwari+Temple" target="_blank">Chamundi Hill Top, Mysuru Outskirts</a></p>
+                <div class="item-details">
+                    <span class="item-index">02 / 10</span>
+                    <h3 class="item-title">Jaganmohan Palace</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Built in 1861 as an alternate royal residence, it features a wonderful traditional wooden structure and now operates as a world-class art library gallery.
+                        </p>
+                        <div class="history-extended">
+                            <p>When the old wooden main palace was destroyed by fire in 1897, Jaganmohan Palace became the primary residence for the royal family while construction began on the new Amba Vilas Palace. This building is famous for its intricate three-story wooden framework and a massive frontage decorated with carvings of Hindu deities and royal processions.</p>
+                            <p>In 1915, under the direction of Maharaja Krishnaraja Wadiyar IV, the palace was converted into a public art gallery. It holds an exceptional collection of over 2,000 classic paintings, including legendary original artworks by Raja Ravi Varma.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available near the multi-level parking complex</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>7:30 AM – 9:00 PM | Free General Entry (Paid special queues available)</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>The Windflower Resort & Spa, Fortune JP Palace, silent Shores Resort</p>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Jaganmohan+Palace" target="_blank">Jobaiah Road, Subbarayanakere, Mysuru</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available inside ground-floor visitor complex</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>10:00 AM – 5:00 PM | ₹40 Entry Fee</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Metropole Mysore, Treebo Trend Spektrum Suites, Hotel Mayura Hoysala</p>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- 03: Chamundeshwari Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Chamundeshwari Temple"
+                     data-panorama-url="https://www.google.com/maps/embed?pb=!4v1795497663151!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2l0ZHYtSHc.!2m2!1d12.27249349643694!2d76.6710857716708!3f172.2603646381651!4f26.276952068861164!5f0.7820865974627469">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://www.inmysore.com/images/mysore-attractions/chamundeshwari-temple/sri-chamundeshwari-temple-mysore-hero.jpg" alt="Chamundeshwari Temple View 1">
+                            <img src="https://preview.redd.it/a-click-from-my-recent-visit-to-chamundeshwari-temple-mysore-v0-64wmz9zw6eye1.jpeg?auto=webp&s=f9751fe9ac3b3b199c32471462320ebab9b3067c" alt="Chamundeshwari Temple View 2">
+                            <img src="https://hindumirror.com/wp-content/uploads/2026/10/Sri-Chamundeshwari-Temple-Mysuru-Timings-and-Darshan-Guide.webp" alt="Chamundeshwari Temple View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 10</span>
+                    <h3 class="item-title">Chamundeshwari Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Perched atop Chamundi Hills, this ancient temple dating back to the 12th century features a towering Dravidian gopuram that looks over the valley plains.
+                        </p>
+                        <div class="history-extended">
+                            <p>Dedicated to Goddess Chamundeshwari, the fierce form of Shakti who defeated the demon king Mahishasura, this sacred hill shrine has been central to regional spiritual traditions for generations. The temple started as a simple shrine under the Hoysala rulers in the 12th century, and was later expanded by the Vijayanagara empire and the Wadiyar kings.</p>
+                            <p>In 1827, Maharaja Krishnaraja Wadiyar III funded a major renovation, building the iconic 7-tier, 40-meter-tall Dravidian entrance tower (gopuram) topped with golden finials. Halfway up the stone steps sits a massive monolithic sculpture of the Nandi bull carved in 1659.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chamundeshwari+Temple" target="_blank">Chamundi Hill Top, Mysuru Outskirts</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available near multi-level parking complex</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>7:30 AM – 9:00 PM | Free General Entry</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>The Windflower Resort & Spa, Fortune JP Palace, Silent Shores Resort</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: St. Philomena's Church -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="St. Philomena's Church"
+                     data-panorama-url="https://www.google.com/maps/embed?pb=!4v1795530123056!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRGNrNWZDdndF!2m2!1d12.32102927858739!2d76.65834843386921!3f6.7454734878046!4f15.271029621824155!5f0.7820865974627469">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R82Iv1DeBiTBc4DBGHcxnVvD45JsuMiO8VtAFQwGsNKSJcvafTDzbvr2g1U7NUkAaKKHsoM6XKaJlUYbSlpDBnM21Fkc64gnIskHUSwHAWnRJ62CZ-BECgODX764zuIkgGWnM=s680-w680-h510-rw" alt="St. Philomena's Church View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QyVdRk_Q9zS5WLkWfoI6WdSMZDJ8MUm5YiSpZdqAzvSMhlTVqTBAMsnmJHzbPpc-WdB83sGaj0czXwyVd4Fa1ilUggoh9idi_n2U3lx2s3UjsAimZ9LS-wy-RR-PQlAqwLPOk=s680-w680-h510-rw" alt="St. Philomena's Church View 2">
+                            <img src="https://dq1q7qkthxkc0.cloudfront.net/StaticMedia/51a5de69-74f7-4828-a3cd-078e86dc139a.jpg" alt="St. Philomena's Church View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 10</span>
+                    <h3 class="item-title">St. Philomena's Church</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            One of the tallest cathedrals in South Asia, featuring breathtaking Neo-Gothic architectural towers inspired directly by Germany's famous Cologne Cathedral.
+                        </p>
+                        <div class="history-extended">
+                            <p>St. Philomena's Church is a beautiful symbol of religious harmony and inclusive patronage in old Mysuru. Built in 1936 under the direction of Maharaja Krishnaraja Wadiyar IV, the cathedral was designed by a French architect named Daly to serve the city's growing Christian community.</p>
+                            <p>The cathedral features two massive 53-meter towers that define the city skyline, built using a classic cross-shaped layout. The main hall is adorned with delicate stained-glass windows imported from France, depicting key scenes from the life of Christ.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=St.+Philomena's+Church" target="_blank">Lashkar Mohalla, Ashoka Road, Mysuru</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available at back corner of church yard</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>5:00 AM – 6:00 PM | Free Entry</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Roopa Elite, Hotel Mayura Riverview Srirangapatna, Golden Landmark</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Lalitha Mahal Palace -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Lalitha Mahal Palace"
+                     data-panorama-url="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://www.lalithamahalpalace.co.in/wp-content/uploads/2018/03/dayview-1-1024x800.jpg" alt="Lalitha Mahal Palace View 1">
+                            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/2-lalitha-mahal-palace-mysuru-karnataka-attr-hero?qlt=82&ts=1742189361372" alt="Lalitha Mahal Palace View 2">
+                            <img src="https://images.indianexpress.com/2021/11/Lalitha-Mahal-Palace_Pti1.jpg" alt="Lalitha Mahal Palace View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 10</span>
+                    <h3 class="item-title">Lalitha Mahal Palace</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Built in 1921 by Maharaja Krishnaraja Wadiyar IV, its majestic pure white dome is modeled after St. Paul's Cathedral in London.
+                        </p>
+                        <div class="history-extended">
+                            <p>Set amidst expansive manicured lawns near the base of Chamundi Hills, the Lalitha Mahal Palace was built in 1921 specifically to host the Viceroy of India and other prominent European guests of the state. Designed by the visionary architect E.W. Fritchley, the building features an elegant layout with twin rows of grand columns.</p>
+                            <p>The interior is a showcase of European luxury, featuring a magnificent grand staircase made of imported Italian marble, tall crystal chandeliers, and premium wood paneling.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Lalitha+Mahal+Palace" target="_blank">Lalitha Mahal Palace Road, Siddhartha Layout</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available inside main heritage hotel lobby</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>10:00 AM – 6:00 PM | ₹100 Visitor Entry Fee</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Lalitha Mahal Palace Heritage Hotel, Jal Mahal Resort</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Srirangapatna Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Srirangapatna Fort"
+                     data-panorama-url="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://static.where-e.com/India/Karnataka_State/Srirangapatna-Light-And-Sound-Show_4ba47ce32327bb01cde45248a17a5a37.jpg" alt="Srirangapatna Fort View 1">
+                            <img src="https://www.mysoretourism.org.in/images/v2/tourist-places/srirangapatna-fort-tipus-fort-mysore//srirangapatna-fort-tipus-fort-2.jpg" alt="Srirangapatna Fort View 2">
+                            <img src="https://th-i.thgim.com/public/incoming/x40c5v/article65823749.ece/alternates/LANDSCAPE_1200/6702_28_8_2022_18_34_56_1_SRIRANGAPATNAFORT.JPG" alt="Srirangapatna Fort View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 10</span>
+                    <h3 class="item-title">Srirangapatna Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Located just outside Mysuru, this historic island fortress served as the military heart of Tipu Sultan's empire and a major center of Anglo-Mysore history.
+                        </p>
+                        <div class="history-extended">
+                            <p>Srirangapatna Fort is a massive island stronghold naturally protected by the split waters of the Kaveri River. Founded in 1454 by regional ruler Timmanna Nayaka, it was later fortified using advanced French engineering under Haider Ali and his son, Tipu Sultan.</p>
+                            <p>The complex contains old armory vaults, the deep Colonel Baillie Dungeon where British prisoners were held, and the historic spot where Tipu Sultan fought his final battle in 1799.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Srirangapatna+Fort" target="_blank">Srirangapatna Island Town, Mandya Border</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available near central railway entry plaza</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>8:00 AM – 6:00 PM | ₹20 Entry Fee</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Amblee Holiday Resort, KSTDC Mayura Riverview</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Keshava Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Keshava Temple (Somnathpur)"
+                     data-panorama-url="https://images.unsplash.com/photo-1598977123418-45f04b6168ba?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ020fBzmmWhnK4rJGHXaRfp0UcednPBFWdRQOiDsVWcg8l-W_dGJ91w04j&s=10" alt="Keshava Temple View 1">
+                            <img src="https://c8.alamy.com/comp/2M68WA0/heritage-architecture-1268-ad-hoysala-architecture-kesava-temple-at-somnathpur-village-45-km-fro-mysore-karnataka-india-2M68WA0.jpg">
+                            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Somnathpur%2C_Keshava_Temple_%289902722016%29.jpg/1280px-Somnathpur%2C_Keshava_Temple_%289902722016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Keshava Temple View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 10</span>
+                    <h3 class="item-title">Keshava Temple (Somnathpur)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A magnificent Hoysala triple-shrine temple consecrated in 1268, featuring extraordinary, detailed star-shaped geometric stone carvings.
+                        </p>
+                        <div class="history-extended">
+                            <p>Commissioned by Somanatha Dandanayaka, a high-ranking military commander under Hoysala King Narasimha III, this temple stands as a supreme example of historic soapstone architecture built on a raised star-shaped platform.</p>
+                            <p>Every surface of the temple walls is adorned with detailed bands of carvings depicting rows of charging elephants, cavalry riders, scenes from ancient epics, and delicate floral patterns.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Keshava+Temple+Somnathpur" target="_blank">Somnathpur Village, 38km East of Mysuru</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available inside ASI tourist reception center</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>9:00 AM – 5:30 PM | ₹25 Entry Fee</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Heritage Homestays Talakad, Radisson Blu Mysuru</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08: Jayalakshmi Vilas Mansion -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Jayalakshmi Vilas Mansion"
+                     data-panorama-url="https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T80Khhn5k11Y_UG5vyPTg8M7W91lTAXOPEYSkXCy_3CMfiQfmDW2V8yJOQK9jMQvFg2FZh2Zq-FZA18b5mxNNTbxkbiqKE1ALlMID52qHUpBpfvBq-9PyAG4i-0wlMfHTPZNh2t3p5Zjk=s680-w680-h510-rw" alt="Jayalakshmi Vilas Mansion View 1">
+                            <img src="https://www.mysoretourism.org.in/images/v2/tourist-places/jayalakshmi-vilas-palace-mysore//jayalakshmi-vilas-palace-2.jpg" alt="Jayalakshmi Vilas Mansion View 2">
+                            <img src="https://th-i.thgim.com/public/incoming/ff455j/article69634876.ece/alternates/FREE_1200/DSC_8160.JPG" alt="Jayalakshmi Vilas Mansion View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">08 / 10</span>
+                    <h3 class="item-title">Jayalakshmi Vilas Mansion</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Constructed in 1905 for Princess Jayalakshmani, this massive heritage complex contains over 300 ornate rooms filled with rare regional folk artifacts.
+                        </p>
+                        <div class="history-extended">
+                            <p>Built in 1905 by Maharaja Chamarajendra Wadiyar X for his eldest daughter, Princess Jayalakshmani, this mansion was designed to harmonize with the rolling hills of Kukkarahalli Lake.</p>
+                            <p>Restored in 2002 by the University of Mysore, it now houses an exceptional folklore museum displaying traditional shadow puppets, ceremonial costumes, and wooden processional carts.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Jayalakshmi+Vilas+Mansion" target="_blank">Manasagangotri Campus, Bogadi Road, Mysuru</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available inside University Postgraduate block</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>10:00 AM – 5:00 PM | ₹20 Entry Fee (Closed Sundays)</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>The Premier Hotel, Fairfield by Marriott, Royal Orchid</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09: Cheluvamba Mansion -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Cheluvamba Mansion"
+                     data-panorama-url="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHHqS6342AuECb2LnNsbvCm76ApwToJ4waRBBvYKSXHsy9xAe4OzeQqF9n&s=10" alt="Cheluvamba Mansion View 1">
+                            <img src="https://media.assettype.com/outlooktraveller/2024-05/5e38d81e-e71d-4b13-bd0a-084658f15713/Snapinsta.app_309211903_666114521617037_4065318569313492937_n_1080.jpg" alt="Cheluvamba Mansion View 2">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWcFyzBReph1XfX9_rVTlFAc8RYyvPIEjGVLmN-z8oeuEae3OLIQHYcE4&s=10" alt="Cheluvamba Mansion View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">09 / 10</span>
+                    <h3 class="item-title">Cheluvamba Mansion</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            An elegant palace designed for the third daughter of Maharaja Chamarajendra Wadiyar, now functioning as a premier national research facility.
+                        </p>
+                        <div class="history-extended">
+                            <p>The Cheluvamba Mansion was built in 1911 as a grand residence for Princess Cheluvajammanni. Surrounded by expansive botanical gardens, the building features elegant stone columns and broad terraces.</p>
+                            <p>Today, it serves as the central headquarters for the Central Food Technological Research Institute (CFTRI), standing as a proud landmark of early 20th-century royal architecture.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=CFTRI+Mysore" target="_blank">CFTRI Campus, near Mysuru Junction Station</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-no">No public access inside active research campus</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>Active Scientific Facility | External perimeter views</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotel MB International, Treebo Trend Royal Horizon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10: Brindavan Gardens -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Brindavan Gardens Fountain Complex"
+                     data-panorama-url="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://www.inmysore.com/images/mysore-attractions/brindavan-gardens/brindavan-gardens-evening-hero.jpg" alt="Brindavan Gardens View 1">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhLz36IJgeljeB-avxtE2ckOhFayIDrXg1wg_vbNZ-bMt8kIavUMqf95c&s=10" alt="Brindavan Gardens View 2">
+                            <img src="https://www.mysoretourism.org.in/images/v2/tourist-places/brindavan-gardens-mysore//brindavan-gardens-3.jpg" alt="Brindavan Gardens View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">10 / 10</span>
+                    <h3 class="item-title">Brindavan Gardens Fountain Complex</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Adjoining the historic KRS Dam, these symmetrical terraced gardens were engineered alongside early 20th-century water systems.
+                        </p>
+                        <div class="history-extended">
+                            <p>Envisioned by Sir Mirza Ismail, Diwan of Mysore, to complement the Krishna Raja Sagara (KRS) Dam engineered by Sir M. Visvesvaraya, construction began in 1927 and finished in 1932.</p>
+                            <p>Inspired by Mughal layouts, the gardens feature three symmetrical terraces with water fountains powered by natural dam pressure and a famous illuminated musical fountain show after sunset.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Brindavan+Gardens" target="_blank">KRS Dam Road, Krishna Raja Sagar, Mandya</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available near ticket booths & northern boat deck</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics & Entry</h4>
+                            <p>6:30 AM – 9:00 PM | ₹50 Entry Fee (Fountain show at sunset)</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Royal Orchid Brindavan Garden Palace, KSTDC Mayura KRS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="St Philomena Neo Gothic Spires">
-                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Altar and Crypt view inside">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Stained Glass Window Panels Close">
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>MYSURU IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback — experience the living grandeur, royal avenues, and timeless spirit of Mysuru.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="mysuruChronicleVideo" muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80">
+                        <source src="../videos/Mysuru.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleMysuruVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleMysuruMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
                 </div>
             </div>
-            <div class="item-details">
-                <span class="item-index">04 / 10</span>
-                <h3 class="item-title" id="place-st-philomena-s-church">St. Philomena's Church</h3>
+        </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        One of the tallest cathedrals in South Asia, featuring breathtaking Neo-Gothic architectural towers inspired directly by Germany's famous Cologne Cathedral.
+        <!-- Comprehensive Mysuru District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>MYSURU DISTRICT</span></h2>
+                <p>
+                    Known historically as <em>Mahishuru</em>, Mysuru district sits in the fertile Cauvery–Kabini river basin of southern Karnataka—a cradle of royal statecraft, classical music, culinary masterpieces, and centuries-old artisan guilds.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">1399 – 1947</div>
+                    <div class="stat-label">Wadiyar Royal Era</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">400+ Years</div>
+                    <div class="stat-label">Nada Habba Dasara Legacy</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">8+ GI Tags</div>
+                    <div class="stat-label">Protected Crafts & Crops</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Cauvery & Kabini</div>
+                    <div class="stat-label">Sacred River Lifelines</div>
+                </div>
+            </div>
+
+            <!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <!-- Pillar 1: History & Historical Milestones -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Royal History &amp; Heritage</h3>
+                    </div>
+                    <p class="pillar-intro">
+                        From ancient Gangavadi and Hoysala temple builders to one of India's most progressive princely states, Mysuru shaped modern South Indian governance and architecture.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            St. Philomena's Church is a beautiful symbol of religious harmony and inclusive patronage in old Mysuru. Built in 1936 under the direction of Maharaja Krishnaraja Wadiyar IV, the cathedral was designed by a French architect named Daly to serve the city's
-                            growing Christian community.
-                        </p>
-                        <p>
-                            The cathedral features two massive 53-meter towers that define the city skyline, built using a classic cross-shaped layout. The main hall is adorned with delicate stained-glass windows imported from France, which depict key scenes from the life of Christ.
-                            Beneath the grand altar lies a sacred underground crypt that holds a historic relic of Saint Philomena, drawing visitors from all walks of life.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Ancient &amp; Medieval Roots:</strong> Ruled successively by the Western Gangas of Talakad, Cholas, and the Hoysalas (who raised the star-shaped Keshava Temple at Somnathpur in 1268 CE).</li>
+                        <li><strong>The Wadiyar Dynasty (1399):</strong> Founded by Yaduraya and Krishnaraya; Raja Wadiyar I established the royal throne at Srirangapatna in 1610 and inaugurated the grand Dasara court.</li>
+                        <li><strong>Hyder Ali &amp; Tipu Sultan (1761–1799):</strong> Transformed Mysore into a formidable military power, pioneering iron-cased Mysorean rockets and resisting British expansion across four Anglo-Mysore Wars.</li>
+                        <li><strong>Model Princely State:</strong> Under Krishnaraja Wadiyar IV and Diwan Sir M. Visvesvaraya, Mysuru became the first Indian state to establish a Representative Assembly (1881), hydroelectric power from Shivanasamudra (1902), and the University of Mysore (1916).</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=St.+Philomena's+Church" target="_blank">Lashkar Mohalla, Ashoka Road, Mysuru</a></p>
+                <!-- Pillar 2: Grand Festivals -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals &amp; Royal Pageantry</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available at the back corner of the church yard</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>5:00 AM – 6:00 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Roopa Elite, Hotel Mayura Riverview Srirangapatna, Golden Landmark</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Lalitha Mahal Palace Exterior">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Grand Dining Hall and Chandeliers">
-                    <img src="https://images.unsplash.com/photo-1598977123418-45f04b6168ba?w=800" alt="Staircases and Italian Marble Pillar">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">05 / 10</span>
-                <h3 class="item-title" id="place-lalitha-mahal-palace">Lalitha Mahal Palace</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Built in 1921 by Maharaja Krishnaraja Wadiyar IV, its majestic pure white dome is modeled after St. Paul's Cathedral in London.
+                    <p class="pillar-intro">
+                        Celebrated as Karnataka's <em>Nada Habba</em> (State Festival), Mysuru's calendar blends Vedic temple rituals, classical concerts, and royal street processions.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            Set amidst expansive manicured lawns near the base of Chamundi Hills, the Lalitha Mahal Palace was built in 1921 specifically to host the Viceroy of India and other prominent European guests of the state. Designed by the visionary architect E.W. Fritchley,
-                            the building features an elegant layout with twin rows of grand columns.
-                        </p>
-                        <p>
-                            The interior is a showcase of European luxury, featuring a magnificent grand staircase made of imported Italian marble, tall crystal chandeliers, and premium wood paneling. The palace's grand ballroom has been converted into a historic dining room, allowing
-                            visitors to experience the stately elegance of Mysuru's old royal court.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Mysuru Dasara &amp; Jamboo Savari:</strong> A 10-day autumn celebration honoring Goddess Chamundeshwari's victory over Mahishasura, culminating in the Vijayadashami procession where the lead elephant carries the 750-kg Golden Howdah from Mysore Palace to Bannimantap.</li>
+                        <li><strong>Khasgi Durbar &amp; Palace Illumination:</strong> Every evening during Dasara (and Sunday nights year-round), nearly 100,000 incandescent bulbs turn Amba Vilas Palace into a glowing golden silhouette.</li>
+                        <li><strong>Vairamudi Brahmotsava (Melukote):</strong> A revered spring night festival where the deity Cheluvanarayana Swamy is adorned with the legendary diamond-studded Vairamudi crown safeguarded from the royal treasury.</li>
+                        <li><strong>Panchalinga Darshana (Talakad):</strong> A rare celestial festival held once every 7 to 12 years when five ancient Shiva temples buried beneath the Cauvery sand dunes at Talakad are unearthed for worship.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Lalitha+Mahal+Palace" target="_blank">Lalitha Mahal Palace Road, Siddhartha Layout, Mysuru</a></p>
+                <!-- Pillar 3: Special Food & Culinary Heritage -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Special Food &amp; Royal Kitchen</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available inside the main heritage hotel lobby</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>10:00 AM – 6:00 PM | ₹100 Visitor Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Lalitha Mahal Palace Heritage Hotel, Jal Mahal Resort, Royal Orchid Brindavan</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Srirangapatna Fort Moat Walls">
-                    <img src="https://images.unsplash.com/photo-1598977123418-45f04b6168ba?w=800" alt="Tipu Sultan Death Place Memorial">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Colonel Baillie Dungeon Vaults">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">06 / 10</span>
-                <h3 class="item-title" id="place-srirangapatna-fort">Srirangapatna Fort</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Located just outside Mysuru, this historic island fortress served as the military heart of Tipu Sultan's empire and a major center of Anglo-Mysore history.
+                    <p class="pillar-intro">
+                        Mysuru's cuisine balances delicate palace confectioneries with comforting South Karnataka breakfast classics and fragrant spice blends.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            Srirangapatna Fort is a massive island stronghold naturally protected by the split waters of the Kaveri River. Founded in 1454 by the regional ruler Timmanna Nayaka, it was later fortified using advanced French engineering under Haider Ali and his son,
-                            Tipu Sultan, making it one of India's strongest fortresses.
-                        </p>
-                        <p>
-                            The fort was the site of the historic fourth Anglo-Mysore War in 1799, which ended with the fall of Tipu Sultan and reshaped the history of southern India. The complex contains the old armory vaults, the deep Colonel Baillie Dungeon where British prisoners
-                            were held, and the historic spot where Tipu Sultan fought his final battle, making it an essential site for understanding the region's military history.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Mysore Pak:</strong> Invented inside the royal kitchen of Amba Vilas Palace by chef Kakasura Madappa for Maharaja Krishnaraja Wadiyar IV—crafted from roasted gram flour (besan), pure cow ghee, and sugar syrup.</li>
+                        <li><strong>Mysore Masala Dosa:</strong> Crisp, golden fermented rice-lentil crepe smeared inside with a fiery red garlic-chilli chutney and stuffed with spiced potato palya, served with coconut chutney.</li>
+                        <li><strong>Mylari Idli &amp; Khara Bath:</strong> Cloud-soft, melt-in-the-mouth steamed idlis topped with fresh white butter, paired alongside aromatic semolina Khara Bath and Kesari Bath (Chow Chow Bath).</li>
+                        <li><strong>Nanjangud Rasabale &amp; Chiroti:</strong> The GI-tagged Nanjangud banana prized for its honeyed aroma, alongside flaky layered Chiroti pastries dusted with cardamom sugar and warm almond milk.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Srirangapatna+Fort" target="_blank">Srirangapatna Island Town, Mandya District Border</a></p>
+                <!-- Pillar 4: Arts, Crafts & Living Culture -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Arts, Crafts &amp; Living Culture</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available near the central railway station entry plaza</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>8:00 AM – 6:00 PM | ₹20 Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Amblee Holiday Resort, KSTDC Mayura Riverview Srirangapatna</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1598977123418-45f04b6168ba?w=800" alt="Somnathpur Star Shape Foundation">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Intricate Soapstone Carved Shrines">
-                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800" alt="Ceiling Ornate Carving Panels">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">07 / 10</span>
-                <h3 class="item-title" id="place-keshava-temple-somnathpur">Keshava Temple (Somnathpur)</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        A magnificent Hoysala triple-shrine temple consecrated in 1268, featuring extraordinary, detailed star-shaped geometric stone carvings.
+                    <p class="pillar-intro">
+                        Generations of royal patronage nurtured distinctive schools of painting, silk weaving, woodcraft, and wellness traditions that thrive today.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            Commissioned by Somanatha Dandanayaka, a high-ranking military commander under Hoysala King Narasimha III, this temple stands as a supreme example of historic soapstone architecture. The temple is built on a raised star-shaped platform and features three
-                            separate shrines dedicated to the forms of Krishna: Keshava, Janardhana, and Venugopala.
-                        </p>
-                        <p>
-                            Every surface of the temple walls is adorned with detailed bands of carvings depicting rows of charging elephants, cavalry riders, scenes from ancient epics, and delicate floral patterns. The ceilings feature deep, layered dome carvings that look like
-                            opening lotus blossoms, showcasing the unmatched precision of medieval stone carvers.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Mysore Silk Sarees:</strong> Woven at the heritage KSIC factory (est. 1912) using 100% pure mulberry silk and genuine gold-silver zari borders that resist tarnishing for decades.</li>
+                        <li><strong>Mysore Traditional Painting:</strong> Celebrated for delicate brushwork, natural mineral pigments, and raised <em>gesso</em> work covered in pure gold leaf depicting Hindu epics.</li>
+                        <li><strong>Rosewood Inlay &amp; Ganjifa Art:</strong> Intricate ivory-tone wood inlay depicting rural life and royal processions, alongside hand-painted circular Ganjifa playing cards.</li>
+                        <li><strong>Carnatic Music &amp; Ashtanga Yoga:</strong> A premier seat of classical Carnatic music and literature, and the global birthplace of modern Ashtanga Vinyasa Yoga popularized from Mysuru.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Keshava+Temple+Somnathpur" target="_blank">Somnathpur Village, 38km East of Mysuru City</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available inside the ASI tourist reception center</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>9:00 AM – 5:30 PM | ₹25 Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Tents N Trails Coorg, Heritage Homestays Talakad, Radisson Blu Mysuru</p>
-                    </div>
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Mysuru -->
+            <div class="gi-treasures-box">
+                <h3>Geographical Indication (GI) Certified Treasures of Mysuru</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🧵 Mysore Silk</span>
+                    <span class="gi-chip">🧼 Mysore Sandalwood Oil &amp; Soap</span>
+                    <span class="gi-chip">🪵 Mysore Rosewood Inlay</span>
+                    <span class="gi-chip">🖼️ Mysore Traditional Paintings</span>
+                    <span class="gi-chip">🃏 Mysore Ganjifa Cards</span>
+                    <span class="gi-chip">🍌 Nanjangud Banana (Rasabale)</span>
+                    <span class="gi-chip">🍃 Mysore Betel Leaf (Chiguru)</span>
+                    <span class="gi-chip">🌺 Mysore Mallige (Jasmine)</span>
                 </div>
             </div>
-        </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Jayalakshmi Vilas Front Porch">
-                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800" alt="Folklore Museum Artefacts Hall">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Ornate Corinthian Pillar Columns">
-                </div>
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
             </div>
-            <div class="item-details">
-                <span class="item-index">08 / 10</span>
-                <h3 class="item-title" id="place-jayalakshmi-vilas-mansion">Jayalakshmi Vilas Mansion</h3>
+        </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Constructed in 1905 for Princess Jayalakshmani, this massive heritage complex contains over 300 ornate rooms filled with rare regional folk artifacts.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            Built in 1905 by Maharaja Chamarajendra Wadiyar X for his eldest daughter, Princess Jayalakshmani, this mansion was designed to harmonize with the rolling hills of Kukkarahalli Lake. The building features grand Corinthian columns, decorated plaster borders,
-                            and beautiful internal courtyards with carved wooden pillars.
-                        </p>
-                        <p>
-                            In 2002, the structure was carefully restored by the University of Mysore using funding from the Infosys Foundation. It now houses an exceptional folklore museum that displays thousands of rare artifacts, including traditional shadow puppets, ceremonial
-                            regional costumes, large wooden processional carts, and ancient tools, preserving the folk heritage of Karnataka.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Jayalakshmi+Vilas+Mansion" target="_blank">Manasagangotri University Campus, Bogadi Road, Mysuru</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available inside the University Postgraduate Center block</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>10:00 AM – 5:00 PM | ₹20 Entry Fee (Closed on Sundays)</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>The Premier Hotel, Fairfield by Marriott, Royal Orchid Metropole</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800" alt="Cheluvamba Mansion Palatial Gables">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Manicured Research Center Gardens">
-                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800" alt="Arched Administrative Colonnades">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">09 / 10</span>
-                <h3 class="item-title" id="place-cheluvamba-mansion">Cheluvamba Mansion</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        An elegant palace designed for the third daughter of Maharaja Chamarajendra Wadiyar, now functioning as a premier national research facility.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            The Cheluvamba Mansion was built in 1911 as a grand residence for Princess Cheluvajammanni. Surrounded by expansive botanical gardens, the building features elegant stone columns, majestic entrance gates, and broad terraces designed to keep the interiors
-                            cool throughout the year.
-                        </p>
-                        <p>
-                            Shortly after independence, the royal family transitioned the estate to the Government of India. Today, it serves as the central headquarters for the Central Food Technological Research Institute (CFTRI). While the inside rooms are reserved for scientific
-                            research, the grand exterior stands as a proud example of early 20th-century royal residential architecture.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=CFTRI+Mysore" target="_blank">CFTRI Campus, near Mysuru Junction Railway Station</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-no">No public access inside the active research campus</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>Active Scientific Facility | External views from the perimeter roads only</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel MB International, Treebo Trend Royal Horizon, Radisson Blu</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Brindavan Gardens Fountain Terraces">
-                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800" alt="Musical Fountain Night Show">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Beauty_of_Krishna_Raja_Sagara_Dam_at_evening.jpg/960px-Beauty_of_Krishna_Raja_Sagara_Dam_at_evening.jpg" alt="KRS Dam Granite Sluice Gates">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">10 / 10</span>
-                <h3 class="item-title" id="place-brindavan-gardens-fountain-complex">Brindavan Gardens Fountain Complex</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Adjoining the historic KRS Dam, these symmetrical terraced gardens were engineered alongside early 20th-century water systems.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            The creation of Brindavan Gardens was envisioned by Sir Mirza Ismail, the visionary Diwan of Mysore, to complement the massive Krishna Raja Sagara (KRS) Dam built by pioneering engineer Sir M. Visvesvaraya. Inspired by traditional Mughal layouts, construction
-                            on the terraced gardens began in 1927 and was completed in 1932.
-                        </p>
-                        <p>
-                            The gardens feature a series of three symmetrical terraces with water fountains powered by the natural pressure of the dam. The park is famous for its pioneering musical fountain show, which combines synchronized water jets, music, and colorful lights,
-                            representing the progressive landscape engineering and civic vision of early modern Mysuru.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Brindavan+Gardens" target="_blank">KRS Dam Road, Krishna Raja Sagar, Mandya District</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available near the main ticket booths and the northern boat deck</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>6:30 AM – 9:00 PM | ₹50 Entry Fee (Fountain show starts after sunset)</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Royal Orchid Brindavan Garden Palace, KSTDC Hotel Mayura KRS</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
+    </main>
 
     <script>
+        // 1. Read More Accordion Toggle
         function toggleHistory(button) {
             const wrapper = button.closest('.history-wrapper');
             wrapper.classList.toggle('expanded');
-            if (wrapper.classList.contains('expanded')) {
-                button.textContent = "Read Less";
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Mysuru.mp4
+        const mysuruVideo = document.getElementById('mysuruChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!mysuruVideo) return;
+            if (mysuruVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
             } else {
-                button.textContent = "Read More";
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = mysuruVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleMysuruVideo() {
+            if (!mysuruVideo) return;
+            if (mysuruVideo.paused) {
+                userManuallyPaused = false;
+                mysuruVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                mysuruVideo.pause();
+                updateVideoButtons();
             }
         }
+
+        function toggleMysuruMute() {
+            if (!mysuruVideo) return;
+            mysuruVideo.muted = !mysuruVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (mysuruVideo) {
+            mysuruVideo.addEventListener('click', toggleMysuruVideo);
+            mysuruVideo.addEventListener('play', updateVideoButtons);
+            mysuruVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                mysuruVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!mysuruVideo.paused) {
+                                mysuruVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(mysuruVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
     </script>
 
-
-    <script>
-    (function(){
-        var hash = window.location.hash;
-        if (!hash || !hash.startsWith('#place-')) return;
-        var id = hash.slice(1);
-        var el = document.getElementById(id);
-        if (!el) return;
-        setTimeout(function(){
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.style.outline = '2px solid #D4A843';
-            el.style.outlineOffset = '4px';
-            setTimeout(function(){ el.style.outline = 'none'; }, 2500);
-        }, 400);
-    })();
-    </script>
 </body>
-
 </html>

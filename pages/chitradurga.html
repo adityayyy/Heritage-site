@@ -4,912 +4,2123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chitradurga — Premium Heritage Chronicle</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Chitradurga — Fort of Seven Circles &amp; Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-         :root {
-            --terracotta: #D4A843;
-            --gold: #D4A843;
-            --bg-dark: #0B0B0F;
-            --card-dark: #16161C;
-            --border-glow: rgba(212, 168, 67, 0.18);
-            --text-light: #EDEEF2;
-            --text-muted: #9A9AA8;
+        :root {
+            --terracotta: #E8651A;
+            --gold: #C9A84C;
+            --gold-bright: #F3D57C;
+            --bg-dark: #06090E;
+            --card-dark: rgba(13, 20, 32, 0.72);
+            --border-glow: rgba(201, 168, 76, 0.25);
+            --text-light: #F0EDE8;
+            --text-muted: rgba(240, 237, 232, 0.65);
         }
-        
-        *,
-        *::before,
-        *::after {
+
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: var(--bg-dark);
             color: var(--text-light);
             font-family: 'DM Sans', sans-serif;
             font-weight: 300;
             line-height: 1.6;
-            padding: 60px 8%;
             overflow-x: hidden;
         }
-        /* Editorial Header Design */
-        
+
+        /* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+        /* Subtle Film Grain Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+        }
+
+        /* Top Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold-bright));
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Cinematic Full-Screen Video Hero Section */
+        .hero-section {
+            position: relative;
+            height: 92vh;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 8%;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.45) contrast(1.1);
+            animation: slowZoom 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(6, 9, 14, 0.6) 0%,
+                rgba(6, 9, 14, 0.25) 45%,
+                rgba(6, 9, 14, 0.98) 100%
+            );
+            z-index: 0;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 35px;
+            left: 8%;
+            right: 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
         .back-btn {
             display: inline-flex;
             align-items: center;
-            color: var(--terracotta);
+            gap: 8px;
+            color: var(--text-light);
+            background: rgba(13, 20, 32, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            padding: 10px 20px;
+            border-radius: 30px;
             text-decoration: none;
             font-size: 12px;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            margin-bottom: 50px;
             font-weight: 600;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
         }
-        
+
         .back-btn:hover {
-            transform: translateX(-5px);
-        }
-        
-        .header {
-            margin-bottom: 60px;
-            text-align: center;
-            position: relative;
-        }
-        
-        .header::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: var(--gold);
-            margin: 30px auto 0;
-        }
-        
-        .header h1 {
-            font-family: 'Fraunces', serif;
-            font-size: 60px;
-            font-weight: 700;
-            letter-spacing: 5px;
-            line-height: 1.1;
-        }
-        
-        .header h1 span {
+            border-color: var(--terracotta);
             color: var(--terracotta);
+            transform: translateX(-4px);
         }
-        /* Narrative Intro Box */
-        
+
+        .hero-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            z-index: 2;
+            padding: 6px 18px;
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            border-radius: 20px;
+            background: rgba(6, 9, 14, 0.5);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(38px, 6.2vw, 78px);
+            font-weight: 700;
+            letter-spacing: 6px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 670px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 30px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-decoration: none;
+            animation: floatPulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* Main Page Container */
+        .main-container {
+            padding: 80px 8% 120px;
+        }
+
+        /* Glassmorphic Intro Chronicle Box */
         .intro-chronicle {
-            max-width: 850px;
-            margin: 0 auto 100px;
+            max-width: 900px;
+            margin: 0 auto 120px;
             text-align: center;
             background: var(--card-dark);
-            padding: 40px;
-            border-radius: 4px;
+            backdrop-filter: blur(16px);
+            padding: 50px 45px;
+            border-radius: 12px;
             border: 1px solid var(--border-glow);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            position: relative;
         }
-        
-        .intro-chronicle h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 24px;
+
+        .intro-chronicle::before {
+            content: '✦';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-dark);
             color: var(--gold);
-            margin-bottom: 20px;
-            letter-spacing: 2px;
+            padding: 0 14px;
+            font-size: 18px;
         }
-        
+
+        .intro-chronicle h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            color: var(--gold-bright);
+            margin-bottom: 18px;
+            letter-spacing: 3px;
+        }
+
         .intro-chronicle p {
-            font-size: 15px;
+            font-size: 15.5px;
             color: var(--text-muted);
-            line-height: 1.8;
+            line-height: 1.85;
         }
-        /* One-by-One Alternating Layout */
-        
+
+        /* One-by-One Alternating Heritage Flow */
         .heritage-flow {
             display: flex;
             flex-direction: column;
-            gap: 140px;
+            gap: 150px;
         }
-        
+
         .heritage-item {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 70px;
-            align-items: flex-start;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 65px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
+
+        .heritage-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .heritage-item:nth-child(even) {
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: 0.85fr 1.15fr;
         }
-        
+
         .heritage-item:nth-child(even) .item-gallery-wrapper {
             order: 2;
         }
-        /* Smooth Pure CSS Slider Component */
-        
+
+        /* Unified 3-Image Sliding Gallery Container */
         .item-gallery-wrapper {
             position: relative;
             width: 100%;
-            border-radius: 4px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            background: #090D16;
+            cursor: pointer;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
-        
+
+        .item-gallery-wrapper:hover {
+            border-color: rgba(232, 101, 26, 0.65);
+            box-shadow: 0 35px 75px rgba(232, 101, 26, 0.18);
+            transform: translateY(-4px);
+        }
+
+        .slider-viewport {
+            position: relative;
+            width: 100%;
+            height: 490px;
+            overflow: hidden;
+        }
+
         .slider-container {
             display: flex;
             width: 300%;
+            height: 100%;
             animation: slideShow 16s infinite ease-in-out;
         }
-        
+
+        .item-gallery-wrapper:hover .slider-container {
+            animation-play-state: paused;
+        }
+
         .slider-container img {
             width: 33.333%;
-            height: 520px;
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s ease;
         }
-        /* Staggered animation offsets per card to avoid uniform sliding */
-        
-        .heritage-item:nth-child(2n) .slider-container {
-            animation-delay: 2s;
+
+        .item-gallery-wrapper:hover .slider-container img {
+            transform: scale(1.03);
         }
-        
-        .heritage-item:nth-child(3n) .slider-container {
-            animation-delay: 4s;
-        }
-        
-        .heritage-item:nth-child(4n) .slider-container {
-            animation-delay: 6s;
-        }
-        
+
+        .heritage-item:nth-child(2n) .slider-container { animation-delay: 2s; }
+        .heritage-item:nth-child(3n) .slider-container { animation-delay: 4s; }
+        .heritage-item:nth-child(4n) .slider-container { animation-delay: 6s; }
+
         @keyframes slideShow {
-            0%,
-            25% {
-                transform: translateX(0%);
-            }
-            30%,
-            55% {
-                transform: translateX(-33.333%);
-            }
-            60%,
-            90% {
-                transform: translateX(-66.666%);
-            }
-            95%,
-            100% {
-                transform: translateX(0%);
-            }
+            0%, 25% { transform: translateX(0%); }
+            30%, 55% { transform: translateX(-33.333%); }
+            60%, 90% { transform: translateX(-66.666%); }
+            95%, 100% { transform: translateX(0%); }
         }
-        /* Content Elements */
-        
+
+        .slider-viewport::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+        }
+
+        /* Floating HUD Badges on Sliding Images */
+        .media-hud-top {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .badge-360 {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 9, 14, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(201, 168, 76, 0.45);
+            color: var(--gold-bright);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .spin-icon {
+            display: inline-block;
+            animation: spin360 6s linear infinite;
+        }
+
+        @keyframes spin360 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .click-360-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 9, 14, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(232, 101, 26, 0.55);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            pointer-events: none;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .item-gallery-wrapper:hover .click-360-hint {
+            background: var(--terracotta);
+            border-color: var(--gold-bright);
+            transform: translateX(-50%) scale(1.04);
+        }
+
+        /* Full-Screen 360° Lightbox Modal */
+        .lightbox-360-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(4, 6, 10, 0.97);
+            backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .lightbox-360-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 4%;
+            background: rgba(6, 9, 14, 0.95);
+            border-bottom: 1px solid var(--border-glow);
+            z-index: 10;
+        }
+
+        .lightbox-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lightbox-title-group h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lb-btn {
+            background: rgba(13, 20, 32, 0.85);
+            border: 1px solid var(--border-glow);
+            color: var(--text-light);
+            padding: 9px 18px;
+            border-radius: 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lb-btn:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .lb-close-btn {
+            background: rgba(232, 101, 26, 0.18);
+            border: 1px solid var(--terracotta);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .lb-close-btn:hover {
+            background: var(--terracotta);
+            color: #fff;
+        }
+
+        .lightbox-stage-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Iframe Mode for Google Maps 360° Embed Links */
+        .lightbox-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: none;
+        }
+
+        /* Panoramic Image Mode for Direct 360° Image URLs */
+        .lightbox-panorama-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            display: none;
+        }
+
+        .lightbox-panorama-stage:active {
+            cursor: grabbing;
+        }
+
+        .lightbox-panorama-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 200%;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+            will-change: transform;
+        }
+
+        .lightbox-footer-hint {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 9, 14, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            color: var(--gold-bright);
+            padding: 9px 22px;
+            border-radius: 24px;
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Content Details */
         .item-details {
             display: flex;
             flex-direction: column;
         }
-        
+
         .item-index {
-            font-family: 'Fraunces', serif;
-            font-size: 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
             color: var(--terracotta);
             font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: 3px;
+            margin-bottom: 10px;
+            letter-spacing: 3.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        
+
+        .item-index::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background: var(--terracotta);
+            opacity: 0.6;
+        }
+
         .item-title {
-            font-family: 'Fraunces', serif;
-            font-size: 34px;
-            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 700;
             margin-bottom: 18px;
             color: #FFF;
             line-height: 1.2;
             letter-spacing: 1px;
         }
+
         /* Read More History System */
-        
         .history-wrapper {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
-        
+
         .history-base {
-            color: var(--text-muted);
-            font-size: 15px;
+            color: rgba(240, 237, 232, 0.82);
+            font-size: 15.5px;
             line-height: 1.8;
         }
-        
+
         .history-extended {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            transition: max-height 0.55s cubic-bezier(0, 1, 0, 1);
             color: var(--text-muted);
             font-size: 15px;
             line-height: 1.8;
         }
-        
+
         .history-extended p {
-            margin-top: 12px;
+            margin-top: 14px;
         }
-        
+
         .history-wrapper.expanded .history-extended {
             max-height: 1200px;
             transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
         }
-        
+
         .read-more-trigger {
             display: inline-flex;
             align-items: center;
             background: none;
             border: none;
-            color: var(--gold);
-            font-family: 'Fraunces', serif;
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 2px;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 14px;
             padding: 4px 0;
             text-transform: uppercase;
             transition: color 0.3s;
         }
-        
+
         .read-more-trigger:hover {
             color: var(--terracotta);
         }
-        
+
         .read-more-trigger::after {
             content: ' +';
             font-weight: bold;
+            margin-left: 4px;
         }
-        
+
         .history-wrapper.expanded .read-more-trigger::after {
-            content: ' -';
+            content: ' −';
         }
-        /* Utility Grid Information Box */
-        
+
+        /* Glassmorphic Utility Grid */
         .utility-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 20px;
             background: var(--card-dark);
+            backdrop-filter: blur(14px);
             padding: 24px;
-            border-radius: 4px;
+            border-radius: 10px;
             border: 1px solid var(--border-glow);
-            margin-top: 15px;
+            margin-top: 10px;
         }
-        
+
         .util-meta h4 {
-            font-family: 'Fraunces', serif;
+            font-family: 'Cinzel', serif;
             font-size: 11px;
             text-transform: uppercase;
             color: var(--gold);
             letter-spacing: 1.5px;
             margin-bottom: 6px;
         }
-        
+
         .util-meta p {
             font-size: 13.5px;
-            color: #EDEEF2;
+            color: #F0EDE8;
             font-weight: 400;
         }
-        
+
         .util-meta a {
             color: var(--terracotta);
             text-decoration: none;
             font-weight: 500;
             transition: opacity 0.2s;
         }
-        
+
         .util-meta a:hover {
-            opacity: 0.8;
+            opacity: 0.85;
             text-decoration: underline;
         }
-        /* Infrastructure Badges */
-        
+
         .badge {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
             font-size: 11px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
-        
+
         .badge-yes {
-            background: rgba(46, 204, 113, 0.12);
+            background: rgba(46, 204, 113, 0.14);
             color: #2ecc71;
-            border: 1px solid rgba(46, 204, 113, 0.2);
+            border: 1px solid rgba(46, 204, 113, 0.28);
         }
-        
+
         .badge-no {
-            background: rgba(231, 76, 60, 0.12);
+            background: rgba(231, 76, 60, 0.14);
             color: #e74c3c;
-            border: 1px solid rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.28);
         }
-        /* Responsive Systems */
-        
+
+        /* Closing Visual Chronicle Video Showcase */
+        .closing-video-section {
+            max-width: 1120px;
+            margin: 150px auto 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .closing-video-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .closing-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .closing-divider::before,
+        .closing-divider::after {
+            content: '';
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .closing-divider span {
+            color: var(--gold-bright);
+            font-size: 16px;
+        }
+
+        .closing-video-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .closing-video-header h2 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .closing-video-header p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            max-width: 640px;
+            margin: 0 auto 42px;
+            line-height: 1.75;
+        }
+
+        .video-showcase-frame {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card-dark);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(232, 101, 26, 0.12);
+            padding: 12px;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .video-showcase-frame:hover {
+            border-color: rgba(232, 101, 26, 0.6);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.9), 0 0 55px rgba(232, 101, 26, 0.2);
+        }
+
+        .video-showcase-inner {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #04060A;
+        }
+
+        .video-showcase-inner video {
+            width: 100%;
+            max-height: 620px;
+            display: block;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Custom Play / Pause & Sound HUD Controls on Chitradurga Video */
+        .video-controls-hud {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .video-control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .vid-hud-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 9, 14, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 168, 76, 0.45);
+            color: var(--gold-bright);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .vid-hud-btn:hover {
+            background: var(--terracotta);
+            border-color: var(--gold-bright);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .video-status-pill {
+            background: rgba(6, 9, 14, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(240, 237, 232, 0.85);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+        }
+
+        /* Chitradurga District Deep Cultural Encyclopedia Section */
+        .district-encyclopedia {
+            max-width: 1240px;
+            margin: 140px auto 0;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .district-encyclopedia.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .encyclopedia-header {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 65px;
+        }
+
+        .encyclopedia-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            letter-spacing: 3.5px;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .encyclopedia-header h2 span {
+            background: linear-gradient(135deg, var(--terracotta), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .encyclopedia-header p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            line-height: 1.8;
+        }
+
+        /* Quick District Stats Strip */
+        .district-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 55px;
+        }
+
+        .stat-pill-card {
+            background: var(--card-dark);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .stat-pill-card .stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .stat-pill-card .stat-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        /* 2x2 Pillar Cards (History, Festivals, Food, Arts & Culture) */
+        .culture-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .pillar-card {
+            background: var(--card-dark);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 38px 34px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(232, 101, 26, 0.55);
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .pillar-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(232, 101, 26, 0.14);
+            border: 1px solid rgba(232, 101, 26, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .pillar-top h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--gold-bright);
+            letter-spacing: 1.5px;
+        }
+
+        .pillar-intro {
+            color: rgba(240, 237, 232, 0.85);
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .pillar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pillar-list li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 14.2px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .pillar-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--terracotta);
+            font-size: 11px;
+        }
+
+        .pillar-list li strong {
+            color: #FFF;
+            font-weight: 600;
+        }
+
+        /* GI-Tagged Treasures Banner */
+        .gi-treasures-box {
+            margin-top: 36px;
+            background: linear-gradient(135deg, rgba(232, 101, 26, 0.12), rgba(13, 20, 32, 0.85));
+            border: 1px solid rgba(201, 168, 76, 0.38);
+            border-radius: 14px;
+            padding: 34px 36px;
+        }
+
+        .gi-treasures-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .gi-tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .gi-chip {
+            background: rgba(6, 9, 14, 0.78);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .closing-footer-nav {
+            margin-top: 64px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
         @media (max-width: 1100px) {
-            body {
-                padding: 50px 4%;
+            .main-container {
+                padding: 60px 5% 90px;
             }
             .heritage-item,
             .heritage-item:nth-child(even) {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 36px;
             }
             .heritage-item:nth-child(even) .item-gallery-wrapper {
                 order: 0;
             }
-            .slider-container img {
+            .slider-viewport {
                 height: 380px;
             }
-            .header h1 {
-                font-size: 44px;
+            .item-title {
+                font-size: 28px;
+            }
+            .culture-pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .district-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* Nocturne extras */
-        body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E"); }
-        ::selection { background: #D4A843; color: #0B0B0F; }
-        .slider-container img { filter: saturate(0.88) contrast(1.02) brightness(0.92); }
-
-        /* Neo-retro cinematic refinements */
-        .header h1 { font-weight: 500; letter-spacing: -1px; }
-        .header h1 span { font-style: italic; font-weight: 400; }
-        .intro-chronicle h2,
-        .item-title { font-weight: 500; letter-spacing: 0; }
-        .item-index { font-style: italic; font-weight: 400; letter-spacing: 0; }
-        .back-btn { letter-spacing: 4px; font-weight: 500; }
+        @media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
     </style>
-<link rel="stylesheet" href="../responsive.css">
+    <link rel="stylesheet" href="../responsive.css">
 </head>
 
 <body>
 
-    <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
 
-    <div class="header">
-        <h1>CHITRADURGA <span>CHRONICLES</span></h1>
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click &amp; drag inside to look around 360° • Press ESC to return</div>
     </div>
 
-    <div class="intro-chronicle">
-        <h2>History of the Stone Fortress</h2>
-        <p>Chitradurga is defined by its legendary fortification history. Ruled by the Rashtrakutas, the Chalukyas, and later brought to prominence by the legendary Nayakas of Chitradurga, the city centers around a vast stone hill-fortress. Its structural
-            and architectural design remains an unconquered paradigm of medieval military intelligence.</p>
-    </div>
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://www.vikipandit.com/wp-content/uploads/Chitradurga-Fort-jpg.webp">
+            <source src="../videos/Chitradurga.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
 
-    <div class="heritage-flow">
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://i.pinimg.com/1200x/8f/26/f2/8f26f2d6e73127f3452ffa9e1ff4c5c4.jpg" alt="Chitradurga Fort Ramparts">
-                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800" alt="Concentric Stone Walls">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Fort Overhead View">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">01 / 10</span>
-                <h3 class="item-title" id="place-chitradurga-fort-elu-suttina-kote">Chitradurga Fort (Elu Suttina Kote)</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        A legendary fortification engineered with seven concentric rows of high-walled defensive stone structures, 19 entry gateways, and 38 back doors designed to stall hostile cavalry.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            The fort was constructed in phases between the 10th and 18th centuries by the dynastic lines of the Rashtrakutas, Chalukyas, and Hoysalas, and later substantially fortified by the Nayakas of Chitradurga. The architectural masterstroke lies in its opportunistic
-                            use of the natural granitic boulder formations, transforming jagged hills into an integrated defensive labyrinth.
-                        </p>
-                        <p>
-                            The "seven rounds" (Elu Suttina) were laid out in zigzag pathways ensuring that invading forces could never achieve a straight-line battering ram trajectory against the massive timber gates. It features sophisticated rainwater harvest reservoirs (Kalyanis)
-                            tucked deep into stone depressions, which supplied water across years of absolute military siege.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Chitradurga+Fort" target="_blank">Chitradurga Town Center</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available Near Ticket Counter</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>8:00 AM – 6:00 PM | ₹25 Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel Amogha International, Deepanjali Residency, Naveen Regency</p>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-badge">Kallina Kote • Fort of Seven Circles</div>
+        <div class="hero-content">
+            <h1>CHITRADURGA <span>CHRONICLES</span></h1>
+            <p class="hero-subtitle">
+                Scale the legendary seven-ringed granite citadel of Madakari Nayaka, trace Onake Obavva's heroic defense, and explore prehistoric rock-cut sanctuaries across the Deccan boulder hills.
+            </p>
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800" alt="Obavanna Kindi Crevice">
-                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Stone Guard Post Outside Kindi">
-                    <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800" alt="Inside Fort Crevice Pathway">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">02 / 10</span>
-                <h3 class="item-title" id="place-onake-obavanna-kindi">Onake Obavanna Kindi</h3>
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        The historic, narrow rock aperture within the fort where a single brave woman successfully neutralised invading enemy troops using a heavy wooden kitchen pestle.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            During the high-stakes siege of the fort by Hyder Ali in the late 18th century, a tactical vulnerability was discovered—a narrow cleft in the boulders through which a single soldier could squeeze at a time. While the guard of the post went down for his
-                            midday meal, his wife, Obavanna, went to gather water nearby and noticed the silent advance of enemy soldiers emerging from the opening.
-                        </p>
-                        <p>
-                            Armed only with an 'Onake' (a heavy wooden log pestle used for crushing grain), she hid behind the lip of the crevice. As each soldier emerged, she dealt a fatal blow to their head, pulling the bodies aside to keep the passage clear for the next unsuspecting
-                            soldier. Her exceptional bravery saved the fort for that day, and the crack remains a highly revered monument of Kannada historic heritage.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
+    <main class="main-container" id="chronicle-start">
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Obavanna+Kindi+Chitradurga" target="_blank">Middle Enclosure, Chitradurga Fort</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-no">None inside this sector</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>Included in Fort Tour | Free Entry (With Fort Ticket)</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel Maurya Comforts, Hotel Maruthi Heritage</p>
-                    </div>
-                </div>
-            </div>
+        <div class="intro-chronicle">
+            <h2>The Fortress of Seven Concentric Circles</h2>
+            <p>Known locally as <em>Kallina Kote</em> (Fort of Stone) and <em>Elusuttina Kote</em> (Fort of Seven Circles), Chitradurga rises from a dramatic landscape of colossal granite boulders in central Karnataka. Ruled successively by the Rashtrakutas, Chalukyas, Hoysalas, Vijayanagara Emperors, and the valiant Palegar Nayakas led by Raja Madakari Nayaka V, the region stands immortalized for its hydraulic rainwater harvesting, secret tunnels, and the legendary courage of Onake Obavva.</p>
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Hidimbeshwara Temple Boulders">
-                    <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=800" alt="Rock-Cut Temple Entrance">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Hilltop Stone Temple Panorama">
+        <div class="heritage-flow">
+
+            <!-- 01: Chitradurga Fort (Elusuttina Kote) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Chitradurga Fort (Elusuttina Kote)"
+                     data-panorama-url="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Te4J4ilS3BKZMqeO8h_MbhUVFhciJ4OkD8x0kLox0YkQKQGx_r1s30MDzFMB-ho77b4g8AvPZmMr8pmxoWS4PQPla3LuuvarctIxXkCiZFa7Zlr3-Lk0QPH4MszorRmFCooJGf=s1360-w1360-h1020-rw" alt="Chitradurga Fort Ramparts View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R7GQHS0qNf7BQn6-G3ciWLsQblpoMAd2t-23aL3U98QamuisNBsMKord2Cb9cAt2pGFpvGxCQWhlhM4vFKEwFOlDZ5IX5dLMN93KjJ0gjaWbWFNEOutbub2UBLFk0j0iDxen8mlw=s1360-w1360-h1020-rw" alt="Chitradurga Fort Granite Bastions View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R13BWmUfFn1_h5HZd5Z15iJwTJEV2ETzKEHbzxcPJ2n0FPmrAo4fL0KYhE7-7IEs01jM6huPU6uPSncZJKXMo8uNbd0VJhFB3A_tBL1btt0T-u3jKOWb3IZfbhiLtM0L0ASTupFQ=s1360-w1360-h1020-rw" alt="Chitradurga Fort Upper Hill View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 10</span>
+                    <h3 class="item-title">Chitradurga Fort (Elusuttina Kote)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Spanning 1,500 acres across rocky hills, this massive fortification features seven concentric defensive walls, 19 gateways, 38 secret entrances, and an ingenious rainwater harvesting network.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Developed between the 11th and 18th centuries by the Chalukyas, Hoysalas, Vijayanagara kings, and the Nayakas of Chitradurga, the fort seamlessly integrates colossal natural granite boulders into its masonry bastions.
+                            </p>
+                            <p>
+                                Under Raja Madakari Nayaka V, the citadel repelled multiple sieges by Hyder Ali's forces. Its interconnected stepped tanks (<em>Hondagalu</em>) captured every drop of monsoon runoff, ensuring the garrison never ran dry during prolonged blockades.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chitradurga+Fort+Karnataka" target="_blank">Fort Road, Chitradurga Town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available Near Main Ticket Gate</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:00 AM – 6:00 PM | ₹25 Indian / ₹300 Foreign</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>KSTDC Mayura Durg, Hotel Naveen Regency, Amogha International</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="item-details">
-                <span class="item-index">03 / 10</span>
-                <h3 class="item-title" id="place-hidimbeshwara-temple">Hidimbeshwara Temple</h3>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        An ancient rock-integrated shrine crafted from massive granite boulders, tracing its roots to the early Chalukyan architectural era and epic Mahabharata legends.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            Perched high upon the rocky hillsides of the fort, this shrine is traditionally linked to the mythological giant Hidimba, who was slain by the Pandava prince Bhima. The structure itself represents a transition from rock-shelter architecture to formal
-                            stone-built design, utilizing the overhead granite shelf as a natural temple ceiling.
-                        </p>
-                        <p>
-                            The structural temple features a heavy stone monolithic pillar network and a beautifully aged sanctuary. The exterior boasts a massive iron-clad ceremonial kettle drum, which was used in ancient times to sound warning signals across the plains below when
-                            enemy forces were spotted on the horizon.
-                        </p>
+            <!-- 02: Onake Obavvana Kindi -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Onake Obavvana Kindi"
+                     data-panorama-url="https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
                     </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QmykbjdUW0p2xAkLVegRsrpsFFH8SUnSMNIzfJH9FbFgbHUiR6BM1wmsXCFbXG97dhOim6dzOEPTuFAGNSUBjKSBZpFVG0UeJhigLMxun9yRrEVU7L1q3JWIEAsNOvXV2ml4YR=s1360-w1360-h1020-rw" alt="Onake Obavvana Kindi Crevice View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QLfOciKCueFiDxDMXpJSgao0Omz_yOTfOWQeVF_DxKIm17INUKYIgDvRT30mpFklECl21dKMbx5q-IduuUNI5t6IfJlC4XlLvrIrjHqvT3F2rQGFNS-C_HMY3U2TgRazeSm_k=s1360-w1360-h1020-rw" alt="Granite Boulder Passage View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7PLSzR1WWKxvWna16_Z_bN3T29YaMqXudazC-mx26MNWd735PHyLjHQv0w0UKsbWzkHhBMMq3tjwHBc4u86YZB4Dw0qrDgCE6mGngHnNLvsdogSPHIEQSdU_v3XyULCwpvx40=s1360-w1360-h1020-rw" alt="Fort Defensive Rocks View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
                 </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Hidimbeshwara+Temple" target="_blank">Upper Levels, Chitradurga Fort</a></p>
+                <div class="item-details">
+                    <span class="item-index">02 / 10</span>
+                    <h3 class="item-title">Onake Obavvana Kindi</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A narrow, natural vertical rock crevice in the western fort wall where brave warrior-wife Onake Obavva single-handedly thwarted Hyder Ali's infiltrating soldiers using a wooden pestle (<em>Onake</em>).
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                During the 18th-century siege of Chitradurga, Hyder Ali's spies discovered this hidden cleft just wide enough for one soldier to crawl through at a time while the fort's guard went for lunch.
+                            </p>
+                            <p>
+                                Spotting the enemy emerging silently, Obavva—wife of guard Mudda Hanuma—stationed herself beside the crevice with a heavy wooden grain pestle, striking down scores of soldiers one by one before sounding the alarm that saved the citadel.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-no">Not available on the hill</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>8:00 AM – 5:30 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel Kyriad Chitradurga, Amogha International</p>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Onake+Obavvana+Kindi+Chitradurga" target="_blank">Western Boulder Wall, Chitradurga Fort</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-no">Use Main Fort Entrance Complex</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:00 AM – 6:00 PM | Included in Fort Ticket</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>KSTDC Mayura Durg, Hotel Ravi Mayur International</p>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- 03: Hidimbeshwara Temple (Upper Fort) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Hidimbeshwara Temple"
+                     data-panorama-url="https://images.unsplash.com/photo-1598977123418-45f04b6168ba?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qhd2wW8Mbv3fvMSV5t5jWQyQ9lbBZ6Clg6PkJMo7_SKTMP4YEQ5QUdopggKLfzNQ7QLNKHbFcobasX7W_eOJSvWygA5qEB9tDpT2qL7530rF6dR3poqRpFX1LLI9XzN_MocFCY=s1360-w1360-h1020-rw" alt="Hidimbeshwara Temple View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T1GxnPuXU4Z70uRWeVhgJsnq0fwW9u9gs8it_b1yYhBvxYjXDoVIbqtyJ4l8uCq847uxDPJLnpZFBfMAp7rj4hmdI_K5jmz_Z0fI1L-xRJDKUp2pKldBCAgQgLNtWCgfeisRO1xA=s1360-w1360-h1020-rw" alt="Monolithic Pillar & Shrine View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrCx0CUoPSZdfFcnoQMQ0PRKGD_j5ICDFSGhDWYkIcJi3Vilhcfz2kzF4hKJ2HCi4Sl89H53FGwqZIhFjy5pKtUbo5hJUrhY5w4jnyg-aTUW-qJ1OQ74rxDhbxwj1j2QECH6g9=s1360-w1360-h1020-rw" alt="Upper Citadel Shrine View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 10</span>
+                    <h3 class="item-title">Hidimbeshwara Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            The oldest monument within the upper Chitradurga citadel, carved inside a massive monolithic boulder cavern and fronted by a towering single-stone pillar and giant stone drum.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Linked by local Mahabharata lore to the demon Hidimba and Pandava prince Bhima, this ancient shrine features a rock-cut sanctum housing a revered Shiva Lingam and a sculptural relief of Hidimba.
+                            </p>
+                            <p>
+                                Outside the entrance stands a colossal monolithic <em>Garudagamba</em> pillar and an enormous stone cylinder known locally as "Bhima's Bheri" (war drum), showcasing early medieval monolith engineering.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Hidimbeshwara+Temple+Chitradurga+Fort" target="_blank">Upper Citadel Summit, Chitradurga Fort</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-no">Basic Facilities Near Lower Gates</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:30 AM – 5:30 PM | Included in Fort Ticket</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotel Naveen Regency, KSTDC Mayura Durg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Chandravalli Archaeological Caves -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Chandravalli Archaeological Caves"
+                     data-panorama-url="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRtD6XsJaTqeX0vJtaJIPgzvtGgZxJs-U779VCFBPagzjY-F62j1GWpO9xKZ6YJA57KXDsAJQMhI7vAL2s04TiXVC1XD5Ct4ZCsXF4-8GBPvud3EIoTzoANQm6Uru2vSxqIuwYPOJCtzPE=s1360-w1360-h1020-rw" alt="Chandravalli Caves View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R3HauCgpX7SSPnf7Xp_ROduwCivNghprqRfk0M6NCE67kXTo0F85n-IQG1BYm87SgdW3eIpImxTki4DgRd7Mc1jMCk5VSZheZ6W0PPjlegRgJba5uJDxlJMS3t4fENXmDMFp-J509NDGrV=s1360-w1360-h1020-rw" alt="Chandravalli Valley Lake View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6S7r5TeT4yXuecWRAXzVju9_Nie9PaaAY_CsAyQjIq32mEVwcGpaTZZmUVN0sMHXoVIgVT5O7Yope7ULrt2X8pHtbMIL-aSZ5TJzvT_cWhX-bCA7ssALjGwhCq73wyTmEJ_Cf=s1360-w1360-h1020-rw" alt="Subterranean Rock Chambers View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 10</span>
+                    <h3 class="item-title">Chandravalli Archaeological Caves</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A prehistoric and early-historic valley nestled between three hills, concealing a labyrinth of subterranean rock-cut meditation chambers, Kadamba inscriptions, and Roman-era coins.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Excavations by the Mysore Archaeological Department uncovered Megalithic burial sites, Satavahana lead coins, and Roman silver denarii of Emperor Augustus, proving Chandravalli was an active international trade settlement two millennia ago.
+                            </p>
+                            <p>
+                                Inside the cool underground boulder labyrinth, visitors explore interconnected stone chambers, ancient Shiva shrines, and a 4th-century Prakrit rock inscription recording tank construction by Kadamba founder Mayurasharma.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chandravalli+Caves+Chitradurga" target="_blank">Chandravalli Valley, 2 km West of Fort</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available Near Lake Entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>8:00 AM – 5:30 PM | ₹20 Entry + Torch Guide</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Amogha International, Hotel Mourya Deluxe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Aadumalleshwara Temple & Hill Sanctuary -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Aadumalleshwara Temple"
+                     data-panorama-url="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://cdn.tripuntold.com/media/photos/location/2018/09/21/1ff0404a-7815-485b-82c4-785823ed7ed5.jpg" alt="Aadumalleshwara Hills View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSYuhtPeXfLyIzOUy-cV20qRyrVfe8f_c7-khNxV6l91M1xMFYaAObO2xzxwKDcznIqdSnvMzuNjQXDFw6yioJzMaHcSRZ8lNVmlyIWzlqNogOjVOCf3fu3dg3KQOLEnNU5gkI=s1360-w1360-h1020-rw" alt="Perennial Gomukha Spring View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T1KjmaYYq01nELiTyCNJwiuvTv0fM0wALU9SZNZQvx4KDoagfaTw5VH5GR5C3EAhKFTFwG8UE5Kji4wq1miytY86T3ahd04lIidSE1AjT07GDhQMzqIEp70Xw0VaVi4t-W7cg=s1360-w1360-h1020-rw" alt="Forest Trail & Shrine View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 10</span>
+                    <h3 class="item-title">Aadumalleshwara Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A tranquil hillside Shiva shrine set amid wooded boulders, renowned for a perennial mountain spring that flows continuously through a carved stone cow's mouth (<em>Gomukha</em>).
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Patronized by the Nayaka rulers of Chitradurga, this sacred spring-fed temple lies within the Jogimatti forest foothills and features Dravidian pillared mandapas and carved Nandi shrines.
+                            </p>
+                            <p>
+                                The crystal-clear water emerging from the rock fissure never dries up even during peak Deccan summers, feeding lush medicinal groves and a nearby wildlife mini-zoo.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Aadumalleshwara+Temple+Chitradurga" target="_blank">Jogimatti Road, 5 km South of Chitradurga</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available Near Park Gate</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:30 AM – 6:30 PM | Free Temple Entry</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotel Naveen Regency, KSTDC Mayura Durg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Brahmagiri Ashokan Rock Edicts (Siddapura) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Brahmagiri Ashokan Rock Edicts"
+                     data-panorama-url="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAZu9HmcZkm8ySNCad0dRTRV9p6qtw3FCVbNHwMqXOjqAGR7lFWwYE6F49l-3LuPVraedPUv5Hl1shmpHqgxOR1s2v9Luv_-iR5sW6bxu4Tk8rnzl0IF2v40fkGeF1utYdoPd0=s1360-w1360-h1020-rw" alt="Brahmagiri Hill View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SLtz1I-SXnHBlRnsAUpVLrqI9HbTE-IyzxN1SkgeKPNCVkO55OEV9O_k0oHD6lHJMGMD005N1u-xgv7xwYEnns9VLrwm_OisTFz_HboqYP25JeWP5cvuVjGuWVa-hV4EIouOPb=s1360-w1360-h1020-rw" alt="Mauryan Brahmi Inscription View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QH3PACgFlXrJfnMcyludyKq-GJMdoRbNqXUfOZJzWKgWsfqUV4SNMHx-CtlcISIe3g8ntKtBQqVNijPKamNPitOyPUUMMrK0njSyZnPSuU1lvyY1leSae6gTeXEm3RvXXN-iURm6b8icir=s1360-w1360-h1020-rw" alt="Ancient Isila Town Ruins View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 10</span>
+                    <h3 class="item-title">Brahmagiri Ashokan Rock Edicts</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A monumental 3rd-century BCE Mauryan archaeological site preserving Emperor Ashoka's Minor Rock Edicts engraved in Brahmi script, marking the southern frontier of the Mauryan Empire.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Discovered by archaeologist B. Lewis Rice in 1891, the granite boulder inscriptions address the provincial officials of <em>Isila</em> (modern Siddapura) with Ashoka's message of <em>Dhamma</em>, compassion, and moral governance.
+                            </p>
+                            <p>
+                                Subsequent excavations by Sir Mortimer Wheeler in 1947 established Brahmagiri as the benchmark site for dating South Indian Neolithic, Megalithic, and early Andhra civilizations.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Brahmagiri+Ashoka+Inscription+Chitradurga" target="_blank">Siddapura, Molakalmuru Taluk, Chitradurga</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-no">Basic Village Facilities Nearby</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>8:00 AM – 5:30 PM | Free ASI Protected Monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Chitradurga Town Hotels, Ballari Heritage Stays</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Harihareshwara Temple (Harihar Frontier) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Kalleshwara Temple (Bagali / Davangere-Chitradurga Axis)"
+                     data-panorama-url="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ss6BVcSkcnoCLhjTGuRDJ_pjel1BfCQlY_n5D9ToqQsuczMxyMNOPJK25QYu9YvSR99d7B_appNdmX_u1IqToFHYCNDdPqL7EiXmvSloxYjHiDZYaezRaeGRI9y-Z5_qeqqVW5=s1360-w1360-h1020-rw" alt="Chitradurga Granary & Mint View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2q0lRKOgd8xBaTwkKvBRVWCDkHV5-44nPg6dpnPasJNXNPJiD5AOZxYMzipdEMmS2M6q2jhAjBBHe8kYeY0UKeC_8xqOUYNVAWY6hvk6JHhNnt-Ua1ihCds-hxAIvPUrB0vHf=s1360-w1360-h1020-rw" alt="Stone Oil Mills & Tanks View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QP0v9Y4cnksAwmU3Fp_C-4V7PMNuNv784w_fLiYtAhlW-C1LBY82mDNNxZl9XaH1FHh0zmdfvZM2ayrZi9lVUv566PMFQrCR0irKJQm-E52HdbGVRuLfoypJdfLo-wudugVxLD9kgC1J8m=s1360-w1360-h1020-rw" alt="Gopalakrishna Tank View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 10</span>
+                    <h3 class="item-title">Tuppa &amp; Enne Kola (Oil &amp; Ghee Vats)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Massive rock-hewn storage cisterns carved directly into solid granite bedrock inside Chitradurga Fort, engineered to store thousands of liters of ghee and lamp oil for the royal army.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Located near the upper citadel arsenal, these deep subterranean granite vats preserved essential cooking fats, medicinal oils, and torch fuel sealed beneath heavy stone slabs during multi-month sieges.
+                            </p>
+                            <p>
+                                Nearby stand the monumental brick-and-mortar circular granaries (<em>Kana</em>) and the royal mint (<em>Tankasale</em>), demonstrating the sophisticated military logistics of the Palegar Nayakas.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chitradurga+Fort+Granaries" target="_blank">Upper Citadel Complex, Chitradurga Fort</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-no">Available at Fort Entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:00 AM – 6:00 PM | Included in Fort Ticket</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>KSTDC Mayura Durg, Hotel Ravi Mayur International</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08: Vani Vilasa Sagara (Mari Kanive Dam) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Vani Vilasa Sagara (Mari Kanive Dam)"
+                     data-panorama-url="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://cdn.tripuntold.com/media/photos/location/2018/09/18/424611de-05fb-45e4-aaff-431d85427828.jpg" alt="Vani Vilasa Sagara Reservoir View 1">
+                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/e1/6c/e4/vani-vilas-sagar-dam.jpg?w=1200&h=-1&s=1" alt="Mari Kanive Hills View 2">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2RLFY33JMUCLWJr_kZIWfRPCrxHC4UgvIJuLnf7snNweEYytoVNTku-U&s=10" alt="1907 Stone Masonry Dam View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">08 / 10</span>
+                    <h3 class="item-title">Vani Vilasa Sagara (Mari Kanive Dam)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Karnataka's oldest modern masonry dam, completed in 1907 across the Vedavathi River by the Mysore royal family after Queen Regent Kempananjammanni Vani Vilasa Sannidhana pledged her personal jewels to fund the project.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Engineered by Mysore Chief Engineer Sir M. Visvesvaraya's predecessor Col. McNeil Campbell between 1897 and 1907, this 405-meter stone gravity dam stands inside a picturesque gorge framed by emerald islands.
+                            </p>
+                            <p>
+                                Overlooking the reservoir stands the historic Kanive Maramma Temple, and the tranquil backwaters resemble a miniature Kerala lagoon in the heart of the Deccan plateau.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Vani+Vilasa+Sagara+Dam+Hiriyur" target="_blank">Hiriyur Taluk, 40 km South of Chitradurga</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available Near Dam Park</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>7:00 AM – 6:30 PM | Free Entry</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hiriyur Highway Resorts, Hotel Naveen Regency</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09: Jogimatti Forest & British Hill Bungalow -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Jogimatti Forest Reserve & Colonial Bungalow"
+                     data-panorama-url="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVgzP-L-7NusFs7C4rdCl4ktxIQLTc99SqwK5SGBAgW55cD64_26rCv_I49E36EGrUHBCXRoQECWP1bo2PJJ7HEKONSPJaMEaUBXRs7-SQPkhcLcg9R18VxcO6EQUaQcmbCWGw=s1360-w1360-h1020-rw" alt="Jogimatti Forest View 1">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QbQ9YLeRjqh6tEg8QfuEn3MDvSSLi3iDo8XK1C86Dnwb2ip_7MxmWVdBcCVzAj4aSHRZbQdDPtNzpQgVJF9pJwNhUWknTdEox62PatX9VAupDDrlNhk2tqdJ1L8E6w-csf9AVj-obmc8ie=s1360-w1360-h1020-rw" alt="Himavatkedara Waterfall View 2">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFBRUvWuo0boVfUd5ccoFg_TEtzLd-Rbuqkvwz8-PH0RjWAZtpSB16__fShjnBj_FfmR-AiEfvvGIFAYCWW76FTUJI_LdRvaKxmiddheqkJJRiIpbC2S2AKHPqhPif7OZgpOqo8a4VzTAJ=s1360-w1360-h1020-rw" alt="Chitradurga Windmill Ridge View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">09 / 10</span>
+                    <h3 class="item-title">Jogimatti Reserve &amp; Himavatkedara</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            Celebrated as the "Ooty of Chitradurga," this 1,159-meter cloud-wrapped hill sanctuary houses a 19th-century British stone inspection bungalow and the sacred cave spring of Himavatkedara.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Declared a state wildlife sanctuary, Jogimatti preserves rare dry-deciduous and semi-evergreen flora, leopards, sloth bears, and over 150 bird species amidst swirling monsoon mists.
+                            </p>
+                            <p>
+                                Deep inside the ravine lies Himavatkedara, a natural rock cavern housing an ancient Shiva Lingam where icy mountain water cascades year-round.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Jogimatti+Wildlife+Sanctuary+Chitradurga" target="_blank">Jogimatti Hills, 10 km from Chitradurga</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available at Forest Eco-Camp</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>7:00 AM – 5:00 PM | Forest Dept. Eco-Ticket</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Jogimatti Forest Guest House, Amogha International</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10: Murugha Rajendra Math & Anubhava Mantapa -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Sri Murugharajendra Bruhanmath"
+                     data-panorama-url="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1800&q=85">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format=webp,w=1200/QwRY54Li1HMwD7oNfoX8yIMFyc0uJeeJujfy8YvFZc" alt="Murugha Math Complex View 1">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTrCDTgcT7sa_e9iW1t-1yyOHFG3fAbolEs7hOZkAgAuFnMB06tLbKhcae&s=10" alt="Anubhava Mantapa Hall View 2">
+                            <img src="https://images.news18.com/kannada/uploads/2023/02/WhatsApp-Image-2023-02-06-at-10.56.19.jpeg" alt="Heritage Garden & Museum View 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">10 / 10</span>
+                    <h3 class="item-title">Sri Murugharajendra Bruhanmath</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">
+                            A centuries-old Veerashaiva–Lingayat monastic institution founded in the 17th century, preserving rare palm-leaf Vachana manuscripts, a monumental Anubhava Mantapa auditorium, and sprawling heritage gardens.
+                        </p>
+                        <div class="history-extended">
+                            <p>
+                                Patronized by the Nayakas of Chitradurga, the Bruhanmath has served for over three centuries as a premier center for Kannada literature, social equality, and community education.
+                            </p>
+                            <p>
+                                Its sprawling campus houses the historic <em>Gaddige</em> (samadhi shrine) of Sri Murugha Shantaveera Swamiji, alongside thematic sculpture parks depicting 12th-century Sharana philosophers.
+                            </p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Sri+Murugharajendra+Bruhanmath+Chitradurga" target="_blank">NH-48 Bypass Axis, Chitradurga</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">Available Across Pilgrim Campus</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>6:00 AM – 8:30 PM | Free Entry</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Math Pilgrim Guest House, Hotel Naveen Regency</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800" alt="Murugha Matha Entrance">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Iconic_Stone_Chariot_%40_Vittala_Temple%2C_Hampi%2C_Karnataka.jpg/640px-Iconic_Stone_Chariot_%40_Vittala_Temple%2C_Hampi%2C_Karnataka.jpg" alt="Underground Meditation Halls">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Matha Cultural Campus">
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>CHITRADURGA IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback — experience the seven-ringed granite bastions, windswept hill ridges, and timeless valor of Kallina Kote.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="chitradurgaChronicleVideo" muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80">
+                        <source src="../videos/Chitradurga.mp4" type="video/mp4">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-palace-and-gardens-42718-large.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleChitradurgaVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleChitradurgaMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
                 </div>
             </div>
-            <div class="item-details">
-                <span class="item-index">04 / 10</span>
-                <h3 class="item-title" id="place-murugha-rajendra-matha">Murugha Rajendra Matha</h3>
+        </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        An expansive, active spiritual monastery center hosting unique underground meditation chambers and a long tradition of socio-religious reform.
+        <!-- Comprehensive Chitradurga District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>CHITRADURGA DISTRICT</span></h2>
+                <p>
+                    From 3rd-century BCE Mauryan rock edicts at Brahmagiri and Satavahana trade valleys at Chandravalli to the legendary Nayaka warriors and Molakalmuru silk weavers, Chitradurga embodies Karnataka's indomitable spirit.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">7 Concentric</div>
+                    <div class="stat-label">Fortress Wall Rings</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">250 BCE</div>
+                    <div class="stat-label">Ashokan Edicts at Brahmagiri</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">1907 CE</div>
+                    <div class="stat-label">Vani Vilasa Sagara Masonry Dam</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">GI-Tagged</div>
+                    <div class="stat-label">Molakalmuru Pure Silk Sarees</div>
+                </div>
+            </div>
+
+            <!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <!-- Pillar 1: History & Historical Milestones -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Royal History &amp; Heritage</h3>
+                    </div>
+                    <p class="pillar-intro">
+                        Commanding the central Deccan plateau, Chitradurga evolved from a Mauryan provincial headquarters (<em>Isila</em>) into the unconquered stronghold of the Palegar Nayakas.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            The Murugha Rajendra Matha belongs to the rich Veerashaiva Lingayat tradition, tracing its ideological lineage back to the 12th-century social reformer Basaveshwara. The matha played a critical stabilizing role during the rule of the Nayaka kings, providing
-                            education, food security, and spiritual guidance during times of regional instability.
-                        </p>
-                        <p>
-                            The defining architectural feature of this spiritual site is the silent underground labyrinth of low-ceilinged stone chambers (Shoonya Peetha). These cold subterranean cells were engineered to provide an absolute lack of acoustic and sensory disturbance,
-                            allowing ascetics to perform long meditation rituals in complete isolation.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Mauryan &amp; Kadamba Antiquity:</strong> Emperor Ashoka's Brahmagiri edicts and Kadamba king Mayurasharma's 4th-century Chandravalli inscription anchor the district's earliest written history.</li>
+                        <li><strong>The Nayakas of Chitradurga (1588–1779):</strong> Beginning with Timmanna Nayaka and reaching their zenith under Raja Madakari Nayaka V, the Nayakas transformed the boulder hills into an impregnable seven-ringed citadel.</li>
+                        <li><strong>Heroism of Onake Obavva:</strong> Immortalized in Kannada ballads and cinema, Obavva's lone defense at the secret rock cleft remains one of India's most celebrated episodes of civilian courage.</li>
+                        <li><strong>Mysore &amp; Wodeyar Era:</strong> Following battles with Hyder Ali and Tipu Sultan, the region flourished under the Wodeyars of Mysore, who constructed the landmark Vani Vilasa Sagara dam in 1907.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Murugha+Rajendra+Matha" target="_blank">NH-48 Bypass Road, Chitradurga</a></p>
+                <!-- Pillar 2: Grand Festivals -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals &amp; Living Rituals</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available (Pilgrim Complex)</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>6:00 AM – 8:00 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>The Central Park Hotel, Red Lotus Residency</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800" alt="Chandravalli Cave Opening">
-                    <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=800" alt="Ankali Math Subterranean Rooms">
-                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800" alt="Chandravalli Lake and Hills">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">05 / 10</span>
-                <span class="item-title">Chandravalli Caves (Ankali Math)</span>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Remarkable multi-level underground rock cave chambers set between valley boulders, once used by ancient monks for deep spiritual practices.
+                    <p class="pillar-intro">
+                        Chitradurga's cultural calendar celebrates heroic history, nomadic Beda–Nayaka traditions, and grand monastic conventions.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            Chandravalli is an archaeological goldmine located in a valley formed by three parallel hills. Excavations here have unearthed Roman silver coins belonging to Emperor Augustus, Chinese clay medallions, and lead coins from the Satavahana dynasty, proving
-                            the site was a major hub of international commerce and trade routes around 2,000 years ago.
-                        </p>
-                        <p>
-                            Tucked deep inside the rocky valley is the Ankali Math, an underground monolithic cave temple system. Stepping through its small entrances reveals a series of chambers cut deep into the rock, complete with ventilation shafts, stone seating shelves, and
-                            natural drainage pools where saints from the Kadamba era lived and meditated.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Sharanasamskruti Utsava (Murugha Math):</strong> A massive annual cultural and philosophical festival featuring folk parades, Vachana conferences, and agricultural exhibitions.</li>
+                        <li><strong>Nayakanahatti Thipperudraswamy Jatre:</strong> Held every March at Nayakanahatti, drawing hundreds of thousands of devotees for the towering temple chariot procession and <em>Kobbari</em> (dry coconut) offerings.</li>
+                        <li><strong>Onake Obavva Jayanti (November 11):</strong> Celebrated statewide and inside Chitradurga Fort with traditional martial arts (<em>Garadi</em>), folk ballads, and heritage walks.</li>
+                        <li><strong>Ekanatheshwari &amp; Barageramma Jatre:</strong> Historic royal guardian-deity festivals within the fort precinct featuring traditional percussion and community feasts.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Chandravalli+Caves" target="_blank">Chandravalli Archaeological Site</a></p>
+                <!-- Pillar 3: Special Food & Culinary Heritage -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Special Food &amp; Central Deccan Flavors</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available Near Lake Park</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>9:00 AM – 5:00 PM | ₹20 Entry Fee</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel Kyriad, Amogha International, Maurya Comforts</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Ekanatheshwari Temple Front View">
-                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800" alt="Polished Carved Pillar Bases">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Temple Inner Mandapa Architecture">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">06 / 10</span>
-                <h3 class="item-title" id="place-ekanatheshwari-temple">Ekanatheshwari Temple</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Built inside the hill fort by the Nayaka chieftains in the 15th century, displaying highly polished stone entry halls and complex iconographic work.
+                    <p class="pillar-intro">
+                        Bridging North Karnataka millet traditions with Old Mysuru ragi staples, Chitradurga is famous for earthy, spice-forward dishes and groundnut delicacies.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            The temple serves as the ancestral shrine of the Nayakas of Chitradurga. It was built during the reign of the early Madakari Nayakas to invoke divine protection over the fort's garrisons. The style is heavily inspired by late Vijayanagara designs, characterized
-                            by strong lines and deep stone relief work.
-                        </p>
-                        <p>
-                            The inner sanctuary holds a beautifully rendered multi-armed stone idol of the goddess. The entry pavilion (Mukhamandapa) features high granite columns with carvings of legendary beasts, structural guardian lions, and dynamic battle heroes, capturing
-                            the military spirit of the kingdom.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Ragi Mudde, Jolada Rotti &amp; Soppu Saaru:</strong> Steamed finger-millet balls and crisp sorghum rottis served with spicy greens curry, stuffed brinjal (<em>Ennegayi</em>), and roasted sesame chutney.</li>
+                        <li><strong>Challakere Groundnut &amp; Oil Specialties:</strong> Known as the "Oil City of Karnataka," Challakere is famous for roasted groundnut chutneys, spicy <em>Khara Mandakki</em> (puffed rice), and Mirchi Bhajji.</li>
+                        <li><strong>Nargis Mandakki &amp; Girmit:</strong> Tangy, garlic-and-tamarind tossed puffed rice topped with crunchy sev and fried green chillies—Chitradurga's favorite evening street snack.</li>
+                        <li><strong>Obattu (Holige) &amp; Bellada Chai:</strong> Thin sweet flatbreads stuffed with jaggery, coconut, and cardamom, paired with aromatic jaggery tea.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Ekanatheshwari+Temple" target="_blank">Inner Fort Grid, Chitradurga Fort</a></p>
+                <!-- Pillar 4: Arts, Crafts & Living Culture -->
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Arts, Crafts &amp; Living Culture</h3>
                     </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-no">Basic setups near gateway</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>8:00 AM – 6:00 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hotel Naveen Regency, Deepanjali Residency</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=800" alt="Vani Vilas Sagara Spillway">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Dam Stone Masonry Wall">
-                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800" alt="Reservoir and Mountain Ridges">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">07 / 10</span>
-                <h3 class="item-title" id="place-vani-vilas-sagara-dam">Vani Vilas Sagara Dam</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        An engineering masterpiece completed in 1907 by the Wadiyars of Mysore, standing as one of the oldest masonry dams in South India.
+                    <p class="pillar-intro">
+                        From world-renowned GI-tagged silk looms in Molakalmuru to wool kambli weaving and heroic folk theatre, Chitradurga preserves proud artisan lineages.
                     </p>
-                    <div class="history-extended">
-                        <p>
-                            Commonly known as Mari Kanave, this dam was commissioned by the regency of Maharani Kempananjammanni Vani Vilasa Sannidhana and her son, Maharaja Krishnaraja Wadiyar IV. The project was designed by legendary British engineers alongside local experts to
-                            transform the drought-prone valleys into rich agricultural lands.
-                        </p>
-                        <p>
-                            The dam wall was constructed using an innovative lime-mortar and stone masonry configuration instead of modern concrete, creating a structure that has stood for over a century without a single structural leak. The architectural design features elegant
-                            pavilions on either end of the embankment, combining classical European elements with regional Mysore accents.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    <ul class="pillar-list">
+                        <li><strong>Molakalmuru Silk Sarees (GI-Tagged):</strong> Handwoven pure mulberry silk sarees celebrated for their lustrous texture, contrasting temple borders, and intricate <em>korvai</em> motifs.</li>
+                        <li><strong>Kambali (Handwoven Wool Blankets):</strong> Traditional coarse wool blankets woven by Kuruba artisan guilds across Hosadurga and Hiriyur, prized for durability and natural warmth.</li>
+                        <li><strong>Veeragase, Dollu Kunitha &amp; Bayalata:</strong> High-energy heroic folk dances and open-air mythological folk theatre recounting stories of Madakari Nayaka and ancient epics.</li>
+                        <li><strong>Wind Energy &amp; Granite Landscape:</strong> Home to one of India's earliest and largest wind-farm corridors crowning the boulder hills around Jogimatti.</li>
+                    </ul>
                 </div>
 
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Vani+Vilas+Sagara+Dam" target="_blank">Hiriyur Taluk, Chitradurga Sector</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available Near Garden Park</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>8:00 AM – 6:00 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Hiriyur Town Lodges, Highway Dhabas and Restaurants</p>
-                    </div>
+            </div>
+
+            <!-- Geographical Indication (GI) & Heritage Treasures of Chitradurga -->
+            <div class="gi-treasures-box">
+                <h3>Geographical Indication (GI) &amp; Heritage Treasures of Chitradurga</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🧵 Molakalmuru Silk Sarees (GI Tag)</span>
+                    <span class="gi-chip">🏰 7-Ringed Chitradurga Stone Fort</span>
+                    <span class="gi-chip">⚔️ Onake Obavva Heroic Legacy</span>
+                    <span class="gi-chip">📜 250 BCE Brahmagiri Ashokan Edicts</span>
+                    <span class="gi-chip">🏺 Chandravalli Satavahana &amp; Roman Relics</span>
+                    <span class="gi-chip">🌊 1907 Vani Vilasa Sagara Masonry Dam</span>
+                    <span class="gi-chip">🥜 Challakere Groundnut &amp; Mandakki</span>
+                    <span class="gi-chip">🧶 Traditional Kuruba Wool Kambali</span>
                 </div>
             </div>
-        </div>
 
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Iconic_Stone_Chariot_%40_Vittala_Temple%2C_Hampi%2C_Karnataka.jpg/640px-Iconic_Stone_Chariot_%40_Vittala_Temple%2C_Hampi%2C_Karnataka.jpg" alt="Purada Anjaneya Temple Tower">
-                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800" alt="Monolithic Granite Hanuman Face">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Temple Ceremonial Entryway">
-                </div>
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
             </div>
-            <div class="item-details">
-                <span class="item-index">08 / 10</span>
-                <h3 class="item-title" id="place-holalkere-purada-anjaneya">Holalkere Purada Anjaneya</h3>
+        </section>
 
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        Houses a colossal 6-meter-tall monolithic granite statue of Lord Hanuman erected in 1447 AD during the height of the Vijayanagara Empire.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            This historic site was established under the supervision of the local chieftain Gopala Nayaka, who governed the region under the Vijayanagara crown. The creation of such grand statues was part of a larger plan to build strong cultural and religious landmarks
-                            along major trade routes.
-                        </p>
-                        <p>
-                            The massive statue is carved from a single outcropping of grey granite. The artistic style is distinctively Vijayanagara, featuring strong geometric patterns, clear expressions, and a high level of anatomical proportion. It remains a key example of the
-                            monolithic carving skills that flourished in medieval Karnataka.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Holalkere" target="_blank">Holalkere Town Center</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available Outside Complex</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>6:00 AM – 8:00 PM | Free Entry</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Holalkere Town Rest Houses, Chitradurga City Hotels</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Sirigere Matha Prayer Hall">
-                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800" alt="Administrative Stone Columns">
-                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800" alt="Socio Cultural Assembly Pavilion">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">09 / 10</span>
-                <h3 class="item-title" id="place-sirigere-taralabalu-matha">Sirigere Taralabalu Matha</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        A prominent historical educational and socio-cultural monastery center featuring classic early modern architecture halls and public schools.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            Founded by the saint Marulasiddha in the 12th century, this matha has historically served as a center for social equality and agricultural development. The institution pioneered early community-led judicial arbitration systems, allowing local farmers
-                            to resolve water and land disputes without relying on expensive colonial or feudal courts.
-                        </p>
-                        <p>
-                            The institutional architecture features expansive community halls designed to host thousands of pilgrims for educational meets. The design reflects an early modern style, blending traditional Dravidian layouts with functional 20th-century stone masonry.
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Sirigere" target="_blank">Sirigere Village, Bharamasagara Sector</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-yes">Available (Institutional Block)</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>9:00 AM – 6:00 PM | Free Admission</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Taralabalu Guest Houses, National Highway Transit Motels</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="heritage-item">
-            <div class="item-gallery-wrapper">
-                <div class="slider-container">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Siddapura Rock Edict Site">
-                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800" alt="Brahmi Script Carvings Close Up">
-                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800" alt="ASI Protective Pavilion Enclosure">
-                </div>
-            </div>
-            <div class="item-details">
-                <span class="item-index">10 / 10</span>
-                <h3 class="item-title" id="place-ashoka-siddapura-inscription-site">Ashoka Siddapura Inscription Site</h3>
-
-                <div class="history-wrapper">
-                    <p class="history-base">
-                        The historic location of ancient rock-carved minor edicts belonging to Emperor Ashoka, written in the old Brahmi script dating back to the 3rd century BC.
-                    </p>
-                    <div class="history-extended">
-                        <p>
-                            Discovered by archaeologists in the late 19th century, this ancient site proves that the southern edge of Maurya empire extended deep into central Karnataka. The rock edicts were placed along historic trading paths to catch the attention of traveling
-                            merchants, monks, and regional emissaries.
-                        </p>
-                        <p>
-                            The inscriptions are carved directly into a natural granitic boulder face and written in the Prakrit language using ancient Brahmi script characters. The text outlines Ashoka's policies on state ethics, religious tolerance, and social welfare (Dhamma),
-                            and is protected inside an open-air pavilion managed by the Archaeological Survey of India (ASI).
-                        </p>
-                    </div>
-                    <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
-                </div>
-
-                <div class="utility-grid">
-                    <div class="util-meta">
-                        <h4>Location</h4>
-                        <p><a href="https://maps.google.com/?q=Siddapura+Ashoka+Edicts" target="_blank">Siddapura, Molakalmuru Sector</a></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Washrooms</h4>
-                        <p><span class="badge badge-no">No nearby utility setups</span></p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Logistics & Entry</h4>
-                        <p>Open Access | Free Admission</p>
-                    </div>
-                    <div class="util-meta">
-                        <h4>Recommended Hotels</h4>
-                        <p>Molakalmuru Town Lodges, Challakere Junction Hotels</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
+    </main>
 
     <script>
+        // 1. Read More Accordion Toggle
         function toggleHistory(button) {
             const wrapper = button.closest('.history-wrapper');
             wrapper.classList.toggle('expanded');
-            if (wrapper.classList.contains('expanded')) {
-                button.textContent = "Read Less";
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Chitradurga Video
+        const chitradurgaVideo = document.getElementById('chitradurgaChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!chitradurgaVideo) return;
+            if (chitradurgaVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
             } else {
-                button.textContent = "Read More";
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = chitradurgaVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleChitradurgaVideo() {
+            if (!chitradurgaVideo) return;
+            if (chitradurgaVideo.paused) {
+                userManuallyPaused = false;
+                chitradurgaVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                chitradurgaVideo.pause();
+                updateVideoButtons();
             }
         }
+
+        function toggleChitradurgaMute() {
+            if (!chitradurgaVideo) return;
+            chitradurgaVideo.muted = !chitradurgaVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (chitradurgaVideo) {
+            chitradurgaVideo.addEventListener('click', toggleChitradurgaVideo);
+            chitradurgaVideo.addEventListener('play', updateVideoButtons);
+            chitradurgaVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                chitradurgaVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!chitradurgaVideo.paused) {
+                                chitradurgaVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(chitradurgaVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed');
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
     </script>
 
-
-    <script>
-    (function(){
-        var hash = window.location.hash;
-        if (!hash || !hash.startsWith('#place-')) return;
-        var id = hash.slice(1);
-        var el = document.getElementById(id);
-        if (!el) return;
-        setTimeout(function(){
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.style.outline = '2px solid #D4A843';
-            el.style.outlineOffset = '4px';
-            setTimeout(function(){ el.style.outline = 'none'; }, 2500);
-        }, 400);
-    })();
-    </script>
 </body>
-
 </html>

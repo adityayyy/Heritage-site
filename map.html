@@ -10,11 +10,24 @@
     <style>
         html, body { margin: 0; padding: 0; height: 100%; background: #0B0B0F; color: #EDEEF2; font-family: 'DM Sans', sans-serif; overflow: hidden; }
         #map { width: 100%; height: 100%; position: fixed; inset: 0; }
+        #diorama { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+        .pin-label { position: fixed; z-index: 6; pointer-events: none; transform: translate(-50%, -100%); padding: 5px 10px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #F6DFA0; background: rgba(8,10,16,0.85); border: 1px solid rgba(212,168,67,0.45); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
+        .pin-label.show { opacity: 1; }
+        #pinLayer { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+        .dot-wrap { position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); cursor: pointer; pointer-events: auto; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; background: #F0D489; box-shadow: 0 0 0 3px rgba(240,212,137,0.16), 0 0 12px rgba(240,212,137,0.6); transition: transform 0.18s; }
+        .dot::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(240,212,137,0.4); animation: dot-pulse 2.6s ease-out infinite; }
+        .dot-wrap:hover .dot { transform: scale(1.5); }
+        .dot-wrap:focus-visible { outline: 2px solid #E8651A; outline-offset: 4px; }
+        .dot-name { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #F6DFA0; text-shadow: 0 1px 4px #000, 0 0 8px #000; white-space: nowrap; pointer-events: none; }
+        .dot-wrap.active { opacity: 0; pointer-events: none; }
+        @keyframes dot-pulse { 0% { transform: scale(0.7); opacity: 0.85; } 70% { transform: scale(1.6); opacity: 0; } 100% { opacity: 0; } }
         .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: rgba(11,11,15,0.74); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgba(212,168,67,0.18); }
         .topbar a { color: #EDEEF2; text-decoration: none; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
         .topbar .title { font-family: 'Fraunces', serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
         .topbar .title span { color: #D4A843; }
-        .panel { position: fixed; top: 90px; right: 24px; width: 360px; max-height: calc(100vh - 114px); overflow-y: auto; z-index: 10; background: rgba(22,22,28,0.88); backdrop-filter: blur(20px) saturate(1.3); border: 1px solid rgba(212,168,67,0.18); padding: 24px; display: none; flex-direction: column; gap: 12px; }
+        .topbar .back-short { display: none; }
+        .panel { position: fixed; top: 90px; right: 24px; width: 360px; max-height: calc(100vh - 114px); overflow-y: auto; z-index: 10; background: rgba(22,22,28,0.88); backdrop-filter: blur(20px) saturate(1.3); border: 1px solid rgba(212,168,67,0.18); padding: 24px; display: none; flex-direction: column; gap: 12px; box-sizing: border-box; }
         .panel.open { display: flex; animation: panel-up 0.4s cubic-bezier(0.22,1,0.36,1) backwards; }
         .panel h2 { font-family: 'Fraunces', serif; font-size: 26px; font-style: italic; margin: 0 0 4px; color: #fff; }
         .panel .tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #D4A843; }
@@ -23,27 +36,42 @@
         .panel .places li a { color: #D4A843; text-decoration: none; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; display: inline-block; margin-top: 6px; }
         .panel .empty { color: #9A9AA8; font-size: 13px; }
         .panel .close { position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid rgba(212,168,67,0.28); color: #EDEEF2; width: 32px; height: 32px; cursor: pointer; }
-        .hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9A9AA8; background: rgba(11,11,15,0.7); padding: 8px 16px; border: 1px solid rgba(212,168,67,0.18); backdrop-filter: blur(12px); }
-        .city-marker { width: 10px; height: 10px; background: #ff3b30; border: 2px solid #fff; border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px rgba(255,59,48,0.5); transition: transform 0.2s; }
-        .city-marker:hover { transform: scale(1.4); box-shadow: 0 0 16px rgba(255,59,48,0.8); }
-        .maplibregl-marker { padding: 3px; }
-        @keyframes panel-in { from { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+        .panel .btn-primary { background: #E8651A; color: #fff; text-decoration: none; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; }
+        .hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9A9AA8; background: rgba(11,11,15,0.7); padding: 8px 16px; border: 1px solid rgba(212,168,67,0.18); backdrop-filter: blur(12px); transition: opacity 0.25s; }
+        .hint.hide { opacity: 0; }
+        .maplibregl-ctrl-attrib { background: rgba(11,11,15,0.78) !important; color: #8b8b99 !important; font-size: 9px !important; }
+        .maplibregl-ctrl-attrib a { color: #9a8a5c !important; }
+        .maplibregl-ctrl-attrib-button { filter: invert(0.8); }
         @keyframes panel-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
         @media (max-width: 600px) {
             .topbar {
                 padding: 10px 14px;
+                gap: 10px;
             }
 
             .topbar a {
-                font-size: 8px;
+                font-size: 9px;
                 letter-spacing: 1.5px;
+                flex: 0 0 auto;
             }
 
+            .topbar .back-long { display: none; }
+            .topbar .back-short { display: inline; }
+
             .topbar .title {
-                font-size: 13px;
+                font-size: 12px;
                 letter-spacing: 0.5px;
-                text-align: center;
+                text-align: right;
+                flex: 1 1 auto;
             }
+
+            .topbar .spacer { display: none; }
+
+            /* Touch target stays 11px visually but is easy to hit. */
+            .dot-wrap::before { content: ''; position: absolute; inset: -14px; }
+
+            .hint-desk { display: none; }
+            .hint { white-space: nowrap; }
 
             .panel {
                 top: auto;
@@ -89,52 +117,51 @@
                 letter-spacing: 2px;
                 padding: 5px 10px;
             }
-
-            .city-marker {
-                width: 14px;
-                height: 14px;
-                border-width: 2px;
-            }
         }
     </style>
 </head>
 <body>
     <div class="topbar">
-        <a href="go-heritage.html">Back to GO HERITAGE</a>
+        <a href="go-heritage.html"><span class="back-long">Back to GO HERITAGE</span><span class="back-short">← Back</span></a>
         <div class="title">INTERACTIVE <span>3D</span> MAP</div>
-        <div style="width: 140px;"></div>
+        <div style="width: 140px;" class="spacer"></div>
     </div>
     <div id="map"></div>
+    <canvas id="diorama"></canvas>
+    <div id="pinLayer"></div>
+    <div class="pin-label" id="pinLabel"></div>
     <div class="panel" id="panel">
         <button class="close" id="panelClose">X</button>
-        <div class="tag" id="panelTag">City</div>
+        <div class="tag" id="panelTag">District</div>
         <h2 id="panelTitle">-</h2>
         <div class="empty" id="panelDesc"></div>
         <div style="font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #D4A843; margin-top: 8px;">Places to visit</div>
         <ul class="places" id="panelPlaces"><li class="empty">Loading...</li></ul>
-        <a id="panelLink" class="btn-primary" style="margin-top: 8px; text-align:center; display:none;" href="#">Explore city</a>
+        <a id="panelLink" class="btn-primary" style="margin-top: 8px; text-align:center; display:none;" href="#">Explore district</a>
     </div>
-    <div class="hint">Drag to pan - Scroll to zoom - Click a red marker</div>
+    <div class="hint"><span class="hint-desk">Drag to pan - Scroll to zoom - </span>Tap a gold dot to raise its landmark</div>
 
     <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
     <script>
-    const FALLBACK_KEY = 'cb1_5cvq_1_8011f64c37add97cd443f4c3';
+    // Public CARTO dark basemap key (client-side style token, not a secret).
+    const CARTO_KEY = 'cb1_5cvq_1_8011f64c37add97cd443f4c3';
     const CITIES = [
-        { name: "Bengaluru", slug: "bengaluru", lat: 12.9716, lng: 77.5946, tag: "Capital - Tech and Culture" },
-        { name: "Mysuru", slug: "mysuru", lat: 12.3052, lng: 76.6552, tag: "Royal Heritage" },
-        { name: "Vijayanagara", slug: "vijayanagara", lat: 15.3350, lng: 76.4600, tag: "UNESCO Ruins" },
-        { name: "Shivamogga", slug: "shivamogga", lat: 13.9299, lng: 75.5681, tag: "Gateway to Malnad" },
-        { name: "Udupi", slug: "udupi", lat: 13.3409, lng: 74.7421, tag: "Coastal Temple Town" },
-        { name: "Kodagu", slug: "kodagu", lat: 12.4233, lng: 75.7394, tag: "Coffee Highlands" },
-        { name: "Belagavi", slug: "belagavi", lat: 15.8497, lng: 74.4976, tag: "Border Fortress City" },
-        { name: "Bagalkot", slug: "bagalkot", lat: 16.1862, lng: 75.6983, tag: "Chalukyan Heartland" },
-        { name: "Vijayapura", slug: "vijayapura", lat: 16.8300, lng: 75.7100, tag: "Adil Shahi Legacy" },
-        { name: "Hassan", slug: "hassan", lat: 13.0061, lng: 76.1029, tag: "Hoysala Temples" },
-        { name: "Dharwad", slug: "dharwad", lat: 15.4559, lng: 75.0065, tag: "Cultural Capital" },
-        { name: "Uttara Kannada", slug: "utter-kannada", lat: 14.8153, lng: 74.1233, tag: "Coastal Forests" },
-        { name: "Chikkamagaluru", slug: "chikkamagaluru", lat: 13.3187, lng: 75.7716, tag: "Coffee and Peaks" },
-        { name: "Dakshin Kannada", slug: "dakshin-kannada", lat: 12.9141, lng: 74.8560, tag: "Port and Temples" },
-        { name: "Chitradurga", slug: "chitradurga", lat: 14.2300, lng: 76.3900, tag: "Fortress of Seven Rounds" }
+        { name: "Bengaluru Urban", slug: "bengaluru", lat: 12.9518, lng: 77.5937, tag: "Capital - Tech and Culture" },
+        { name: "Mysuru", slug: "mysuru", lat: 12.2108, lng: 76.4412, tag: "Royal Heritage" },
+        { name: "Vijayanagara", slug: "vijayanagara", lat: 14.8933, lng: 76.1850, tag: "UNESCO Ruins" },
+        { name: "Shivamogga", slug: "shivamogga", lat: 14.0432, lng: 75.2204, tag: "Gateway to Malnad" },
+        { name: "Udupi", slug: "udupi", lat: 13.4983, lng: 74.8720, tag: "Coastal Temple Town" },
+        { name: "Kodagu", slug: "kodagu", lat: 12.3250, lng: 75.8013, tag: "Coffee Highlands" },
+        { name: "Belagavi", slug: "belagavi", lat: 16.1217, lng: 74.8239, tag: "Border Fortress City" },
+        { name: "Bagalkot", slug: "bagalkot", lat: 16.2214, lng: 75.6248, tag: "Chalukyan Heartland" },
+        { name: "Vijayapura", slug: "vijayapura", lat: 16.7945, lng: 75.9528, tag: "Adil Shahi Legacy" },
+        { name: "Hassan", slug: "hassan", lat: 12.9964, lng: 76.1078, tag: "Hoysala Temples" },
+        { name: "Dharwad", slug: "dharwad", lat: 15.3902, lng: 75.1523, tag: "Cultural Capital" },
+        { name: "Uttara Kannada", slug: "uttara-kannada", lat: 14.7922, lng: 74.6195, tag: "Coastal Forests" },
+        { name: "Chikkamagaluru", slug: "chikkamagaluru", lat: 13.4546, lng: 75.6906, tag: "Coffee and Peaks" },
+        { name: "Dakshina Kannada", slug: "dakshina-kannada", lat: 12.8531, lng: 75.2509, tag: "Port and Temples" },
+        { name: "Chitradurga", slug: "chitradurga", lat: 14.1686, lng: 76.5152, tag: "Fortress of Seven Rounds" }
     ];
 
     const panel = document.getElementById('panel');
@@ -142,7 +169,39 @@
     const panelTag = document.getElementById('panelTag');
     const panelPlaces = document.getElementById('panelPlaces');
     const panelLink = document.getElementById('panelLink');
-    document.getElementById('panelClose').onclick = function(){ panel.classList.remove('open'); };
+    const pinLabel = document.getElementById('pinLabel');
+    const hint = document.querySelector('.hint');
+    const STATE_BOUNDS = [[74.05, 11.55], [78.62, 18.48]];
+
+    // Small screens need a wider view, so the fit zoom (and floor) is computed, not fixed.
+    function fitPadding() {
+        return window.innerWidth <= 600
+            ? { top: 58, bottom: 26, left: 12, right: 12 }
+            : 36;
+    }
+
+    function fitZoom(m) {
+        const c = m.cameraForBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0 });
+        return c ? c.zoom : 6.5;
+    }
+
+    function resetView() {
+        const m = window.__map;
+        if (m) {
+            m.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+            m.fitBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0, duration: 1500 });
+        }
+    }
+
+    function closePanel() {
+        panel.classList.remove('open');
+        hint.classList.remove('hide');
+        if (window.__hideModel) window.__hideModel();
+        resetView();
+    }
+
+    document.getElementById('panelClose').onclick = closePanel;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
 
     async function loadPlaces(city) {
         panelPlaces.innerHTML = '<li class="empty">Loading places...</li>';
@@ -171,47 +230,430 @@
         panelTag.textContent = city.tag;
         panelTitle.textContent = city.name;
         panel.classList.add('open');
+        hint.classList.add('hide');
         loadPlaces(city);
+
+        // Swoop down onto the district so its hologram fills the free space.
+        const m = window.__map;
+        if (m) {
+            const pad = window.innerWidth >= 700 ? { right: 380 } : { bottom: 280 };
+            m.flyTo({ center: [city.lng, city.lat], zoom: 10.4, pitch: 58, bearing: -14, duration: 2200, essential: true, padding: pad });
+        }
     }
 
-    async function getCartoKey() {
-        try {
-            const r = await fetch('/api/carto-config');
-            if (r.ok) { const d = await r.json(); if (d && d.apiKey) return d.apiKey; }
-        } catch (e) {}
-        return FALLBACK_KEY;
-    }
-
-    window.addEventListener('load', async function() {
-        window.__loadFired = true;
-        if (typeof maplibregl === 'undefined') { window.__noLib = true; return; }
-        const key = await getCartoKey();
-        const styleUrl = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json?key=' + encodeURIComponent(key);
+    window.addEventListener('load', function() {
+        if (typeof maplibregl === 'undefined') return;
         const map = new maplibregl.Map({
             container: 'map',
-            style: styleUrl,
+            style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json?key=' + encodeURIComponent(CARTO_KEY),
             center: [75.7, 15.3],
             zoom: 6.5,
-            pitch: 25,
+            pitch: 40,
             bearing: 0,
-            antialias: true
+            antialias: true,
+            maxBounds: [[71.5, 9.8], [81.0, 20.5]],
+            minZoom: 4,
+            maxZoom: 14
         });
+        map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
         window.__map = map;
-        map.addControl(new maplibregl.NavigationControl(), 'top-left');
-        CITIES.forEach(function(city) {
-            const el = document.createElement('div');
-            el.className = 'city-marker';
-            new maplibregl.Marker({ element: el })
-                .setLngLat([city.lng, city.lat])
-                .addTo(map);
-            el.addEventListener('click', function(){ openPanel(city); });
+
+        // Fit the state at whatever the screen size is, and never allow zooming out past it.
+        const applyFit = function () {
+            const z = fitZoom(map);
+            map.setMinZoom(z - 0.02);
+            map.fitBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0, duration: 0 });
+        };
+        applyFit();
+        map.on('resize', function () {
+            const z = fitZoom(map);
+            map.setMinZoom(z - 0.02);
+            if (map.getZoom() <= z + 0.01 && !panel.classList.contains('open')) {
+                map.fitBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0, duration: 0 });
+            }
         });
-        window.__markerCount = document.querySelectorAll('.city-marker').length;
-        map.on('error', function(e){ window.__mapError = (e && e.error && e.error.message) || String(e); });
-        map.on('idle', function(){ window.__idle = true; });
-        map.on('sourcedata', function(){ window.__srcData = (window.__srcData||0)+1; });
-        setTimeout(function(){ if(window.__map){ window.__after20 = { loaded: window.__map.loaded(), styleLoaded: window.__map.isStyleLoaded() }; } }, 20000);
+
+        // Hide everything outside Karnataka: world-sized fill with a hole cut by each district.
+        map.on('load', function() {
+            // Strip every basemap label so only our district names read.
+            map.getStyle().layers.forEach(function (l) {
+                if (l.type === 'symbol') map.setLayoutProperty(l.id, 'visibility', 'none');
+            });
+
+            map.addSource('karnataka-mask', { type: 'geojson', data: 'karnataka-mask.geojson' });
+            map.addLayer({
+                id: 'karnataka-mask',
+                type: 'fill',
+                source: 'karnataka-mask',
+                paint: { 'fill-color': '#101826' }
+            });
+            map.addLayer({
+                id: 'karnataka-glow',
+                type: 'line',
+                source: 'karnataka-mask',
+                paint: { 'line-color': '#D4A843', 'line-opacity': 0.16, 'line-width': 9, 'line-blur': 8 }
+            });
+            map.addLayer({
+                id: 'karnataka-outline',
+                type: 'line',
+                source: 'karnataka-mask',
+                paint: { 'line-color': '#E8C766', 'line-opacity': 0.55, 'line-width': 1.4 }
+            });
+
+            addLandmarkModels(map);
+        });
     });
+
+    // ---------- Low-poly 3D landmark miniatures ----------
+    // One tiny model per district, standing on the map like a diorama pin.
+    const GOLD = 0xd4a843, STONE = 0x9a8f7d, STONE_D = 0x6f6657, DARK = 0x2b2f38,
+          GREEN = 0x2f5d43, WATER = 0xbcd3e0, RED = 0x8a5a3b;
+
+    function box(w, d, h, color, x = 0, y = 0, z = 0) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, d, h), new THREE.MeshStandardMaterial({ color, flatShading: true }));
+        m.position.set(x, y, z + h / 2);
+        return m;
+    }
+    function cyl(r, h, color, x = 0, y = 0, z = 0, seg = 10) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), new THREE.MeshStandardMaterial({ color, flatShading: true }));
+        m.position.set(x, y, z + h / 2);
+        m.rotation.x = Math.PI / 2;
+        return m;
+    }
+    function dome(r, color, x = 0, y = 0, z = 0) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color, flatShading: true }));
+        m.position.set(x, y, z);
+        m.rotation.x = Math.PI / 2;
+        return m;
+    }
+    function cone(r, h, color, x = 0, y = 0, z = 0, seg = 8) {
+        const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), new THREE.MeshStandardMaterial({ color, flatShading: true }));
+        m.position.set(x, y, z + h / 2);
+        m.rotation.x = Math.PI / 2;
+        return m;
+    }
+
+    const MODELS = {
+        "Vijayapura": g => {                       // Gol Gumbaz
+            g.add(box(0.86, 0.86, 0.5, STONE));
+            g.add(dome(0.46, GOLD, 0, 0, 0.5));
+            [[-0.43, -0.43], [0.43, -0.43], [-0.43, 0.43], [0.43, 0.43]].forEach(([x, y]) => {
+                g.add(cyl(0.07, 0.62, STONE_D, x, y));
+                g.add(dome(0.07, STONE_D, x, y, 0.62));
+            });
+        },
+        "Mysuru": g => {                           // Mysore Palace
+            g.add(box(1.0, 0.7, 0.34, STONE));
+            g.add(box(0.28, 0.28, 0.42, STONE_D, 0, 0, 0.34));
+            g.add(dome(0.17, GOLD, 0, 0, 0.76));
+            [[-0.4, 0], [0.4, 0]].forEach(([x]) => {
+                g.add(box(0.2, 0.2, 0.3, STONE_D, x, 0, 0.34));
+                g.add(dome(0.1, GOLD, x, 0, 0.64));
+            });
+        },
+        "Bengaluru Urban": g => {                  // Vidhana Soudha
+            g.add(box(1.2, 0.6, 0.26, STONE));
+            g.add(box(0.5, 0.34, 0.34, STONE_D, 0, 0, 0.26));
+            g.add(dome(0.2, GOLD, 0, 0, 0.6));
+            for (let i = -2; i <= 2; i++) g.add(cyl(0.03, 0.2, 0xf0e6c8, i * 0.16, 0.33, 0.26, 6));
+        },
+        "Vijayanagara": g => {                     // Hampi stone chariot
+            g.add(box(0.5, 0.34, 0.1, STONE_D));
+            [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]].forEach(([x, y]) => {
+                const w = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 10), new THREE.MeshStandardMaterial({ color: STONE, flatShading: true }));
+                w.position.set(x, y, 0.12); w.rotation.z = Math.PI / 2; g.add(w);
+            });
+            g.add(box(0.34, 0.26, 0.3, STONE, 0, 0, 0.16));
+            g.add(box(0.24, 0.18, 0.14, STONE_D, 0, 0, 0.46));
+            g.add(dome(0.12, GOLD, 0, 0, 0.6));
+        },
+        "Shivamogga": g => {                       // Jog Falls
+            g.add(box(0.5, 0.5, 0.5, GREEN, -0.28, 0, 0));
+            g.add(box(0.5, 0.5, 0.62, GREEN, 0.3, 0, 0));
+            [-0.14, 0.02, 0.16].forEach((x, i) => {
+                const w = box(0.08, 0.14, 0.5 - i * 0.08, WATER, x, 0.02, 0.06);
+                w.rotation.y = 0.2; g.add(w);
+            });
+        },
+        "Udupi": g => {                            // Krishna temple gopura
+            g.add(box(0.7, 0.5, 0.16, STONE));
+            g.add(box(0.42, 0.42, 0.3, STONE_D, 0, 0, 0.16));
+            g.add(box(0.32, 0.32, 0.26, STONE, 0, 0, 0.46));
+            g.add(box(0.22, 0.22, 0.2, STONE_D, 0, 0, 0.72));
+            g.add(dome(0.1, GOLD, 0, 0, 0.92));
+        },
+        "Kodagu": g => {                           // coffee hills
+            [[-0.3, 0.1, 0.42], [0.05, -0.15, 0.55], [0.32, 0.18, 0.36]].forEach(([x, y, h]) => {
+                g.add(cone(0.3, h, GREEN, x, y, 0, 7));
+            });
+            g.add(box(0.16, 0.16, 0.12, 0xe8dcc0, 0.05, -0.15, 0.5));
+            g.add(cone(0.13, 0.1, RED, 0.05, -0.15, 0.62, 4));
+        },
+        "Belagavi": g => {                         // fort walls
+            g.add(box(0.9, 0.14, 0.34, STONE, 0, -0.3, 0));
+            g.add(box(0.9, 0.14, 0.34, STONE, 0, 0.3, 0));
+            g.add(box(0.14, 0.6, 0.34, STONE, -0.38, 0, 0));
+            g.add(box(0.14, 0.6, 0.34, STONE, 0.38, 0, 0));
+            g.add(cyl(0.16, 0.5, STONE_D, -0.38, -0.3));
+            g.add(cyl(0.16, 0.5, STONE_D, 0.38, 0.3));
+            g.add(box(0.26, 0.2, 0.46, STONE_D, 0, 0.3, 0));
+        },
+        "Bagalkot": g => {                         // Badami cave cliff
+            g.add(box(1.0, 0.4, 0.75, RED, 0, 0, 0));
+            [-0.26, 0, 0.26].forEach(x => {
+                g.add(box(0.18, 0.06, 0.28, DARK, x, 0.2, 0.2));
+            });
+            g.add(box(1.0, 0.06, 0.06, STONE_D, 0, 0.2, 0.48));
+        },
+        "Hassan": g => {                           // Belur Chennakeshava
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 8), new THREE.MeshStandardMaterial({ color: STONE, flatShading: true }));
+            base.rotation.x = Math.PI / 2; base.position.z = 0.08; g.add(base);
+            g.add(box(0.42, 0.42, 0.26, STONE_D, 0, 0, 0.16));
+            g.add(box(0.3, 0.3, 0.3, STONE, 0, 0, 0.42));
+            g.add(dome(0.16, GOLD, 0, 0, 0.72));
+        },
+        "Dharwad": g => {                          // Unkal lake pavilion
+            const w = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 16), new THREE.MeshStandardMaterial({ color: WATER, flatShading: true }));
+            w.rotation.x = Math.PI / 2; w.position.z = 0.025; g.add(w);
+            g.add(box(0.24, 0.24, 0.24, STONE, 0, 0, 0.05));
+            g.add(cyl(0.04, 0.3, STONE_D, -0.14, -0.14, 0.05, 6));
+            g.add(cyl(0.04, 0.3, STONE_D, 0.14, -0.14, 0.05, 6));
+            g.add(cyl(0.04, 0.3, STONE_D, -0.14, 0.14, 0.05, 6));
+            g.add(cyl(0.04, 0.3, STONE_D, 0.14, 0.14, 0.05, 6));
+            g.add(cone(0.26, 0.22, GOLD, 0, 0, 0.35, 6));
+        },
+        "Uttara Kannada": g => {                   // Murudeshwar statue
+            g.add(box(0.6, 0.6, 0.14, STONE));
+            g.add(box(0.3, 0.3, 0.16, STONE_D, 0, 0, 0.14));
+            g.add(cyl(0.1, 0.5, GOLD, 0, 0, 0.3, 10));
+            g.add(dome(0.11, GOLD, 0, 0, 0.8));
+            g.add(box(0.06, 0.06, 0.3, GOLD, -0.13, 0, 0.42));
+            g.add(box(0.06, 0.06, 0.3, GOLD, 0.13, 0, 0.42));
+        },
+        "Chikkamagaluru": g => {                   // Mullayanagiri
+            g.add(cone(0.5, 0.7, GREEN, 0, 0, 0, 7));
+            g.add(box(0.18, 0.18, 0.16, STONE, 0, 0, 0.62));
+            g.add(dome(0.09, GOLD, 0, 0, 0.78));
+        },
+        "Dakshina Kannada": g => {                 // Kadri temple + palms
+            g.add(box(0.5, 0.4, 0.2, STONE));
+            g.add(box(0.26, 0.26, 0.3, STONE_D, 0, 0, 0.2));
+            g.add(dome(0.12, GOLD, 0, 0, 0.5));
+            [[-0.32, -0.22], [0.3, -0.26]].forEach(([x, y]) => {
+                g.add(cyl(0.025, 0.42, STONE_D, x, y, 0, 5));
+                g.add(cone(0.16, 0.12, GREEN, x, y, 0.42, 5));
+            });
+        },
+        "Chitradurga": g => {                      // boulder fort
+            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.34, 0), new THREE.MeshStandardMaterial({ color: STONE_D, flatShading: true }));
+            rock.position.z = 0.3; g.add(rock);
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.05, 6, 14), new THREE.MeshStandardMaterial({ color: STONE, flatShading: true }));
+            ring.rotation.x = Math.PI / 2; ring.position.z = 0.08; g.add(ring);
+            g.add(cyl(0.1, 0.36, STONE, 0.34, 0.28, 0.1, 8));
+            g.add(dome(0.11, GOLD, 0.34, 0.28, 0.46));
+        }
+    };
+
+    // Dioramas live on their own transparent canvas above the map, projected each
+    // frame with map.project(). Cheaper and steadier than a shared-GL custom layer.
+    function addLandmarkModels(map) {
+        if (typeof THREE === 'undefined') return;
+
+        const canvas = document.getElementById('diorama');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 4000);
+
+        // Gold ground glow under each hologram.
+        const gc = document.createElement('canvas');
+        gc.width = gc.height = 128;
+        const gctx = gc.getContext('2d');
+        const grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, 'rgba(255,214,130,0.55)');
+        grad.addColorStop(0.45, 'rgba(255,200,110,0.16)');
+        grad.addColorStop(1, 'rgba(255,200,110,0)');
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, 128, 128);
+        const glowTex = new THREE.CanvasTexture(gc);
+
+        const ghostMat = new THREE.MeshBasicMaterial({ color: 0xE8C766, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide });
+        const wireMat = new THREE.LineBasicMaterial({ color: 0xFFD98A, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xFFD98A, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+
+        const pins = [];
+
+        CITIES.forEach((city, i) => {
+            const build = MODELS[city.name];
+            if (!build) return;
+
+            const holder = new THREE.Group();
+            holder.rotation.set(-0.16, 0.62, 0); // diorama tilt so tops and two sides read
+            holder.visible = false;
+
+            const spin = new THREE.Group();
+            spin.rotation.set(-Math.PI / 2, 0, (i % 5 - 2) * 0.12); // model z-up -> screen up
+
+            const model = new THREE.Group();
+            build(model);
+
+            // Normalise: centre on x/y, base at z=0, longest side exactly 1 unit.
+            const bb = new THREE.Box3().setFromObject(model);
+            const dim = bb.getSize(new THREE.Vector3());
+            const mid = bb.getCenter(new THREE.Vector3());
+            const k = 1 / Math.max(dim.x, dim.y, dim.z);
+            model.scale.setScalar(k);
+            model.position.set(-mid.x * k, -mid.y * k, -bb.min.z * k);
+
+            // Hologram: faint ghost fill plus every facet edge drawn in gold.
+            model.traverse(o => {
+                if (!o.isMesh) return;
+                o.material = ghostMat;
+                o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 18), wireMat));
+            });
+
+            const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.8, 2.8),
+                new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+            );
+            glow.position.z = -0.02;
+
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.012, 6, 56), ringMat);
+            const pulse = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.006, 6, 56), ringMat.clone());
+            pulse.material.opacity = 0.28;
+
+            spin.add(model, ring, pulse);
+            holder.add(glow, spin);
+            scene.add(holder);
+            pins.push({ city, group: holder, spin, pulse, h: dim.z * k });
+        });
+
+        let selected = null;
+        let reveal = 0;
+        let raf = 0;
+
+        function draw() {
+            const w = canvas.clientWidth, h = canvas.clientHeight;
+            if (!w || !h) return;
+            if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+                renderer.setSize(w, h, false);
+                camera.left = -w / 2; camera.right = w / 2;
+                camera.top = h / 2; camera.bottom = -h / 2;
+                camera.updateProjectionMatrix();
+            }
+
+            const size = Math.min(44 * Math.pow(1.32, map.getZoom() - 6.5), 200);
+
+            // Place dots on their exact projected point, then drop names that collide.
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const placed = [];
+            pins.forEach(pin => {
+                const pt = map.project([pin.city.lng, pin.city.lat]);
+                pin.dot.style.left = pt.x + 'px';
+                pin.dot.style.top = pt.y + 'px';
+
+                // Off-screen pins keep their dot but never clamp a name into view.
+                if (pt.x < -30 || pt.x > vw + 30 || pt.y < -30 || pt.y > vh + 30) {
+                    pin.nameEl.style.opacity = 0;
+                    return;
+                }
+
+                // Keep names on screen: shift edge labels inward instead of clipping them.
+                const bw = pin.city.name.length * 7.2 + 8, bh = 12;
+                let shift = 0;
+                if (pt.x - bw / 2 < 4) shift = 4 - (pt.x - bw / 2);
+                else if (pt.x + bw / 2 > vw - 4) shift = (vw - 4) - (pt.x + bw / 2);
+                pin.nameEl.style.transform = shift ? 'translateX(calc(-50% + ' + shift + 'px))' : '';
+
+                const box = { x: pt.x - bw / 2 + shift, y: pt.y - 24 - bh, w: bw, h: bh };
+                const clash = placed.some(r =>
+                    !(box.x > r.x + r.w || box.x + box.w < r.x || box.y > r.y + r.h || box.y + box.h < r.y));
+                if (!clash) placed.push(box);
+                pin.nameEl.style.opacity = clash ? 0 : 1;
+            });
+
+            if (selected) {
+                const pt = map.project([selected.city.lng, selected.city.lat]);
+                const eased = 1 - Math.pow(1 - reveal, 3);
+                // On phones the sheet covers the lower half, so float the model above it.
+                const lift = window.innerWidth <= 600 ? 54 : 0;
+                selected.group.visible = true;
+                selected.group.position.set(pt.x - w / 2, -(pt.y - h / 2) - (1 - eased) * 18 + lift, 0);
+                selected.group.scale.setScalar(size * (0.35 + 0.65 * eased));
+
+                pinLabel.textContent = selected.city.name;
+                pinLabel.style.left = pt.x + 'px';
+                pinLabel.style.top = (pt.y - lift - size * selected.h - 8) + 'px';
+                pinLabel.classList.add('show');
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function tick() {
+            raf = requestAnimationFrame(tick);
+            reveal = Math.min(1, reveal + 0.05);
+            if (selected) {
+                selected.spin.rotation.z += 0.005; // slow turntable
+                const wave = (Math.sin(performance.now() / 620) + 1) / 2;
+                selected.pulse.scale.setScalar(1 + wave * 0.5);
+                selected.pulse.material.opacity = 0.32 - wave * 0.28;
+            }
+            draw();
+        }
+
+        function select(pin) {
+            if (selected) {
+                selected.dot.classList.remove('active');
+                selected.group.visible = false;
+            }
+            selected = pin;
+            reveal = 0;
+            pin.dot.classList.add('active');
+            openPanel(pin.city);
+            if (!raf) tick();
+        }
+
+        // One gold dot per guide district, sitting on the district with its name above.
+        const pinLayer = document.getElementById('pinLayer');
+        pins.forEach(pin => {
+            const el = document.createElement('div');
+            el.className = 'dot-wrap';
+            el.tabIndex = 0;
+            el.setAttribute('role', 'button');
+            el.setAttribute('aria-label', pin.city.name + ' — reveal 3D landmark');
+            el.innerHTML = '<span class="dot-name">' + pin.city.name + '</span><div class="dot"></div>';
+            pinLayer.appendChild(el);
+
+            el.addEventListener('click', ev => { ev.stopPropagation(); select(pin); });
+            el.addEventListener('keydown', ev => {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(pin); }
+            });
+
+            pin.dot = el;
+            pin.nameEl = el.querySelector('.dot-name');
+        });
+
+        map.on('render', draw);
+        map.on('resize', draw);
+        map.on('idle', draw);
+        window.addEventListener('resize', draw);
+        setTimeout(draw, 400);
+
+        window.__hideModel = function () {
+            if (selected) {
+                selected.dot.classList.remove('active');
+                selected.group.visible = false;
+            }
+            selected = null;
+            reveal = 0;
+            pinLabel.classList.remove('show');
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            draw();
+        };
+    }
     </script>
 </body>
 </html>
