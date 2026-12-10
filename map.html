@@ -92,6 +92,8 @@
         .maplibregl-ctrl-attrib a { color: #9a8a5c !important; }
         .maplibregl-ctrl-attrib-button { filter: invert(0.8); }
         @keyframes panel-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+        .panel.closing, .tracker.closing { animation: panel-down 0.22s ease-in forwards; }
+        @keyframes panel-down { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px); } }
         @media (max-width: 600px) {
             .topbar {
                 padding: 10px 14px;
@@ -302,14 +304,26 @@
 
     function resetView() {
         const m = window.__map;
-        if (m) {
-            m.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
-            m.fitBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0, duration: 1500 });
-        }
+        if (!m) return;
+        // Cancel any in-flight flyTo/fitBounds so the reset is not fought by it.
+        m.stop();
+        m.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+        // Ease to the exact camera the initial fit produced, rather than recomputing
+        // a bounds fit mid-animation (which drifts if another fit was interrupted).
+        const home = m.cameraForBounds(STATE_BOUNDS, { padding: fitPadding(), pitch: 40, bearing: 0 });
+        if (!home) return;
+        m.easeTo({
+            center: home.center,
+            zoom: home.zoom,
+            pitch: 40,
+            bearing: 0,
+            duration: 1400,
+            easing: t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+        });
     }
 
     function closePanel() {
-        panel.classList.remove('open');
+        panel.classList.remove('open', 'closing');
         hint.classList.remove('hide');
         if (window.__hideModel) window.__hideModel();
         resetView();
@@ -424,15 +438,22 @@
     }
 
     let pendingRoute = null;
+    let routeFadeTimer = 0;
     function drawRouteOnMap(from, to) {
         const m = window.__map;
+        // Map not loaded yet: remember the route and draw it once the style is ready.
+        if (!m || !m.getSource('route')) { pendingRoute = from && to ? { from, to } : null; return; }
+        clearTimeout(routeFadeTimer);
         if (!from || !to) {
+            // Fade the route out before emptying it, so cancel doesn't snap.
+            m.setPaintProperty('route-line', 'line-opacity', 0);
+            m.setPaintProperty('route-points', 'circle-opacity', 0);
+            routeFadeTimer = setTimeout(function () {
+                m.getSource('route').setData({ type: 'FeatureCollection', features: [] });
+            }, 320);
             pendingRoute = null;
-            if (m && m.getSource('route')) m.getSource('route').setData({ type: 'FeatureCollection', features: [] });
             return;
         }
-        // Map not loaded yet: remember the route and draw it once the style is ready.
-        if (!m || !m.getSource('route')) { pendingRoute = { from, to }; return; }
         pendingRoute = null;
         m.getSource('route').setData({
             type: 'FeatureCollection',
@@ -442,6 +463,8 @@
                 { type: 'Feature', properties: { kind: 'to' }, geometry: { type: 'Point', coordinates: [to.lng, to.lat] } }
             ]
         });
+        m.setPaintProperty('route-line', 'line-opacity', 0.9);
+        m.setPaintProperty('route-points', 'circle-opacity', 1);
         const bounds = [
             [Math.min(from.lng, to.lng), Math.min(from.lat, to.lat)],
             [Math.max(from.lng, to.lng), Math.max(from.lat, to.lat)]
@@ -578,23 +601,26 @@
     toSel.addEventListener('change', updateRoute);
     trackerCancel.addEventListener('click', closeTracker);
     panelPlan.addEventListener('click', function () {
-        if (!panelCity) return;
-        panel.classList.remove('open');
-        if (window.__hideModel) window.__hideModel();
-        openTracker(panelCity);
+        if (!panelCity || panel.classList.contains('closing')) return;
+        panel.classList.add('closing');
+        // Let the district panel fade out before handing over to the planner.
+        setTimeout(function () {
+            if (!panel.classList.contains('closing')) return; // cancelled meanwhile
+            panel.classList.remove('open', 'closing');
+            if (window.__hideModel) window.__hideModel();
+            openTracker(panelCity);
+        }, 220);
     });
 
     function openTracker(city) {
+        tracker.classList.remove('closing');
         tracker.hidden = false;
         toSel.value = city.slug;
         fromSel.value = '';
         updateRoute();
-        if (window.innerWidth <= 600) {
-            void tracker.offsetHeight;
-            tracker.classList.add('open');
-        } else {
-            fromSel.focus();
-        }
+        void tracker.offsetHeight; // let hidden -> shown land before animating in
+        tracker.classList.add('open');
+        if (window.innerWidth > 600) fromSel.focus();
     }
 
     function clearRoute() {
@@ -605,10 +631,21 @@
 
     function closeTracker() {
         tracker.classList.remove('open');
-        tracker.hidden = true;
         clearRoute();
         resetView();
         hint.classList.remove('hide');
+        if (window.innerWidth <= 600) {
+            // Let the sheet slide out before removing it.
+            setTimeout(function () { if (!tracker.classList.contains('open')) tracker.hidden = true; }, 350);
+        } else {
+            // Fade the panel out on desktop instead of snapping it away.
+            tracker.classList.add('closing');
+            setTimeout(function () {
+                if (tracker.classList.contains('open')) return;
+                tracker.classList.remove('closing');
+                tracker.hidden = true;
+            }, 220);
+        }
     }
 
     window.addEventListener('load', function() {
@@ -678,13 +715,15 @@
                 id: 'route-line', type: 'line', source: 'route',
                 filter: ['==', '$type', 'LineString'],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: { 'line-color': '#E8C766', 'line-width': 2, 'line-opacity': 0.9 }
+                paint: { 'line-color': '#E8C766', 'line-width': 2, 'line-opacity': 0.9, 'line-opacity-transition': { duration: 300 } }
             });
             map.addLayer({
                 id: 'route-points', type: 'circle', source: 'route',
                 filter: ['==', '$type', 'Point'],
                 paint: {
                     'circle-radius': 6,
+                    'circle-opacity': 1,
+                    'circle-opacity-transition': { duration: 300 },
                     'circle-color': ['match', ['get', 'kind'], 'to', '#E8651A', '#E8C766'],
                     'circle-stroke-width': 2,
                     'circle-stroke-color': '#0B0B0F'
