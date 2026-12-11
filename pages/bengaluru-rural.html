@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru Rural - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="undefined">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">Devanahalli Forts • Orchard Country</div>
+        <div class="hero-content">
+            <h1>BENGALURU RURAL <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                North of the city: the fort where Tipu Sultan was born, granite hill forts, and the temple at Ghati Subramanya.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the Northern Suburbs</h2>
+            <p>Bengaluru Rural surrounds Bengaluru city and includes the old towns of Devanahalli, Doddaballapura and Hoskote. Devanahalli Fort was a Vijayanagara-era stronghold and the birthplace of Tipu Sultan in 1751, while the region around it became the city's orchard and dairy belt. The district was carved out of Bengaluru district in 1986 to separate the rural taluks from the growing metropolis.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Devanahalli Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Devanahalli Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://karnatakatourism.org/_next/image/?url=https%3A%2F%2Fweb-cms.karnatakatourism.org%2Fwp-content%2Fuploads%2F2025%2F06%2FMysuru-Palace-banner-1920_1100.jpg&w=3840&q=75" alt="Devanahalli Fort view 1">
+                            <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80" alt="Devanahalli Fort view 2">
+                            <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200" alt="Devanahalli Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 05</span>
+                    <h3 class="item-title">Devanahalli Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A Vijayanagara-era hill fort with gates and bastions around the old town.</p>
+                        <div class="history-extended">
+                            <p>The fort's stone walls and gateways enclose a market town with several temples, and its northern hill has older defences. It is best known as the place where Tipu Sultan was born inside the fort walls.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Devanahalli%20Fort%2C%20Karnataka" target="_blank">Devanahalli, Bengaluru Rural district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Devanahalli town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Tipu Sultan's Birthplace -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Tipu Sultan's Birthplace"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80" alt="Tipu Sultan's Birthplace view 1">
+                            <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200" alt="Tipu Sultan's Birthplace view 2">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200" alt="Tipu Sultan's Birthplace view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 05</span>
+                    <h3 class="item-title">Tipu Sultan's Birthplace</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A memorial at the spot where Tipu Sultan was born in 1751 inside Devanahalli fort.</p>
+                        <div class="history-extended">
+                            <p>The small memorial sits near the fort's northern gate, marking the spot associated with Tipu's birth in the family of Hyder Ali. It pairs naturally with a walk around Devanahalli's old town.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Tipu%20Sultan's%20Birthplace%2C%20Karnataka" target="_blank">Devanahalli, Bengaluru Rural district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Devanahalli town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: Ghati Subramanya Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Ghati Subramanya Temple"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200" alt="Ghati Subramanya Temple view 1">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200" alt="Ghati Subramanya Temple view 2">
+                            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1200" alt="Ghati Subramanya Temple view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 05</span>
+                    <h3 class="item-title">Ghati Subramanya Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A twin-shrine temple of Subramanya and Lakshmi Narasimha near Doddaballapura.</p>
+                        <div class="history-extended">
+                            <p>Ghati's main deity faces east while the Narasimha shrine faces west, and the temple is known for its serpent-related rituals. It draws large crowds on Subramanya Shashti.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Ghati%20Subramanya%20Temple%2C%20Karnataka" target="_blank">Ghati, Bengaluru Rural district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Doddaballapura town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Makalidurga Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Makalidurga Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200" alt="Makalidurga Fort view 1">
+                            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1200" alt="Makalidurga Fort view 2">
+                            <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1200" alt="Makalidurga Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 05</span>
+                    <h3 class="item-title">Makalidurga Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A hill fort and trek on a rocky ridge near Doddaballapura.</p>
+                        <div class="history-extended">
+                            <p>The climb follows a stone path up a granite ridge to ruined walls and a small temple with wide views. It is a popular weekend trek from Bengaluru.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Makalidurga%20Fort%2C%20Karnataka" target="_blank">Makalidurga, Bengaluru Rural district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Doddaballapura town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Nijagal Betta -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Nijagal Betta"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1200" alt="Nijagal Betta view 1">
+                            <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1200" alt="Nijagal Betta view 2">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200" alt="Nijagal Betta view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 05</span>
+                    <h3 class="item-title">Nijagal Betta</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A rock hill with a fort and a Jain temple near Dabaspete.</p>
+                        <div class="history-extended">
+                            <p>Nijagal's hilltop holds fort remains and a small Jain shrine overlooking the highway plain. The climb is short but steep.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Nijagal%20Betta%2C%20Karnataka" target="_blank">Nijagal, Bengaluru Rural district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Doddaballapura town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>BENGALURU RURAL IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Bengaluru Rural.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="BengaluruRuralChronicleVideo" muted loop playsinline preload="metadata" poster="undefined">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleBengaluruRuralVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleBengaluruRuralMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Bengaluru Rural District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>BENGALURU RURAL DISTRICT</span></h2>
+                <p>
+                    Bengaluru Rural is the city's northern garden: forts and rocky hills scattered through orchards, dairy farms and vegetable fields that still feed the metropolis.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">1751</div>
+                    <div class="stat-label">Tipu's Birth</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">1986</div>
+                    <div class="stat-label">District Formed</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Makalidurga</div>
+                    <div class="stat-label">Hill Trek</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Devanahalli</div>
+                    <div class="stat-label">Fort Town</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Fort Towns</h3>
+                    </div>
+                    <p class="pillar-intro">Devanahalli and the granite ridges carry the region's early-modern military history.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Vijayanagara Origins:</strong> The Devanahalli fort began under the empire's chieftains.</li>
+                        <li><strong>Tipu Era:</strong> Hyder Ali and Tipu held the northern towns before the British campaigns.</li>
+                        <li><strong>Hill Forts:</strong> Makalidurga and Nijagal guarded the passes.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals</h3>
+                    </div>
+                    <p class="pillar-intro">Temple towns around Doddaballapura keep large annual fairs.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Subramanya Shashti:</strong> Crowds at Ghati Subramanya.</li>
+                        <li><strong>Ugadi &amp; Ganesh Chaturthi:</strong> Observed across the towns.</li>
+                        <li><strong>Village Karagas:</strong> Goddess festivals in the rural taluks.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Garden Food</h3>
+                    </div>
+                    <p class="pillar-intro">Orchards and dairies supply fresh produce to Bengaluru's markets.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Dairy Sweets:</strong> Milk from the district's dairies feeds local sweet shops.</li>
+                        <li><strong>Ragi Mudde:</strong> The staple of the rural taluks.</li>
+                        <li><strong>Vegetables &amp; Flowers:</strong> Sold daily in the city's markets.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Farming Crafts</h3>
+                    </div>
+                    <p class="pillar-intro">Cocoon, dairy and horticulture shape working life here.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Sericulture:</strong> Silk cocoon rearing in the orchard belt.</li>
+                        <li><strong>Floriculture:</strong> Flowers grown for the city's markets.</li>
+                        <li><strong>Stone Work:</strong> Quarrying around the granite ridges.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Bengaluru Rural -->
+            <div class="gi-treasures-box">
+                <h3>Bengaluru Rural Treasures</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🌼 Flowers</span>
+                    <span class="gi-chip">🥛 Dairy</span>
+                    <span class="gi-chip">🌾 Ragi</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Bengaluru Rural
+        const BengaluruRuralVideo = document.getElementById('BengaluruRuralChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!BengaluruRuralVideo) return;
+            if (BengaluruRuralVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = BengaluruRuralVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleBengaluruRuralVideo() {
+            if (!BengaluruRuralVideo) return;
+            if (BengaluruRuralVideo.paused) {
+                userManuallyPaused = false;
+                BengaluruRuralVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                BengaluruRuralVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleBengaluruRuralMute() {
+            if (!BengaluruRuralVideo) return;
+            BengaluruRuralVideo.muted = !BengaluruRuralVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (BengaluruRuralVideo) {
+            BengaluruRuralVideo.addEventListener('click', toggleBengaluruRuralVideo);
+            BengaluruRuralVideo.addEventListener('play', updateVideoButtons);
+            BengaluruRuralVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                BengaluruRuralVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!BengaluruRuralVideo.paused) {
+                                BengaluruRuralVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(BengaluruRuralVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>

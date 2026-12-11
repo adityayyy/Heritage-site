@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalaburagi - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">Gulbarga Fort • Bahmani Beginnings</div>
+        <div class="hero-content">
+            <h1>KALABURAGI <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                The first capital of the Bahmani sultans: a great mosque inside a fort, Sufi dargahs, and Buddhist ruins at Sannati.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the First Sultanate Capital</h2>
+            <p>Kalaburagi was the capital of the Bahmani Sultanate from 1347 until 1424, when the court moved to Bidar. The Jama Masjid inside its fort was modelled on Córdoba. The city later passed to Bijapur and the Mughals, and the Nizam's Hyderabad before Indian independence. The district also holds Sannati, where Ashokan and Satavahana Buddhist remains were unearthed, and a strong Veerashaiva tradition around Sharanabasaveshwara.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Gulbarga Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Gulbarga Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Gulbarga Fort view 1">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Gulbarga Fort view 2">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Gulbarga Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 08</span>
+                    <h3 class="item-title">Gulbarga Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The Bahmani capital fort with a giant mosque inside its walls.</p>
+                        <div class="history-extended">
+                            <p>Built in the 14th century, the fort's walls, bastions and huge gateway enclose the Jama Masjid and other court buildings. The squat, massive architecture shows the Deccan sultanate style at its early stage.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Gulbarga%20Fort%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Jama Masjid (Gulbarga) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Jama Masjid (Gulbarga)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Jama Masjid (Gulbarga) view 1">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Jama Masjid (Gulbarga) view 2">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Jama Masjid (Gulbarga) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 08</span>
+                    <h3 class="item-title">Jama Masjid (Gulbarga)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A mosque inside the fort said to be modelled on the Great Mosque of Córdoba.</p>
+                        <div class="history-extended">
+                            <p>The mosque's hypostyle hall and arcades influenced Deccan mosque design. It is the centrepiece of the fort visit.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Jama%20Masjid%20(Gulbarga)%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: Haft Gumbaz -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Haft Gumbaz"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Haft Gumbaz view 1">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Haft Gumbaz view 2">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Haft Gumbaz view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 08</span>
+                    <h3 class="item-title">Haft Gumbaz</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A group of seven domed Bahmani tombs.</p>
+                        <div class="history-extended">
+                            <p>The tombs of the Firoz Shahi line stand in a compound south of the town, with domes and arches in the sultanate style.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Haft%20Gumbaz%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Khwaja Bande Nawaz Dargah -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Khwaja Bande Nawaz Dargah"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Khwaja Bande Nawaz Dargah view 1">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Khwaja Bande Nawaz Dargah view 2">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Khwaja Bande Nawaz Dargah view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 08</span>
+                    <h3 class="item-title">Khwaja Bande Nawaz Dargah</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The shrine of the 14th-century Sufi saint Gesudaraz.</p>
+                        <div class="history-extended">
+                            <p>The dargah is one of the Deccan's most important Sufi shrines, with a mosque and library. Its annual urus draws pilgrims from many faiths.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Khwaja%20Bande%20Nawaz%20Dargah%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Sharana Basaveshwara Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Sharana Basaveshwara Temple"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Sharana Basaveshwara Temple view 1">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Sharana Basaveshwara Temple view 2">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Sharana Basaveshwara Temple view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 08</span>
+                    <h3 class="item-title">Sharana Basaveshwara Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A major Veerashaiva temple in the town.</p>
+                        <div class="history-extended">
+                            <p>Built around the tomb of Sharana Basaveshwara, the temple hosts the Sharana festival and langar that serves pilgrims. It is central to the district's Veerashaiva identity.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Sharana%20Basaveshwara%20Temple%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Buddha Vihar -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Buddha Vihar"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Buddha Vihar view 1">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Buddha Vihar view 2">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Buddha Vihar view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 08</span>
+                    <h3 class="item-title">Buddha Vihar</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A Buddhist complex with a large statue and garden.</p>
+                        <div class="history-extended">
+                            <p>The vihar serves the district's Buddhist community and commemorates the Sannati discoveries. Its stupa replica and statues make it an introduction before visiting the excavation site.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Buddha%20Vihar%2C%20Karnataka" target="_blank">Kalaburagi town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Sannati &amp; Kanaganahalli -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Sannati &amp; Kanaganahalli"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8229/8535483361_12aa50c601_b.jpg" alt="Sannati &amp; Kanaganahalli view 1">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Sannati &amp; Kanaganahalli view 2">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Sannati &amp; Kanaganahalli view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 08</span>
+                    <h3 class="item-title">Sannati &amp; Kanaganahalli</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Buddhist stupa remains with Ashokan and Satavahana inscriptions.</p>
+                        <div class="history-extended">
+                            <p>Excavations at Kanaganahalli revealed a great stupa with carved panels, an Ashokan edict and portrait medallions of Satavahana kings. It is one of the most significant archaeological sites in Karnataka.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Sannati%20%26%20Kanaganahalli%2C%20Karnataka" target="_blank">Chittapur taluk, Kalaburagi district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08: Chandralamba Temple (Sannati) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Chandralamba Temple (Sannati)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/123/405614658_35a29f6879_b.jpg" alt="Chandralamba Temple (Sannati) view 1">
+                            <img src="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg" alt="Chandralamba Temple (Sannati) view 2">
+                            <img src="https://live.staticflickr.com/8231/8536590284_b5d0d94185_b.jpg" alt="Chandralamba Temple (Sannati) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">08 / 08</span>
+                    <h3 class="item-title">Chandralamba Temple (Sannati)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">An old goddess temple beside the Buddhist site.</p>
+                        <div class="history-extended">
+                            <p>The Chandralamba shrine has been worshipped for centuries and sits near the Bhima river, tying the archaeological and living temple landscape together.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chandralamba%20Temple%20(Sannati)%2C%20Karnataka" target="_blank">Sannati, Kalaburagi district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kalaburagi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>KALABURAGI IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Kalaburagi.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="KalaburagiChronicleVideo" muted loop playsinline preload="metadata" poster="https://live.staticflickr.com/3764/9253520844_c4c98d8a13_b.jpg">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleKalaburagiVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleKalaburagiMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Kalaburagi District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>KALABURAGI DISTRICT</span></h2>
+                <p>
+                    Kalaburagi is the Deccan's first sultanate capital: red-earth plains, a monumental fort mosque, Sufi shrines and Buddhist archaeology around the Bhima river.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">1347</div>
+                    <div class="stat-label">Bahmani Capital</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Córdoba</div>
+                    <div class="stat-label">Mosque Model</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Sannati</div>
+                    <div class="stat-label">Buddhist Site</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Sharana</div>
+                    <div class="stat-label">Veerashaiva Centre</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Sultanate History</h3>
+                    </div>
+                    <p class="pillar-intro">The Bahmani court began here before Bidar, and the city stayed a Deccan power centre.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Bahmani Founding (1347):</strong> The sultanate's first capital.</li>
+                        <li><strong>Jama Masjid:</strong> Its hypostyle hall modelled on Córdoba.</li>
+                        <li><strong>Nizam Era:</strong> Later rule under Hyderabad before 1948.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals</h3>
+                    </div>
+                    <p class="pillar-intro">Sufi urs, Veerashaiva fairs and the Sharana festival fill the calendar.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Bande Nawaz Urus:</strong> The dargah's annual pilgrimage.</li>
+                        <li><strong>Sharana Festival:</strong> Devotees at Sharana Basaveshwara.</li>
+                        <li><strong>Buddha Purnima:</strong> At the Buddha Vihar.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Deccan Food</h3>
+                    </div>
+                    <p class="pillar-intro">Jolada rotta, tahri and sweet shops define the district's kitchen.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Jolada Rotta:</strong> With brinjal and groundnut chutney.</li>
+                        <li><strong>Tahri:</strong> Fragrant rice cooked in the old town.</li>
+                        <li><strong>Dargah Sweets:</strong> Milk sweets sold near the shrine.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Craft</h3>
+                    </div>
+                    <p class="pillar-intro">Stone work and textile trades carry the sultanate town's heritage.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Stone Inlay:</strong> Workshops around the fort.</li>
+                        <li><strong>Weaving:</strong> Cotton and silk looms in the old town.</li>
+                        <li><strong>Buddhist Art:</strong> Modern sculpture at the vihar.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Kalaburagi -->
+            <div class="gi-treasures-box">
+                <h3>Kalaburagi Treasures</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🌾 Jowar</span>
+                    <span class="gi-chip">🫘 Toor Dal</span>
+                    <span class="gi-chip">🧵 Cotton</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Kalaburagi
+        const KalaburagiVideo = document.getElementById('KalaburagiChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!KalaburagiVideo) return;
+            if (KalaburagiVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = KalaburagiVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleKalaburagiVideo() {
+            if (!KalaburagiVideo) return;
+            if (KalaburagiVideo.paused) {
+                userManuallyPaused = false;
+                KalaburagiVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                KalaburagiVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleKalaburagiMute() {
+            if (!KalaburagiVideo) return;
+            KalaburagiVideo.muted = !KalaburagiVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (KalaburagiVideo) {
+            KalaburagiVideo.addEventListener('click', toggleKalaburagiVideo);
+            KalaburagiVideo.addEventListener('play', updateVideoButtons);
+            KalaburagiVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                KalaburagiVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!KalaburagiVideo.paused) {
+                                KalaburagiVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(KalaburagiVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>

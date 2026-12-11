@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballari - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">Iron Country • Tungabhadra Forts</div>
+        <div class="hero-content">
+            <h1>BALLARI <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                Climb the granite ramparts of Bellary Fort, meet sloth bears at Daroji, and follow the Tungabhadra through the old mining country.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the Iron Country</h2>
+            <p>Ballari sits on the dry eastern plateau where the Tungabhadra plains meet the Sandur hills. It grew as a Vijayanagara stronghold, passed to the Mysore kingdom under Hyder Ali, who rebuilt Bellary Fort, and was later a British cantonment town. In the modern era the district became one of India's iron-ore centres, and the mines around Sandur and Donimalai reshaped its economy.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Bellary Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bellary Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Bellary Fort view 1">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Bellary Fort view 2">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Bellary Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 09</span>
+                    <h3 class="item-title">Bellary Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A granite hill fort with an upper citadel and a walled lower town, rebuilt under Hyder Ali.</p>
+                        <div class="history-extended">
+                            <p>The hilltop Kote Gudda has Vijayanagara-era defences, while Hyder Ali's 18th-century works gave the lower fort its gates and bastions. The climb opens views over the town and the old British cantonment.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bellary%20Fort%2C%20Karnataka" target="_blank">Bellary town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ballari town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Daroji Sloth Bear Sanctuary -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Daroji Sloth Bear Sanctuary"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Daroji Sloth Bear Sanctuary view 1">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Daroji Sloth Bear Sanctuary view 2">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Daroji Sloth Bear Sanctuary view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 09</span>
+                    <h3 class="item-title">Daroji Sloth Bear Sanctuary</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A dry sanctuary of scrub hills and boulders that shelters a large sloth bear population.</p>
+                        <div class="history-extended">
+                            <p>Declared a sanctuary near Hampi, Daroji covers about 82 sq km of thorny hills where sloth bears forage among rocks. Watchtowers and an interpretation centre let visitors see bears, leopards and peacocks safely.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Daroji%20Sloth%20Bear%20Sanctuary%2C%20Karnataka" target="_blank">Daroji, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ballari town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: Sandur Palace -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Sandur Palace"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Sandur Palace view 1">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Sandur Palace view 2">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Sandur Palace view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 09</span>
+                    <h3 class="item-title">Sandur Palace</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The seat of the Sandur princely state beneath the copper hills.</p>
+                        <div class="history-extended">
+                            <p>The Sandur rulers held a small princely state until 1948, and their palace compound still anchors the town. The surrounding hills carry the manganese and iron mines that funded it.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Sandur%20Palace%2C%20Karnataka" target="_blank">Sandur, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Sandur town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Kumaraswamy Temple (Sandur) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Kumaraswamy Temple (Sandur)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Kumaraswamy Temple (Sandur) view 1">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Kumaraswamy Temple (Sandur) view 2">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Kumaraswamy Temple (Sandur) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 09</span>
+                    <h3 class="item-title">Kumaraswamy Temple (Sandur)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A hill shrine above Sandur with long views of the mining belt.</p>
+                        <div class="history-extended">
+                            <p>The temple sits on a rocky hill above the town, reached by steps through boulders. It is a local festival centre and a good viewpoint over the Sandur valley.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Kumaraswamy%20Temple%20(Sandur)%2C%20Karnataka" target="_blank">Sandur, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Sandur town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Kampli Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Kampli Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Kampli Fort view 1">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Kampli Fort view 2">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Kampli Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 09</span>
+                    <h3 class="item-title">Kampli Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A Tungabhadra-side fort associated with Nayaka chiefs.</p>
+                        <div class="history-extended">
+                            <p>Kampli's fortifications overlook the river and the old town, part of the chain of river forts between Hampi and the Tungabhadra plains. The temples inside the town add to the visit.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Kampli%20Fort%2C%20Karnataka" target="_blank">Kampli, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kampli town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Nittur Ashokan Rock Edict -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Nittur Ashokan Rock Edict"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Nittur Ashokan Rock Edict view 1">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Nittur Ashokan Rock Edict view 2">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Nittur Ashokan Rock Edict view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 09</span>
+                    <h3 class="item-title">Nittur Ashokan Rock Edict</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A minor rock edict of Emperor Ashoka engraved near Siruguppa.</p>
+                        <div class="history-extended">
+                            <p>The Nittur edict is one of several Ashokan inscriptions in the Ballari region, carved in Brahmi script on a boulder. It is a modest but genuinely ancient stop for history travellers.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Nittur%20Ashokan%20Rock%20Edict%2C%20Karnataka" target="_blank">Nittur, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Siruguppa town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Tungabhadra Ghats at Siruguppa -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Tungabhadra Ghats at Siruguppa"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Tungabhadra Ghats at Siruguppa view 1">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Tungabhadra Ghats at Siruguppa view 2">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Tungabhadra Ghats at Siruguppa view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 09</span>
+                    <h3 class="item-title">Tungabhadra Ghats at Siruguppa</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Old bathing ghats and small river temples along the Tungabhadra.</p>
+                        <div class="history-extended">
+                            <p>The river's wide bends at Siruguppa have long served as bathing and irrigation points, with shrines and steps along the bank. Sunset over the river is the main draw.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Tungabhadra%20Ghats%20at%20Siruguppa%2C%20Karnataka" target="_blank">Siruguppa, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Siruguppa town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08: Donimalai Hills -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Donimalai Hills"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5533/12816192075_472a7378c2_b.jpg" alt="Donimalai Hills view 1">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Donimalai Hills view 2">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Donimalai Hills view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">08 / 09</span>
+                    <h3 class="item-title">Donimalai Hills</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Iron-ore hills ringing the district, dotted with mining townships.</p>
+                        <div class="history-extended">
+                            <p>The hills around Donimalai hold some of the region's richest iron ore. The landscape is industrial rather than scenic, but the scale of the mining belt is striking from the road.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Donimalai%20Hills%2C%20Karnataka" target="_blank">Donimalai, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ballari town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09: Sandur Hills &amp; Ramanadurga Trek -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Sandur Hills &amp; Ramanadurga Trek"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/7459/8726552258_94689a7b7d_b.jpg" alt="Sandur Hills &amp; Ramanadurga Trek view 1">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Sandur Hills &amp; Ramanadurga Trek view 2">
+                            <img src="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg" alt="Sandur Hills &amp; Ramanadurga Trek view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">09 / 09</span>
+                    <h3 class="item-title">Sandur Hills &amp; Ramanadurga Trek</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A boulder-strewn hill route above the Sandur valley.</p>
+                        <div class="history-extended">
+                            <p>The hills behind Sandur hide old fort walls and viewpoints over the plains. Local guides lead half-day walks through the boulders.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Sandur%20Hills%20%26%20Ramanadurga%20Trek%2C%20Karnataka" target="_blank">Sandur, Ballari district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Sandur town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>BALLARI IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Ballari.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="BallariChronicleVideo" muted loop playsinline preload="metadata" poster="https://live.staticflickr.com/8112/8623984458_c164f1e587_b.jpg">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleBallariVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleBallariMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Ballari District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>BALLARI DISTRICT</span></h2>
+                <p>
+                    Ballari is the iron country: a hot, dry plateau of granite hills and Tungabhadra plains, with a Vijayanagara and Tipu-era fort town at its centre and a mining economy around it.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">Hyder Ali</div>
+                    <div class="stat-label">Fort Rebuilder</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">82 sq km</div>
+                    <div class="stat-label">Daroji Sanctuary</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Iron Ore</div>
+                    <div class="stat-label">District Wealth</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Tungabhadra</div>
+                    <div class="stat-label">River Border</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Forts &amp; Mining History</h3>
+                    </div>
+                    <p class="pillar-intro">Ballari's story runs from Vijayanagara river forts to the colonial cantonment and the modern ore boom.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Vijayanagara Defences:</strong> River forts and hilltop walls guarded the Tungabhadra frontier.</li>
+                        <li><strong>Hyder Ali &amp; the British:</strong> The fort was rebuilt, then became a cantonment town.</li>
+                        <li><strong>Iron Ore Economy:</strong> Mining around Sandur and Donimalai reshaped the district in the 20th century.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals</h3>
+                    </div>
+                    <p class="pillar-intro">Temple fairs in Sandur and river rituals on the Tungabhadra mark the year.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Sandur Temple Jatre:</strong> Local festivals at the hill shrines.</li>
+                        <li><strong>Ugadi &amp; Ganesh Chaturthi:</strong> Observed across the towns.</li>
+                        <li><strong>Tungabhadra Rituals:</strong> River-bathing festivals at the ghats.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Dryland Food</h3>
+                    </div>
+                    <p class="pillar-intro">Jowar, groundnut and river fish define the table of this hot plateau.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Jolada Rotta:</strong> Sorghum flatbread with spicy chutneys.</li>
+                        <li><strong>Groundnut Chutney Pudi:</strong> A staple from the district's dry fields.</li>
+                        <li><strong>Tungabhadra Fish:</strong> River kitchens along the ghats.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Craft</h3>
+                    </div>
+                    <p class="pillar-intro">Lambani embroidery around Sandur is the district's most distinctive craft.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Lambani Embroidery:</strong> Mirror-work and dense stitching by Banjara women artisans.</li>
+                        <li><strong>Stone Carving:</strong> Local workshops serve temple repairs.</li>
+                        <li><strong>Mining Townships:</strong> Company towns around the ore hills.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Ballari -->
+            <div class="gi-treasures-box">
+                <h3>Ballari Treasures</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🧵 Sandur Lambani Embroidery</span>
+                    <span class="gi-chip">⛏️ Sandur Minerals</span>
+                    <span class="gi-chip">🌾 Jowar</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Ballari
+        const BallariVideo = document.getElementById('BallariChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!BallariVideo) return;
+            if (BallariVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = BallariVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleBallariVideo() {
+            if (!BallariVideo) return;
+            if (BallariVideo.paused) {
+                userManuallyPaused = false;
+                BallariVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                BallariVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleBallariMute() {
+            if (!BallariVideo) return;
+            BallariVideo.muted = !BallariVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (BallariVideo) {
+            BallariVideo.addEventListener('click', toggleBallariVideo);
+            BallariVideo.addEventListener('play', updateVideoButtons);
+            BallariVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                BallariVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!BallariVideo.paused) {
+                                BallariVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(BallariVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>

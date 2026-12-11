@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidar - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">Bahmani Capital • Bidri Metalwork</div>
+        <div class="hero-content">
+            <h1>BIDAR <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                Walk the moats of a sultan's capital, the tiled madrasa and royal tombs, and the workshops where Bidriware is still inlaid by hand.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the Northern Sultanate</h2>
+            <p>Bidar rose to prominence under the Western Chalukyas of Kalyani and became the capital of the Bahmani Sultanate in 1424, when the court moved from Gulbarga. Its rulers raised a great fort, Persian-influenced madrasas and tomb complexes, and after the Bahmani split the Barid dynasty ruled a short-lived Bidar Sultanate until Bijapur and the Mughals absorbed it. The district's blackened-metal inlay craft, Bidriware, survives from that courtly era.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Bidar Fort -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bidar Fort"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Bidar Fort view 1">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Bidar Fort view 2">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Bidar Fort view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 10</span>
+                    <h3 class="item-title">Bidar Fort</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A sprawling Bahmani capital fort with moats, gun bastions and the Rangin Mahal mosaic palace.</p>
+                        <div class="history-extended">
+                            <p>Bidar Fort's walls and gateways enclose a whole old town, including the Rangin Mahal with its mother-of-pearl inlay, the Solah Khamba mosque and the Gagan Mahal. The triple moat and the 'great gate' show how seriously the sultans engineered defence on the Deccan plateau.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bidar%20Fort%2C%20Karnataka" target="_blank">Bidar town centre</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Mahmud Gawan Madrasa -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Mahmud Gawan Madrasa"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Mahmud Gawan Madrasa view 1">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Mahmud Gawan Madrasa view 2">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Mahmud Gawan Madrasa view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 10</span>
+                    <h3 class="item-title">Mahmud Gawan Madrasa</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A 15th-century Persian-style college fronted with glazed turquoise tiles.</p>
+                        <div class="history-extended">
+                            <p>Built by the Bahmani prime minister Mahmud Gawan in 1466, the madrasa taught theology, astronomy and mathematics to scholars from across the Islamic world. Its three-storey facade is covered in Persian blue tiles, and the remains of the mosque and minaret still stand at the old town's edge.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Mahmud%20Gawan%20Madrasa%2C%20Karnataka" target="_blank">Bidar old town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: Bahmani Tombs (Ashtur) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bahmani Tombs (Ashtur)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Bahmani Tombs (Ashtur) view 1">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Bahmani Tombs (Ashtur) view 2">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Bahmani Tombs (Ashtur) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 10</span>
+                    <h3 class="item-title">Bahmani Tombs (Ashtur)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The royal mausoleums of the Bahmani sultans set among fields east of the town.</p>
+                        <div class="history-extended">
+                            <p>The Ashtur complex holds a row of domed tombs, most notably that of Sultan Ahmad Shah Wali, whose ceiling is painted with verses and geometric ornament. The scale and isolation make it one of the region's most atmospheric medieval sites.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bahmani%20Tombs%20(Ashtur)%2C%20Karnataka" target="_blank">Ashtur, Bidar district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Barid Shahi Tombs -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Barid Shahi Tombs"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Barid Shahi Tombs view 1">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Barid Shahi Tombs view 2">
+                            <img src="https://live.staticflickr.com/227/493578514_1ee09bd880_b.jpg" alt="Barid Shahi Tombs view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 10</span>
+                    <h3 class="item-title">Barid Shahi Tombs</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Domed tombs of the Barid dynasty inside a walled garden near the fort.</p>
+                        <div class="history-extended">
+                            <p>The Bidar Sultanate's rulers built their own necropolis with domes, arches and garden courts, closely related in style to the Bahmani tombs. The complex is quieter than the fort and easy to combine with a fort visit.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Barid%20Shahi%20Tombs%2C%20Karnataka" target="_blank">Bidar town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Guru Nanak Jhira Sahib -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Guru Nanak Jhira Sahib"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Guru Nanak Jhira Sahib view 1">
+                            <img src="https://live.staticflickr.com/227/493578514_1ee09bd880_b.jpg" alt="Guru Nanak Jhira Sahib view 2">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Guru Nanak Jhira Sahib view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 10</span>
+                    <h3 class="item-title">Guru Nanak Jhira Sahib</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A Sikh gurdwara built around a spring associated with Guru Nanak's visit.</p>
+                        <div class="history-extended">
+                            <p>Tradition holds that Guru Nanak relieved a water shortage here by revealing a spring, and the gurdwara now houses the sacred tank and a langar that serves visitors daily. It is an important stop for Sikh pilgrims in the Deccan.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Guru%20Nanak%20Jhira%20Sahib%2C%20Karnataka" target="_blank">Bidar town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Bidriware Workshops -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bidriware Workshops"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/227/493578514_1ee09bd880_b.jpg" alt="Bidriware Workshops view 1">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Bidriware Workshops view 2">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Bidriware Workshops view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 10</span>
+                    <h3 class="item-title">Bidriware Workshops</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Old-town studios where blackened alloy is inlaid with silver and brass.</p>
+                        <div class="history-extended">
+                            <p>Bidriware takes its name from the city: a zinc and copper alloy is darkened with soil from the fort and inlaid with silver, producing boxes, hookahs and vases that earned a Geographical Indication tag. Workshops around the fort still demonstrate the full process.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bidriware%20Workshops%2C%20Karnataka" target="_blank">Bidar old town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Narasimha Jhira Cave Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Narasimha Jhira Cave Temple"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Narasimha Jhira Cave Temple view 1">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Narasimha Jhira Cave Temple view 2">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Narasimha Jhira Cave Temple view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 10</span>
+                    <h3 class="item-title">Narasimha Jhira Cave Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A cave shrine reached through a shallow water passage.</p>
+                        <div class="history-extended">
+                            <p>Devotees wade a short tunnel of water to reach the Narasimha idol inside the rock. The approach is unusual enough to make it one of Bidar's most memorable stops, and the queue is part of the experience.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Narasimha%20Jhira%20Cave%20Temple%2C%20Karnataka" target="_blank">Bidar town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08: Papnash Shiva Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Papnash Shiva Temple"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Papnash Shiva Temple view 1">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Papnash Shiva Temple view 2">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Papnash Shiva Temple view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">08 / 10</span>
+                    <h3 class="item-title">Papnash Shiva Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">An old Shiva temple beside a sacred tank.</p>
+                        <div class="history-extended">
+                            <p>Papnash is linked in local tradition to the Kalyani Chalukya period, and its tank is said to wash away sin. The quiet courtyard contrasts with the fort's busy gates.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Papnash%20Shiva%20Temple%2C%20Karnataka" target="_blank">Bidar town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09: Deva Deva Vana -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Deva Deva Vana"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Deva Deva Vana view 1">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Deva Deva Vana view 2">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Deva Deva Vana view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">09 / 10</span>
+                    <h3 class="item-title">Deva Deva Vana</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A garden and conservation area on the outskirts of Bidar.</p>
+                        <div class="history-extended">
+                            <p>Deva Deva Vana combines landscaped gardens, a seed bank and interpretive trails about the Deccan's dryland plants. It is a newer attraction, popular with families and school groups.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Deva%20Deva%20Vana%2C%20Karnataka" target="_blank">Bidar outskirts</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10: Choubara Clock Tower -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Choubara Clock Tower"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/3576/3483192192_cdd69d8ba2_b.jpg" alt="Choubara Clock Tower view 1">
+                            <img src="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg" alt="Choubara Clock Tower view 2">
+                            <img src="https://live.staticflickr.com/3440/3397855629_eb199a65a9_b.jpg" alt="Choubara Clock Tower view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">10 / 10</span>
+                    <h3 class="item-title">Choubara Clock Tower</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The old clock tower marking Bidar's historic bazaar centre.</p>
+                        <div class="history-extended">
+                            <p>Choubara overlooks the lanes of the old town where metalworkers, sweet shops and cloth merchants cluster. It is a convenient anchor for wandering the bazaar between the fort and the madrasa.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Choubara%20Clock%20Tower%2C%20Karnataka" target="_blank">Bidar town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Bidar town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>BIDAR IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Bidar.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="BidarChronicleVideo" muted loop playsinline preload="metadata" poster="https://live.staticflickr.com/3371/3425765417_53c2bb8cb7_b.jpg">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleBidarVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleBidarMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Bidar District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>BIDAR DISTRICT</span></h2>
+                <p>
+                    Bidar is the Deccan's northern sultanate country - a plateau district of forts, tombs and metalworkers where Bahmani architecture and Bidriware still define the town's identity.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">1424</div>
+                    <div class="stat-label">Bahmani Capital</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Bidriware</div>
+                    <div class="stat-label">GI Metalwork</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Kalyani</div>
+                    <div class="stat-label">Chalukya Roots</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Barid Dynasty</div>
+                    <div class="stat-label">Bidar Sultanate</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Sultanate History</h3>
+                    </div>
+                    <p class="pillar-intro">From Chalukya Kalyani to the Bahmani court and the Barid dynasty, Bidar carries the Deccan's medieval politics in stone.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Chalukyan Roots:</strong> The Western Chalukyas made Kalyani, in the district, a capital before the sultanates.</li>
+                        <li><strong>Bahmani Capital (1424):</strong> The court moved from Gulbarga and rebuilt Bidar Fort as a royal capital.</li>
+                        <li><strong>Bidar Sultanate:</strong> The Barid dynasty ruled independently until Bijapur and the Mughals absorbed it in the 17th century.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals &amp; Pilgrimage</h3>
+                    </div>
+                    <p class="pillar-intro">Sikh, Hindu and Muslim pilgrim sites share the town, and their festivals overlap through the year.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Guru Nanak Jayanti:</strong> The Jhira Sahib gurdwara fills with pilgrims and langar.</li>
+                        <li><strong>Urus at the dargah:</strong> The Bahmani-era tombs and shrines draw devotees for annual commemorations.</li>
+                        <li><strong>Ugadi &amp; Ganesh Chaturthi:</strong> The old town celebrates the Kannada new year and temple processions.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Deccan Food</h3>
+                    </div>
+                    <p class="pillar-intro">North Karnataka cooking dominates: jolada rotta, dryland vegetables and rich Deccan sweets.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Jolada Rotta:</strong> Sorghum flatbread with enne badanekai (stuffed brinjal) is the daily staple.</li>
+                        <li><strong>Bidar Sweets:</strong> Local mithai shops sell milk sweets and dry-fruit halwa near Choubara.</li>
+                        <li><strong>Langar &amp; Biryani:</strong> Gurdwara langar and the town's Muslim kitchens both feed pilgrims cheaply.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Bidriware Craft</h3>
+                    </div>
+                    <p class="pillar-intro">The district's signature art is a metal inlay technique protected as a Geographical Indication.</p>
+                    <ul class="pillar-list">
+                        <li><strong>The Technique:</strong> Zinc alloy, engraved, inlaid with silver, then soaked in fort soil to blacken the surface.</li>
+                        <li><strong>Family Workshops:</strong> Craft houses around the fort train apprentices over years.</li>
+                        <li><strong>Museum Pieces:</strong> Old Bidriware hookahs, boxes and vases appear in Deccan collections worldwide.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Bidar -->
+            <div class="gi-treasures-box">
+                <h3>Geographical Indication Treasures of Bidar</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">⚒️ Bidriware</span>
+                    <span class="gi-chip">🛕 Bahmani Glazed Tiles</span>
+                    <span class="gi-chip">🌿 Deccan Dryland Herbs</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Bidar
+        const BidarVideo = document.getElementById('BidarChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!BidarVideo) return;
+            if (BidarVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = BidarVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleBidarVideo() {
+            if (!BidarVideo) return;
+            if (BidarVideo.paused) {
+                userManuallyPaused = false;
+                BidarVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                BidarVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleBidarMute() {
+            if (!BidarVideo) return;
+            BidarVideo.muted = !BidarVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (BidarVideo) {
+            BidarVideo.addEventListener('click', toggleBidarVideo);
+            BidarVideo.addEventListener('play', updateVideoButtons);
+            BidarVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                BidarVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!BidarVideo.paused) {
+                                BidarVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(BidarVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>

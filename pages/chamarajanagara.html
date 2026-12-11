@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamarajanagara - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">BR Hills • Eastern Ghats Edge</div>
+        <div class="hero-content">
+            <h1>CHAMARAJANAGARA <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                The southernmost district: tiger forests of the BR Hills, the pilgrimage hill of MM Hills, and Cauvery falls on the eastern edge.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the Southern Forests</h2>
+            <p>Chamarajanagara was formed in 1998 from the southern taluks of Mysuru district and named for Maharaja Chamaraja Wadiyar IX. The district covers the forested junction of the Western and Eastern Ghats, where the Soliga tribal community has lived for centuries, and it holds several wildlife reserves and hill temples. Its towns - Chamarajanagara, Kollegal and Gundlupet - grew around agriculture, forest produce and pilgrimage.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Chamarajeshwara Temple -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Chamarajeshwara Temple"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Chamarajeshwara Temple view 1">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Chamarajeshwara Temple view 2">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Chamarajeshwara Temple view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 07</span>
+                    <h3 class="item-title">Chamarajeshwara Temple</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">The district's principal Shiva temple, built by the Mysore Wadiyars.</p>
+                        <div class="history-extended">
+                            <p>The temple was commissioned in the early 20th century and anchors the town that bears the district's name. Its stone halls and gopura follow the Mysore style of the period.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Chamarajeshwara%20Temple%2C%20Karnataka" target="_blank">Chamarajanagara town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Chamarajanagara town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Biligiri Rangaswamy Temple (BR Hills) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Biligiri Rangaswamy Temple (BR Hills)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Biligiri Rangaswamy Temple (BR Hills) view 1">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Biligiri Rangaswamy Temple (BR Hills) view 2">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Biligiri Rangaswamy Temple (BR Hills) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 07</span>
+                    <h3 class="item-title">Biligiri Rangaswamy Temple (BR Hills)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A hill temple of Ranganatha inside the BR Hills forest.</p>
+                        <div class="history-extended">
+                            <p>The temple sits on the ridge of the Biligiri Rangan hill range, reached by winding forest roads. It is closely tied to the Soliga community, who consider the hills sacred.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Biligiri%20Rangaswamy%20Temple%20(BR%20Hills)%2C%20Karnataka" target="_blank">BR Hills, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Yelandur town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: BRT Tiger Reserve (K Gudi) -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="BRT Tiger Reserve (K Gudi)"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="BRT Tiger Reserve (K Gudi) view 1">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="BRT Tiger Reserve (K Gudi) view 2">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="BRT Tiger Reserve (K Gudi) view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 07</span>
+                    <h3 class="item-title">BRT Tiger Reserve (K Gudi)</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A tiger reserve spanning the BR Hills and neighboring forests.</p>
+                        <div class="history-extended">
+                            <p>The Biligiri Ranganathaswamy Temple Tiger Reserve protects elephants, tigers, gaur and hundreds of bird species. Jungle lodges at K Gudi run safaris into the buffer zone.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=BRT%20Tiger%20Reserve%20(K%20Gudi)%2C%20Karnataka" target="_blank">BR Hills, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Yelandur town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Male Mahadeshwara Hills -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Male Mahadeshwara Hills"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Male Mahadeshwara Hills view 1">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Male Mahadeshwara Hills view 2">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Male Mahadeshwara Hills view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 07</span>
+                    <h3 class="item-title">Male Mahadeshwara Hills</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A major hill pilgrimage centre dedicated to the folk saint Mahadeshwara.</p>
+                        <div class="history-extended">
+                            <p>The temple on a hill ridge draws lakhs of pilgrims, especially during the Rathotsava. The surrounding forests hold elephants, and the drive up crosses rugged terrain.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Male%20Mahadeshwara%20Hills%2C%20Karnataka" target="_blank">MM Hills, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kollegal town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Himavad Gopalaswamy Betta -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Himavad Gopalaswamy Betta"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Himavad Gopalaswamy Betta view 1">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Himavad Gopalaswamy Betta view 2">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Himavad Gopalaswamy Betta view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 07</span>
+                    <h3 class="item-title">Himavad Gopalaswamy Betta</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A grass-topped hill with a temple, often wrapped in mist.</p>
+                        <div class="history-extended">
+                            <p>At over 1,400 m, the hill offers wildlife-rich grassland and a temple to Krishna as a herdsman. Elephants are commonly seen on the road at dawn and dusk.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Himavad%20Gopalaswamy%20Betta%2C%20Karnataka" target="_blank">Gundlupet taluk, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Gundlupet town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Bharachukki Falls -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bharachukki Falls"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Bharachukki Falls view 1">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Bharachukki Falls view 2">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Bharachukki Falls view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 07</span>
+                    <h3 class="item-title">Bharachukki Falls</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">One of the twin Cauvery falls, best seen after the monsoon.</p>
+                        <div class="history-extended">
+                            <p>Bharachukki spreads across a wide rocky bed near Kollegal, with viewpoints and a coracle ride when the water allows. It pairs with Gaganachukki on the Mandya side.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bharachukki%20Falls%2C%20Karnataka" target="_blank">Kollegal taluk, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Kollegal town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07: Bandipur Tiger Reserve -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Bandipur Tiger Reserve"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Bandipur Tiger Reserve view 1">
+                            <img src="https://pd.w.org/2023/09/87064ff43aed08b78.20001387-1536x2048.jpg" alt="Bandipur Tiger Reserve view 2">
+                            <img src="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg" alt="Bandipur Tiger Reserve view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">07 / 07</span>
+                    <h3 class="item-title">Bandipur Tiger Reserve</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A classic tiger and elephant reserve on the Mysuru-Ooty road.</p>
+                        <div class="history-extended">
+                            <p>Bandipur's deciduous forests and open meadows shelter elephants, gaur, dholes and tigers. Safari permits are limited, and the park connects with the Nilgiri and Wayanad reserves of Tamil Nadu and Kerala.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Bandipur%20Tiger%20Reserve%2C%20Karnataka" target="_blank">Gundlupet taluk, Chamarajanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Gundlupet town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>CHAMARAJANAGARA IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Chamarajanagara.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="ChamarajanagaraChronicleVideo" muted loop playsinline preload="metadata" poster="https://pd.w.org/2023/09/99964ff431a779965.51696114-2048x1536.jpg">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleChamarajanagaraVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleChamarajanagaraMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Chamarajanagara District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>CHAMARAJANAGARA DISTRICT</span></h2>
+                <p>
+                    Chamarajanagara is where the Deccan plateau tilts into the Ghats: tiger forests, Soliga hill communities, and temple towns spread across the driest plains of the south.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">1998</div>
+                    <div class="stat-label">District Formed</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">BR Hills</div>
+                    <div class="stat-label">Tiger Reserve</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">MM Hills</div>
+                    <div class="stat-label">Pilgrim Centre</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Cauvery</div>
+                    <div class="stat-label">Eastern Border</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Forest &amp; Temple History</h3>
+                    </div>
+                    <p class="pillar-intro">Tribal hills, Wadiyar-era towns and forest reserves define the district.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Soliga Heritage:</strong> The Hills' original forest community.</li>
+                        <li><strong>Wadiyar Era:</strong> The town and temple built under the Mysore maharajas.</li>
+                        <li><strong>Wildlife Reserves:</strong> Bandipur and BRT protect the Ghats' big mammals.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals</h3>
+                    </div>
+                    <p class="pillar-intro">Hill temple fairs and forest festivals dominate the calendar.</p>
+                    <ul class="pillar-list">
+                        <li><strong>MM Hills Rathotsava:</strong> A huge annual pilgrimage.</li>
+                        <li><strong>BR Hills Jatre:</strong> Soliga and pilgrims gather at the hill temple.</li>
+                        <li><strong>Ugadi &amp; Sankranti:</strong> Observed in the plains towns.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Forest &amp; Farm Food</h3>
+                    </div>
+                    <p class="pillar-intro">Ragi, forest honey and millet-based meals define the southern Ghats table.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Ragi Mudde:</strong> The staple of the plains and hills.</li>
+                        <li><strong>Forest Honey:</strong> Collected in the BR Hills by Soliga families.</li>
+                        <li><strong>Millet Roti:</strong> Ragi and jowar rotis with seasonal vegetables.</li>
+                        <li><strong>Temple Prasadam:</strong> Simple rice meals at the hill shrines.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Tribal Craft</h3>
+                    </div>
+                    <p class="pillar-intro">Soliga culture and bamboo work are the district's living heritage.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Soliga Bamboo Craft:</strong> Baskets and forest tools.</li>
+                        <li><strong>Forest Knowledge:</strong> Traditional medicine and honey gathering.</li>
+                        <li><strong>Stone Temples:</strong> Ghats-style shrine building.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Chamarajanagara -->
+            <div class="gi-treasures-box">
+                <h3>Chamarajanagara Treasures</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🍯 Soliga Forest Honey</span>
+                    <span class="gi-chip">🌿 Forest Produce</span>
+                    <span class="gi-chip">🌾 Ragi</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Chamarajanagara
+        const ChamarajanagaraVideo = document.getElementById('ChamarajanagaraChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!ChamarajanagaraVideo) return;
+            if (ChamarajanagaraVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = ChamarajanagaraVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleChamarajanagaraVideo() {
+            if (!ChamarajanagaraVideo) return;
+            if (ChamarajanagaraVideo.paused) {
+                userManuallyPaused = false;
+                ChamarajanagaraVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                ChamarajanagaraVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleChamarajanagaraMute() {
+            if (!ChamarajanagaraVideo) return;
+            ChamarajanagaraVideo.muted = !ChamarajanagaraVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (ChamarajanagaraVideo) {
+            ChamarajanagaraVideo.addEventListener('click', toggleChamarajanagaraVideo);
+            ChamarajanagaraVideo.addEventListener('play', updateVideoButtons);
+            ChamarajanagaraVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                ChamarajanagaraVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!ChamarajanagaraVideo.paused) {
+                                ChamarajanagaraVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(ChamarajanagaraVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>

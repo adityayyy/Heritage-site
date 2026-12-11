@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramanagara - Premium Cultural Heritage Chronicle | GO HERITAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="district.css">
+    <style>
+/* Ambient Fixed Atmospheric Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(232, 101, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201, 168, 76, 0.09) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(6, 9, 14, 0.85), rgba(6, 9, 14, 0.96)),
+                url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+.hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+.hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            margin-bottom: 22px;
+        }
+
+.hero-subtitle {
+            font-size: 17px;
+            color: rgba(240, 237, 232, 0.85);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+.history-wrapper.expanded .history-extended {
+            max-height: 1200px;
+            transition: max-height 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+        }
+
+.encyclopedia-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #FFF;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+@media (max-width: 650px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                height: 82vh;
+            }
+            .closing-video-section {
+                margin-top: 100px;
+            }
+            .lightbox-title-group h3 {
+                font-size: 16px;
+            }
+            .district-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .video-controls-hud {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../responsive.css">
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-bg"></div>
+
+    <!-- Full-Screen 360° Lightbox Modal -->
+    <div class="lightbox-360-modal" id="lightbox360Modal" aria-hidden="true">
+        <div class="lightbox-header">
+            <div class="lightbox-title-group">
+                <span class="badge-360"><span class="spin-icon">🌐</span> 360° Interactive View</span>
+                <h3 id="lightboxTitle">Monument Name</h3>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lb-btn" id="lbToggleSpinBtn" onclick="toggleLightboxSpin()" style="display:none;">Pause Spin</button>
+                <button class="lb-btn lb-close-btn" onclick="close360Modal()">✕ Close (ESC)</button>
+            </div>
+        </div>
+        <div class="lightbox-stage-wrapper">
+            <iframe class="lightbox-iframe" id="lightboxIframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <div class="lightbox-panorama-stage" id="lightboxStage">
+                <div class="lightbox-panorama-track" id="lightboxTrack"></div>
+            </div>
+        </div>
+        <div class="lightbox-footer-hint">🖱️ Click & drag inside to look around 360° • Press ESC to return</div>
+    </div>
+
+    <!-- Cinematic Full-Screen Video Header -->
+    <section class="hero-section">
+        <video class="hero-video-bg" autoplay muted loop playsinline poster="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg">
+            <source src="/videos/Karnataka.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <nav class="top-nav">
+            <a href="../go-heritage.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+
+        <div class="hero-badge">Channapatna Toys • Silk Cocoon</div>
+        <div class="hero-content">
+            <h1>RAMANAGARA <span>HERITAGE</span></h1>
+            <p class="hero-subtitle">
+                The silk and toy country southwest of Bengaluru, with granite hills that starred in classic Indian films.
+            </p>
+        </div>
+
+        <a href="#chronicle-start" class="scroll-cue">
+            <span>EXPLORE MONUMENTS</span>
+            <span>↓</span>
+        </a>
+    </section>
+
+    <main class="main-container" id="chronicle-start">
+
+        <div class="intro-chronicle">
+            <h2>History of the Silk Hills</h2>
+            <p>Ramanagara, once part of the Magadi and Bengaluru provinces, became a district in 2007. Its towns are known for sericulture - the silk-cocoon markets of Ramanagara are among Karnataka's largest - and Channapatna's lacquered wooden toys, a craft with a Geographical Indication tag. The granite hills around Ramadevara Betta drew filmmakers in the 1970s, giving the district its film-fame.</p>
+        </div>
+
+        <div class="heritage-flow">
+
+            <!-- 01: Channapatna Toy Workshops -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Channapatna Toy Workshops"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Channapatna Toy Workshops view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Channapatna Toy Workshops view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Channapatna Toy Workshops view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">01 / 06</span>
+                    <h3 class="item-title">Channapatna Toy Workshops</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">Workshops producing lacquered wooden toys with natural dyes.</p>
+                        <div class="history-extended">
+                            <p>Channapatna's turned-wood toys use ivory-wood and vegetable dyes, a craft said to have been encouraged by Tipu Sultan. GI-tagged and still family-run, the workshops sell directly to visitors.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Channapatna%20Toy%20Workshops%2C%20Karnataka" target="_blank">Channapatna, Ramanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Channapatna town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02: Janapada Loka -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Janapada Loka"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Janapada Loka view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Janapada Loka view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Janapada Loka view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">02 / 06</span>
+                    <h3 class="item-title">Janapada Loka</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A folk-culture museum with village houses, instruments and art.</p>
+                        <div class="history-extended">
+                            <p>Janapada Loka, founded by the folklorist H.L. Nage Gowda, preserves rural Karnataka's tools, paintings, music and lifestyle in an open-air complex beside the highway.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Janapada%20Loka%2C%20Karnataka" target="_blank">Ramanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ramanagara town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03: Ramadevara Betta -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Ramadevara Betta"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramadevara Betta view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramadevara Betta view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramadevara Betta view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">03 / 06</span>
+                    <h3 class="item-title">Ramadevara Betta</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A granite hill with a temple and film-famous boulders.</p>
+                        <div class="history-extended">
+                            <p>The hill above Ramanagara town is known for the huge rounded boulders where Sholay and other films were shot. A small temple and stairs lead to the top.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Ramadevara%20Betta%2C%20Karnataka" target="_blank">Ramanagara town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ramanagara town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04: Savandurga -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Savandurga"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Savandurga view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Savandurga view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Savandurga view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">04 / 06</span>
+                    <h3 class="item-title">Savandurga</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">One of Asia's largest monolith hills, with a fort on top.</p>
+                        <div class="history-extended">
+                            <p>Savandurga's sheer granite dome rises from the Arkavathi valley, with fortifications from Kempe Gowda and Tipu's era. The climb is tough and popular with trekkers.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Savandurga%2C%20Karnataka" target="_blank">Magadi taluk, Ramanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Magadi town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05: Manchanabele Dam -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Manchanabele Dam"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Manchanabele Dam view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Manchanabele Dam view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Manchanabele Dam view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">05 / 06</span>
+                    <h3 class="item-title">Manchanabele Dam</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">A reservoir on the Arkavathi river with a picnic shore.</p>
+                        <div class="history-extended">
+                            <p>The dam backs up water for the surrounding farms and has become a popular day-trip spot for Bengaluru residents, with the Arkavathi river feeding it.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Manchanabele%20Dam%2C%20Karnataka" target="_blank">Manchanabele, Ramanagara district</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ramanagara town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06: Ramanagara Silk Cocoon Market -->
+            <div class="heritage-item">
+                <div class="item-gallery-wrapper"
+                     data-title="Ramanagara Silk Cocoon Market"
+                     data-panorama-url="">
+                    <div class="media-hud-top">
+                        <span class="badge-360"><span class="spin-icon">🌐</span> 360° Ready Gallery</span>
+                    </div>
+                    <div class="slider-viewport">
+                        <div class="slider-container">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramanagara Silk Cocoon Market view 1">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramanagara Silk Cocoon Market view 2">
+                            <img src="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg" alt="Ramanagara Silk Cocoon Market view 3">
+                        </div>
+                    </div>
+                    <span class="click-360-hint">🌐 Click any image to open 360° View</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-index">06 / 06</span>
+                    <h3 class="item-title">Ramanagara Silk Cocoon Market</h3>
+                    <div class="history-wrapper">
+                        <p class="history-base">One of Karnataka's busiest silk cocoon trading yards.</p>
+                        <div class="history-extended">
+                            <p>Sericulture is central to the district's economy, and the market auctions cocoons from surrounding villages. It is a working scene rather than a museum.</p>
+                        </div>
+                        <button class="read-more-trigger" onclick="toggleHistory(this)">Read More</button>
+                    </div>
+                    <div class="utility-grid">
+                        <div class="util-meta">
+                            <h4>Location</h4>
+                            <p><a href="https://maps.google.com/?q=Ramanagara%20Silk%20Cocoon%20Market%2C%20Karnataka" target="_blank">Ramanagara town</a></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Washrooms</h4>
+                            <p><span class="badge badge-yes">At the main entrance</span></p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Logistics &amp; Entry</h4>
+                            <p>Open daily | Ticketing varies by monument</p>
+                        </div>
+                        <div class="util-meta">
+                            <h4>Recommended Hotels</h4>
+                            <p>Hotels in Ramanagara town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-Play on Scroll Video Showcase with Custom Play / Pause Controls -->
+        <section class="closing-video-section" id="closingVideoSection">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+            <div class="closing-video-header">
+                <h2>RAMANAGARA IN <span>MOTION</span></h2>
+                <p>Scroll into view for automatic playback - experience the living heritage and timeless spirit of Ramanagara.</p>
+            </div>
+
+            <div class="video-showcase-frame">
+                <div class="video-showcase-inner">
+                    <video id="RamanagaraChronicleVideo" muted loop playsinline preload="metadata" poster="https://live.staticflickr.com/5471/10306067976_72d8bd7469_b.jpg">
+                        <source src="/videos/Karnataka.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+
+                    <div class="video-controls-hud">
+                        <div class="video-control-group">
+                            <button type="button" class="vid-hud-btn" id="vidPlayPauseBtn" onclick="toggleRamanagaraVideo()">
+                                ⏸ Pause
+                            </button>
+                            <button type="button" class="vid-hud-btn" id="vidMuteBtn" onclick="toggleRamanagaraMute()">
+                                🔇 Unmute
+                            </button>
+                        </div>
+                        <span class="video-status-pill" id="vidStatusPill">Auto-playing in view</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Ramanagara District Heritage, Food, Festivals & Culture Section -->
+        <section class="district-encyclopedia" id="districtEncyclopedia">
+            <div class="closing-divider">
+                <span>✦</span>
+            </div>
+
+            <div class="encyclopedia-header">
+                <span class="encyclopedia-badge">Beyond the Monuments • District Almanac</span>
+                <h2>THE SOUL OF <span>RAMANAGARA DISTRICT</span></h2>
+                <p>
+                    Ramanagara is Bengaluru's working hinterland: silk cocoons, hand-turned toys and granite hills that look like film sets because they were.
+                </p>
+            </div>
+
+            <!-- Key District Highlights Bar -->
+            <div class="district-stats-bar">
+                <div class="stat-pill-card">
+                    <div class="stat-value">2007</div>
+                    <div class="stat-label">District Formed</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Channapatna</div>
+                    <div class="stat-label">GI Toys</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Silk</div>
+                    <div class="stat-label">Cocoon Market</div>
+                </div>
+                <div class="stat-pill-card">
+                    <div class="stat-value">Granite</div>
+                    <div class="stat-label">Monolith Hills</div>
+                </div>
+            </div><!-- 4 Deep-Dive Cultural Pillars -->
+            <div class="culture-pillars-grid">
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🏛️</div>
+                        <h3>Craft History</h3>
+                    </div>
+                    <p class="pillar-intro">Toy-making and sericulture are the district's living heritage.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Channapatna Toys:</strong> GI-tagged lacquered wood craft.</li>
+                        <li><strong>Sericulture:</strong> Mulberry and cocoon markets.</li>
+                        <li><strong>Film Hills:</strong> Granite outcrops used in classic cinema.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🪔</div>
+                        <h3>Festivals</h3>
+                    </div>
+                    <p class="pillar-intro">Temple fairs and craft markets set the rhythm.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Ramadevara Temple Jatre:</strong> At the hill shrine.</li>
+                        <li><strong>Ugadi &amp; Ganesh Chaturthi:</strong> Across the towns.</li>
+                        <li><strong>Cocoon Auction Days:</strong> Market cycles shape the week.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🍽️</div>
+                        <h3>Farm Table</h3>
+                    </div>
+                    <p class="pillar-intro">Ragi, rice and dairy, fed by the Arkavathi's tanks.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Ragi Mudde:</strong> The staple of the area.</li>
+                        <li><strong>Milk Sweets:</strong> Local dairy towns.</li>
+                        <li><strong>Rice &amp; Sambar:</strong> From tank irrigation.</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-top">
+                        <div class="pillar-icon">🎨</div>
+                        <h3>Toys &amp; Silk</h3>
+                    </div>
+                    <p class="pillar-intro">Two crafts - wooden toys and silk - define the district's economy.</p>
+                    <ul class="pillar-list">
+                        <li><strong>Toy Turners:</strong> Lathe workshops in Channapatna.</li>
+                        <li><strong>Silk Reeling:</strong> Cocoon processing towns.</li>
+                        <li><strong>Granite Quarrying:</strong> Around the film hills.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Geographical Indication (GI) Protected Treasures of Ramanagara -->
+            <div class="gi-treasures-box">
+                <h3>Geographical Indication Treasures of Ramanagara</h3>
+                <div class="gi-tags-wrap">
+                    <span class="gi-chip">🪀 Channapatna Toys &amp; Dolls</span>
+                    <span class="gi-chip">🧵 Silk</span>
+                    <span class="gi-chip">🌾 Ragi</span>
+                </div>
+            </div>
+
+            <div class="closing-footer-nav">
+                <a href="../go-heritage.html" class="back-btn">← Return to GO HERITAGE Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Read More Accordion Toggle
+        function toggleHistory(button) {
+            const wrapper = button.closest('.history-wrapper');
+            wrapper.classList.toggle('expanded');
+            button.textContent = wrapper.classList.contains('expanded') ? "Read Less" : "Read More";
+        }
+
+        // 2. Top Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // 3. Scroll Reveal Animation for Cards, Video & District Section
+        const revealItems = document.querySelectorAll('.heritage-item, .closing-video-section, .district-encyclopedia');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.04 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // 4. Scroll-Triggered Autoplay + Manual Play/Pause for Ramanagara
+        const RamanagaraVideo = document.getElementById('RamanagaraChronicleVideo');
+        const vidPlayPauseBtn = document.getElementById('vidPlayPauseBtn');
+        const vidMuteBtn = document.getElementById('vidMuteBtn');
+        const vidStatusPill = document.getElementById('vidStatusPill');
+        let userManuallyPaused = false;
+
+        function updateVideoButtons() {
+            if (!RamanagaraVideo) return;
+            if (RamanagaraVideo.paused) {
+                vidPlayPauseBtn.innerHTML = '▶ Play';
+                vidStatusPill.textContent = userManuallyPaused ? 'Paused' : 'Scroll into view to play';
+            } else {
+                vidPlayPauseBtn.innerHTML = '⏸ Pause';
+                vidStatusPill.textContent = 'Playing';
+            }
+            vidMuteBtn.innerHTML = RamanagaraVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function toggleRamanagaraVideo() {
+            if (!RamanagaraVideo) return;
+            if (RamanagaraVideo.paused) {
+                userManuallyPaused = false;
+                RamanagaraVideo.play().then(updateVideoButtons).catch(() => {});
+            } else {
+                userManuallyPaused = true;
+                RamanagaraVideo.pause();
+                updateVideoButtons();
+            }
+        }
+
+        function toggleRamanagaraMute() {
+            if (!RamanagaraVideo) return;
+            RamanagaraVideo.muted = !RamanagaraVideo.muted;
+            updateVideoButtons();
+        }
+
+        if (RamanagaraVideo) {
+            RamanagaraVideo.addEventListener('click', toggleRamanagaraVideo);
+            RamanagaraVideo.addEventListener('play', updateVideoButtons);
+            RamanagaraVideo.addEventListener('pause', updateVideoButtons);
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!userManuallyPaused) {
+                                RamanagaraVideo.play().then(updateVideoButtons).catch(() => {
+                                    updateVideoButtons();
+                                });
+                            }
+                        } else {
+                            if (!RamanagaraVideo.paused) {
+                                RamanagaraVideo.pause();
+                                updateVideoButtons();
+                            }
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                videoObserver.observe(RamanagaraVideo);
+            }
+        }
+
+        // 5. Unified 360° Lightbox Controller
+        const modal = document.getElementById('lightbox360Modal');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxIframe = document.getElementById('lightboxIframe');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTrack = document.getElementById('lightboxTrack');
+        const lbToggleSpinBtn = document.getElementById('lbToggleSpinBtn');
+
+        const lbState = {
+            isOpen: false,
+            mode: 'iframe',
+            offset: 0,
+            speed: 0.65,
+            isPaused: false,
+            isDragging: false,
+            startX: 0,
+            lastOffset: 0
+        };
+
+        document.querySelectorAll('.item-gallery-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                const title = wrapper.getAttribute('data-title') || 'Heritage Monument';
+                const link360 = wrapper.getAttribute('data-panorama-url');
+                if (!link360) return;
+                open360Modal(link360, title);
+            });
+        });
+
+        function open360Modal(url360, title) {
+            lightboxTitle.textContent = title;
+            lbState.isOpen = true;
+
+            const isEmbedUrl = url360.includes('google.com/maps/embed') || (!/\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(url360) && !url360.includes('images.unsplash.com'));
+
+            if (isEmbedUrl) {
+                lbState.mode = 'iframe';
+                lightboxStage.style.display = 'none';
+                lbToggleSpinBtn.style.display = 'none';
+                lightboxIframe.style.display = 'block';
+                lightboxIframe.src = url360;
+            } else {
+                lbState.mode = 'image';
+                lightboxIframe.style.display = 'none';
+                lightboxIframe.src = '';
+                lightboxStage.style.display = 'block';
+                lbToggleSpinBtn.style.display = 'inline-block';
+                lightboxTrack.style.backgroundImage = `url('${url360}')`;
+                lbState.offset = 0;
+                lbState.isPaused = false;
+                lbToggleSpinBtn.textContent = 'Pause Spin';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close360Modal() {
+            lbState.isOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            lightboxIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function toggleLightboxSpin() {
+            lbState.isPaused = !lbState.isPaused;
+            lbToggleSpinBtn.textContent = lbState.isPaused ? 'Resume 360°' : 'Pause Spin';
+        }
+
+        const startLbDrag = (clientX) => {
+            if (!lbState.isOpen || lbState.mode !== 'image') return;
+            lbState.isDragging = true;
+            lbState.startX = clientX;
+            lbState.lastOffset = lbState.offset;
+        };
+
+        const moveLbDrag = (clientX) => {
+            if (!lbState.isDragging) return;
+            const delta = clientX - lbState.startX;
+            lbState.offset = lbState.lastOffset + delta;
+        };
+
+        const endLbDrag = () => {
+            lbState.isDragging = false;
+        };
+
+        lightboxStage.addEventListener('mousedown', e => startLbDrag(e.clientX));
+        window.addEventListener('mousemove', e => moveLbDrag(e.clientX));
+        window.addEventListener('mouseup', endLbDrag);
+
+        lightboxStage.addEventListener('touchstart', e => startLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => moveLbDrag(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', endLbDrag);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lbState.isOpen) {
+                close360Modal();
+            }
+        });
+
+        function animateLightbox360() {
+            if (lbState.isOpen && lbState.mode === 'image') {
+                if (!lbState.isPaused && !lbState.isDragging) {
+                    lbState.offset -= lbState.speed;
+                }
+                const halfWidth = lightboxTrack.offsetWidth / 2;
+                if (halfWidth > 0) {
+                    if (lbState.offset <= -halfWidth) lbState.offset += halfWidth;
+                    if (lbState.offset > 0) lbState.offset -= halfWidth;
+                }
+                lightboxTrack.style.transform = `translate3d(${lbState.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateLightbox360);
+        }
+
+        requestAnimationFrame(animateLightbox360);
+    </script>
+
+</body>
+</html>
