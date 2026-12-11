@@ -276,7 +276,23 @@
         { name: "Uttara Kannada", slug: "uttara-kannada", lat: 14.7922, lng: 74.6195, tag: "Coastal Forests" },
         { name: "Chikkamagaluru", slug: "chikkamagaluru", lat: 13.4546, lng: 75.6906, tag: "Coffee and Peaks" },
         { name: "Dakshina Kannada", slug: "dakshina-kannada", lat: 12.8531, lng: 75.2509, tag: "Port and Temples" },
-        { name: "Chitradurga", slug: "chitradurga", lat: 14.1686, lng: 76.5152, tag: "Fortress of Seven Rounds" }
+        { name: "Chitradurga", slug: "chitradurga", lat: 14.1686, lng: 76.5152, tag: "Fortress of Seven Rounds" },
+        { name: "Mandya", slug: "mandya", lat: 12.5218, lng: 76.8951, tag: "Sugar Country & Cauvery" },
+        { name: "Bidar", slug: "bidar", lat: 17.9104, lng: 77.5199, tag: "Bahmani Capital" },
+        { name: "Gadag", slug: "gadag", lat: 15.4167, lng: 75.6167, tag: "Lakkundi Temples" },
+        { name: "Kolar", slug: "kolar", lat: 13.1367, lng: 78.1330, tag: "Gold Fields" },
+        { name: "Tumakuru", slug: "tumakuru", lat: 13.3379, lng: 77.1173, tag: "Hill Forts" },
+        { name: "Ballari", slug: "ballari", lat: 15.1394, lng: 76.9214, tag: "Iron Country" },
+        { name: "Bengaluru Rural", slug: "bengaluru-rural", lat: 13.2437, lng: 77.7126, tag: "Devanahalli Forts" },
+        { name: "Chamarajanagara", slug: "chamarajanagara", lat: 11.9261, lng: 76.9437, tag: "Ghats Forests" },
+        { name: "Chikkaballapura", slug: "chikkaballapura", lat: 13.4355, lng: 77.7315, tag: "Nandi Hills" },
+        { name: "Davanagere", slug: "davanagere", lat: 14.4644, lng: 75.9218, tag: "Cotton & Lakes" },
+        { name: "Haveri", slug: "haveri", lat: 14.7935, lng: 75.4040, tag: "Chalukya Towns" },
+        { name: "Kalaburagi", slug: "kalaburagi", lat: 17.3297, lng: 76.8343, tag: "First Sultanate Capital" },
+        { name: "Koppal", slug: "koppal", lat: 15.3500, lng: 76.1500, tag: "Megaliths & Anegundi" },
+        { name: "Raichur", slug: "raichur", lat: 16.2076, lng: 77.3463, tag: "Doab Forts" },
+        { name: "Ramanagara", slug: "ramanagara", lat: 12.7111, lng: 77.2800, tag: "Silk & Toys" },
+        { name: "Yadgir", slug: "yadgir", lat: 16.7700, lng: 77.1370, tag: "Krishna Plains" }
     ];
 
     const panel = document.getElementById('panel');
@@ -763,6 +779,12 @@
     }
 
     const MODELS = {
+        "default": g => {                          // generic heritage temple
+            g.add(box(0.9, 0.7, 0.2, STONE));
+            g.add(box(0.5, 0.5, 0.3, STONE_D, 0, 0, 0.2));
+            g.add(box(0.34, 0.34, 0.3, STONE, 0, 0, 0.5));
+            g.add(dome(0.14, GOLD, 0, 0, 0.8));
+        },
         "Vijayapura": g => {                       // Gol Gumbaz
             g.add(box(0.86, 0.86, 0.5, STONE));
             g.add(dome(0.46, GOLD, 0, 0, 0.5));
@@ -915,7 +937,7 @@
         const pins = [];
 
         CITIES.forEach((city, i) => {
-            const build = MODELS[city.name];
+            const build = MODELS[city.name] || MODELS.default;
             if (!build) return;
 
             const holder = new THREE.Group();
